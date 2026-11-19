@@ -61,7 +61,7 @@ fi
 # ---- 5. WARN: a tracked .env* looks unencrypted (only if the repo ships the dotenvx guard) ---
 if [ -f ".claude/hooks/check-env-encrypted.py" ] && command -v python3 >/dev/null 2>&1; then
   if ! python3 .claude/hooks/check-env-encrypted.py --check >/dev/null 2>&1; then
-    notes="${notes}  ⚠ a tracked .env* file holds a plaintext value — run 'make encrypt' before committing (see check-env-encrypted).\n"
+    notes="${notes}  ⚠ the dotenvx guard failed: a tracked .env* file holds a plaintext value (run 'make encrypt' before committing), or git could not list the tracked files — run 'make secrets-check' to see which.\n"
   fi
 fi
 
