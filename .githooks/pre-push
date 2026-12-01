@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuses a push to main while the rebrand merge window is on (see merge-window-check.sh).
+# The backstop for local moves of main that no commit hook sees (a fast-forward, cherry-pick,
+# rebase, reset and the like). What it can't stop, GitHub merges and --no-verify among them, is
+# listed once in merge-window-check.sh, "WHAT IT DOESN'T STOP".
+. "$(git rev-parse --show-toplevel)/.githooks/merge-window-check.sh"
+mw_check push || exit 1
