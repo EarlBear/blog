@@ -10,7 +10,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install install-hooks scan secret-scan-ci collect-secret encrypt decrypt key-backup key-restore key-status signing-key-status secrets-check dev dev-internal build build-internal preview deploy deploy-internal wire-comment-secrets audience-check sync-assets \
-        regen-favicon tasks-check features-check features-seed posts-check diagrams-check visuals-check catalog-check expects-check repo-map-check site-address-check plugin-marker-test anchor-ids-check check \
+        regen-favicon tasks-check features-check features-seed posts-check diagrams-check visuals-check catalog-check expects-check repo-map-check site-address-check env-encrypted-test plugin-marker-test anchor-ids-check check \
         bench-diagram measure-layout layout-check reconcile-comments clean
 
 help: ## List available targets
@@ -165,7 +165,6 @@ repo-map-check: ## Check the internal Repo Map (src/repo-map/artifact.html) data
 
 secrets-check: ## Fail if any tracked .env* holds a plaintext value (structural dotenvx guard)
 	@python3 .claude/hooks/check-env-encrypted.py --check
-	@python3 scripts/check-env-encrypted.test.py >/dev/null 2>&1 || (python3 scripts/check-env-encrypted.test.py; exit 1)
 
 anchor-ids-check: build-internal ## Fail if any commentable diagram element (node/edge/row) in the built dist/ lacks its stable anchor id
 	@python3 .claude/hooks/check-anchor-ids.py --check dist
@@ -179,10 +178,13 @@ EB_REQUIRE_SIBLINGS ?= 1
 site-address-check: ## Fail if the site addresses in public/CNAME, astro.config.mjs and the domain repo's domains.yaml disagree
 	@EB_REQUIRE_SIBLINGS=$(EB_REQUIRE_SIBLINGS) python3 scripts/check-site-address.py
 
+env-encrypted-test: ## The .env* plaintext check blocks plain values and refuses when git can't list files (quiet unless it fails)
+	@out=$$(python3 scripts/check-env-encrypted.test.py 2>&1) || { echo "$$out"; exit 1; }
+
 plugin-marker-test: ## The plugin-check hook in .claude/settings.json runs once, and skips under the new or the old marker name
 	@bash scripts/test-plugin-check-marker.sh
 
-check: tasks-check features-check posts-check diagrams-check visuals-check catalog-check expects-check secrets-check site-address-check plugin-marker-test anchor-ids-check layout-check ## Run all governance checks
+check: tasks-check features-check posts-check diagrams-check visuals-check catalog-check expects-check secrets-check site-address-check env-encrypted-test plugin-marker-test anchor-ids-check layout-check ## Run all governance checks
 
 ## --- measure --------------------------------------------------------------
 

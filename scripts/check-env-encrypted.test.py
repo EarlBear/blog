@@ -11,8 +11,15 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / ".claude/hooks/check-env-encrypted.py"
-# No personal git config, so the temp repos behave the same on every machine.
-ENV = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
+# No personal git config and no inherited GIT_DIR/GIT_INDEX_FILE/GIT_WORK_TREE (set when run
+# from inside a git hook), so the temp repos behave the same on every machine. The ceiling stops
+# git from finding a repo above the temp dir, so GitCannotList really is outside a repository.
+ENV = {
+    **{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CEILING_DIRECTORIES": os.path.realpath(tempfile.gettempdir()),
+}
 
 
 def run(cwd, *args, stdin=None):
@@ -26,18 +33,23 @@ def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, env=ENV, check=True, capture_output=True)
 
 
+def temp_root(test):
+    """A fresh temp directory, removed when the test ends."""
+    d = tempfile.TemporaryDirectory()
+    test.addCleanup(d.cleanup)
+    return Path(d.name)
+
+
 class StagedCheck(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.TemporaryDirectory()
-        self.root = Path(self.dir.name)
+        self.root = temp_root(self)
         git(self.root, "init", "-q")
-
-    def tearDown(self):
-        self.dir.cleanup()
 
     def stage(self, text):
         (self.root / ".env").write_text(text)
-        git(self.root, "add", ".env")
+        # -f: a developer's global excludes file (~/.config/git/ignore, which GIT_CONFIG_GLOBAL
+        # does not turn off) often ignores .env, and a plain `git add` would then fail.
+        git(self.root, "add", "-f", ".env")
 
     def test_a_plain_text_value_blocks_the_commit(self):
         self.stage("API_TOKEN=plain-value\n")
@@ -61,12 +73,8 @@ class GitCannotList(unittest.TestCase):
     """Outside a git repository git can't list files: every mode must refuse, not pass."""
 
     def setUp(self):
-        self.dir = tempfile.TemporaryDirectory()
-        self.root = Path(self.dir.name)
+        self.root = temp_root(self)
         (self.root / ".env").write_text("API_TOKEN=plain-value\n")
-
-    def tearDown(self):
-        self.dir.cleanup()
 
     def test_staged_refuses(self):
         r = run(self.root, "--staged")
