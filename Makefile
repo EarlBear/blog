@@ -165,6 +165,7 @@ repo-map-check: ## Check the internal Repo Map (src/repo-map/artifact.html) data
 
 secrets-check: ## Fail if any tracked .env* holds a plaintext value (structural dotenvx guard)
 	@python3 .claude/hooks/check-env-encrypted.py --check
+	@python3 scripts/check-env-encrypted.test.py >/dev/null 2>&1 || (python3 scripts/check-env-encrypted.test.py; exit 1)
 
 anchor-ids-check: build-internal ## Fail if any commentable diagram element (node/edge/row) in the built dist/ lacks its stable anchor id
 	@python3 .claude/hooks/check-anchor-ids.py --check dist
