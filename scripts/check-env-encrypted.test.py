@@ -260,6 +260,15 @@ class DotenvForms(unittest.TestCase):
             self.assertEqual(r.returncode, 1, line)
             self.assertIn("API_TOKEN", r.stderr)
 
+    def test_nothing_hides_behind_a_bare_hash(self):
+        r = self.check(b"API_TOKEN=#sk_live_plain\n")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_a_comment_right_after_the_closing_quote(self):
+        r = self.check(b'API_TOKEN="encrypted:abc"#rotated\n')
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_an_unclosed_quote_hides_nothing(self):
         # Even on a public key: an unclosed quote is reported, and when nothing closes it the
         # next lines are still read as keys.

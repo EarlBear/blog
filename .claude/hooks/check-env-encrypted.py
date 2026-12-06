@@ -56,10 +56,12 @@ def _unquote(v: str) -> str:
         end = v.find(v[0], 1)
         # Only spaces and a # comment may follow the closing quote. Anything else (or no
         # closing quote) is the raw text, quotes and all, which is never blank or ciphertext.
-        if end != -1 and re.fullmatch(r"(\s+#.*|\s*)", v[end + 1:]):
+        if end != -1 and re.fullmatch(r"\s*(#.*)?", v[end + 1:]):
             return v[1:end]
         return v
-    cut = re.search(r"(^|\s)#", v)
+    # A comment is "# ..." on its own or " #..." after a value. `KEY=#secret` is not a blank
+    # line with a comment: it is reported, so nothing hides behind a bare #.
+    cut = re.search(r"^#(\s|$)|\s#", v)
     return v[: cut.start()].rstrip() if cut else v
 
 
@@ -121,7 +123,8 @@ def _problems(rel: str, data: bytes) -> list[str]:
         return [f"{rel}: not UTF-8 text, so its values can't be checked — save it as UTF-8."]
     errs: list[str] = []
     open_quote = ""  # inside a quoted value that runs over several lines
-    for i, line in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for i, line in enumerate(lines, 1):
         if open_quote:
             if open_quote in line:
                 open_quote = ""
@@ -138,7 +141,7 @@ def _problems(rel: str, data: bytes) -> list[str]:
             # An unclosed quote: a value that runs over several lines (a PEM key) when a later
             # line closes it, else a broken line. Neither is ciphertext or blank, whatever the
             # key, so it is reported; the value's own lines are then not read as keys.
-            if v[0] in text.split("\n", i)[-1]:
+            if any(v[0] in later for later in lines[i:]):
                 open_quote = v[0]
             ok = False
         else:
