@@ -284,10 +284,19 @@ class DotenvForms(unittest.TestCase):
 
     def test_a_value_on_the_line_after_its_key_is_reported(self):
         # dotenv reads `KEY=` then a quoted value on the next line as KEY's value.
-        for text in (b"API_TOKEN=\n'plain-value'\n", b"API_TOKEN=\n\"plain-value\"\n", b"stray text\n"):
+        # (text, the line reported, a line that must not be reported: the blank key line is fine)
+        cases = (
+            (b"API_TOKEN=\n'plain-value'\n", ":2:", ":1:"),
+            (b"API_TOKEN=\n\"plain-value\"\n", ":2:", ":1:"),
+            (b"stray text\n", ":1:", None),
+        )
+        for text, reported, not_reported in cases:
             r = self.check(text)
             self.assertEqual(r.returncode, 1, text)
-            self.assertIn(":2:" if text.startswith(b"API") else ":1:", r.stderr)
+            self.assertIn(reported, r.stderr)
+            self.assertIn("not KEY=value", r.stderr)
+            if not_reported:
+                self.assertNotIn(not_reported, r.stderr)
 
     def test_an_unclosed_quote_hides_nothing(self):
         # Even on a public key: an unclosed quote is reported, and when nothing closes it the
