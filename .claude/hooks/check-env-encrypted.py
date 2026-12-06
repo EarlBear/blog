@@ -17,8 +17,10 @@ Anything else is a plaintext value sitting in a committed file → fail. The raw
 Modes (mirrors check-task-files.py):
   1. Hook mode (stdin = PostToolUse JSON): if the tool touched a .env* file, re-check the
      tracked/staged .env* set; exit 2 with an explanation on violation so it gets fixed.
-  2. CLI mode (--check / no stdin): check + report, exit 0 clean / 1 on violation. Used by
-     `make check` and the pre-commit hook.
+  2. CLI mode (--check, a terminal, or nothing on stdin): check every tracked .env* file,
+     exit 0 clean / 1 on a violation or when git can't list the files. Used by `make check`
+     and by the setup skills, which run it with no arguments.
+  Hook mode refuses (exit 2) input it can't read, and an edit whose repo git can't find.
 
 Pre-commit usage: `python3 .claude/hooks/check-env-encrypted.py --staged` checks only the
 files staged for commit (so it blocks the actual commit, not unrelated working-tree state).
@@ -135,10 +137,49 @@ def staged_violations(root: Path, files: list[str]) -> tuple[list[str], list[str
     return errs, unreadable
 
 
-def _root(start: Path | None = None) -> Path | None:
-    """The top of the git repo holding start (default: here), or None outside one."""
-    out = _git(start or Path.cwd(), "rev-parse", "--show-toplevel")
-    return None if out is None else Path(out.decode("utf-8", "surrogateescape").strip())
+NOT_A_REPO = "not a repo"
+
+
+def _root(start: Path | None = None) -> Path | str | None:
+    """The top of the git repo holding start (default: here); NOT_A_REPO when start is in no
+    repo; None when git itself failed (missing, refused the folder): the caller must refuse."""
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=start or Path.cwd(), capture_output=True,
+        )
+    except Exception:
+        return None
+    if r.returncode == 0:
+        return Path(r.stdout.decode("utf-8", "surrogateescape").strip())
+    if b"not a git repository" in r.stderr:
+        return NOT_A_REPO
+    return None
+
+
+def _full_check() -> int:
+    """Check every tracked .env* file (make check, and a run with nothing on stdin)."""
+    root = _root()
+    files = _tracked_env_files(root) if isinstance(root, Path) else None
+    if files is None:
+        print("check-env-encrypted: FAIL — git could not list the tracked files, so nothing was checked")
+        return 1
+    errs = violations(root, files)
+    if errs:
+        print("check-env-encrypted: FAIL")
+        print("\n".join("  " + e for e in errs))
+        return 1
+    n = len(files)
+    print(f"check-env-encrypted: OK ({n} tracked .env* file{'s' if n != 1 else ''}, all encrypted/blank)")
+    return 0
+
+
+def _refuse_hook(why: str) -> int:
+    sys.stderr.write(
+        f"check-env-encrypted: {why}, so nothing was checked. Run it with --check to check the "
+        "tracked files.\n"
+    )
+    return 2
 
 
 def main() -> int:
@@ -147,8 +188,8 @@ def main() -> int:
     # --staged: only the files staged for this commit (pre-commit hook), read as staged.
     if "--staged" in args:
         root = _root()
-        files = None if root is None else _staged_env_files(root)
-        if root is None or files is None:
+        files = _staged_env_files(root) if isinstance(root, Path) else None
+        if files is None:
             sys.stderr.write(
                 "check-env-encrypted: git could not list the staged files, so nothing was "
                 "checked — commit blocked. Run `git status` to see what git says, fix it, and "
@@ -171,40 +212,36 @@ def main() -> int:
 
     # --check / CLI: the whole tracked set (make check).
     if "--check" in args or sys.stdin.isatty():
-        root = _root()
-        files = None if root is None else _tracked_env_files(root)
-        if root is None or files is None:
-            print("check-env-encrypted: FAIL — git could not list the tracked files, so nothing was checked")
-            return 1
-        errs = violations(root, files)
-        if errs:
-            print("check-env-encrypted: FAIL")
-            print("\n".join("  " + e for e in errs))
-            return 1
-        n = len(files)
-        print(f"check-env-encrypted: OK ({n} tracked .env* file{'s' if n != 1 else ''}, all encrypted/blank)")
-        return 0
+        return _full_check()
+
+    # Nothing on stdin (a script or skill running it with no arguments): the full check.
+    raw = sys.stdin.read()
+    if not raw.strip():
+        return _full_check()
 
     # Hook mode: PostToolUse JSON on stdin. Only act if a .env* was touched.
     try:
-        payload = json.load(sys.stdin)
+        payload = json.loads(raw)
     except Exception:
-        sys.stderr.write(
-            "check-env-encrypted: expected a tool-use JSON on stdin and could not read one, so "
-            "nothing was checked. Run it with --check to check the tracked files.\n"
-        )
-        return 2
-    tool_input = payload.get("tool_input", {}) or {}
+        return _refuse_hook("expected a tool-use JSON on stdin and could not read one")
+    if not isinstance(payload, dict):
+        return _refuse_hook("the tool-use JSON on stdin is not an object")
+    tool_input = payload.get("tool_input") or {}
+    if not isinstance(tool_input, dict):
+        return _refuse_hook("the tool-use JSON's tool_input is not an object")
     touched = str(tool_input.get("file_path", "") or "").replace("\\", "/")
     if not ENV_GLOB_RE.search(touched):
         return 0
     # Check the repo the edited file is in, not the folder the session started in.
+    session_dir = Path(str(payload.get("cwd") or Path.cwd()))
     edited = Path(touched)
     if not edited.is_absolute():
-        edited = Path(str(payload.get("cwd") or Path.cwd())) / edited
-    root = _root(edited.parent if edited.parent.is_dir() else Path.cwd())
-    if root is None:
+        edited = session_dir / edited
+    root = _root(edited.parent if edited.parent.is_dir() else session_dir)
+    if root == NOT_A_REPO:
         return 0  # the edited file is in no git repo, so nothing here can be committed
+    if root is None:
+        return _refuse_hook("git could not run to find the edited file's repo")
     files = _tracked_env_files(root)
     if files is None:
         sys.stderr.write(

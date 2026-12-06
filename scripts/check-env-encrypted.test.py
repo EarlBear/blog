@@ -137,6 +137,47 @@ class EditHook(unittest.TestCase):
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("could not read one", r.stderr)
 
+    def test_json_that_is_not_an_object_is_refused(self):
+        for text in ("[1, 2]", '"x"', '{"tool_input": ["a"]}'):
+            r = run(self.elsewhere, stdin=text)
+            self.assertEqual(r.returncode, 2, (text, r.stderr))
+            self.assertIn("not an object", r.stderr)
+
+    def test_a_missing_folder_falls_back_to_the_sessions_folder(self):
+        r = run(self.elsewhere, stdin=hook_input("gone/.env", cwd=self.repo))
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_git_failing_is_refused_not_read_as_no_repo(self):
+        env = {**ENV, "PATH": str(self.elsewhere)}  # no git on PATH
+        r = subprocess.run(
+            [sys.executable, str(SCRIPT)], cwd=self.elsewhere, env=env,
+            capture_output=True, text=True, input=hook_input(self.repo / "sub/.env"),
+        )
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("git could not run", r.stderr)
+
+
+class NoArguments(unittest.TestCase):
+    """The setup skills run the script with no arguments and nothing on stdin: a full check."""
+
+    def setUp(self):
+        self.root = temp_root(self)
+        git(self.root, "init", "-q")
+
+    def test_a_clean_repo_passes(self):
+        (self.root / ".env").write_text('API_TOKEN="encrypted:abc"\n')
+        git(self.root, "add", "-f", ".env")
+        r = run(self.root, stdin="")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("OK", r.stdout)
+
+    def test_a_plain_text_value_fails(self):
+        (self.root / ".env").write_text("API_TOKEN=plain-value\n")
+        git(self.root, "add", "-f", ".env")
+        r = run(self.root, stdin="")
+        self.assertEqual(r.returncode, 1, r.stdout)
+
 
 class GitCannotList(unittest.TestCase):
     """Outside a git repository git can't list files: the commit and full checks refuse."""
