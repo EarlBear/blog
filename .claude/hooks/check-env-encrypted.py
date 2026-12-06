@@ -10,7 +10,9 @@ git-tracked (or staged) `.env*` file must be either
   • the dotenvx public key         DOTENV_PUBLIC_KEY="…"   (safe by design — it's public)
   • an empty placeholder           NAME=            (a template line, e.g. in .env.example)
 
-Anything else is a plaintext value sitting in a committed file → fail. The raw `.env` and
+Anything else is a plaintext value sitting in a committed file → fail. So is any line that is
+not KEY=value, a comment or blank: dotenv reads `KEY=` with a quoted value on the next line as
+that key's value, so such a line may hold one. The raw `.env` and
 `.env.keys` are gitignored, so in practice this polices `.env.example` and anything a
 `git add -f` tries to sneak in.
 
@@ -142,8 +144,9 @@ def _line_problems(rel: str, lines: list[str]) -> list[str]:
             # value on the next line is KEY's value. Report it rather than skip it.
             errs.append(
                 f"{rel}:{i}: a line that is not KEY=value, a comment or blank in a committed "
-                f".env* — it may be a value dotenv reads; move it onto its key's line and run "
-                f"`make encrypt`."
+                f".env* — dotenv may read it as the value of the key above it. If it is a value, "
+                f"put it on its key's line and run `make encrypt`; otherwise delete it or make it "
+                f"a comment (#)."
             )
             continue
         key, raw = m.group(1), m.group(2)
