@@ -248,9 +248,19 @@ class DotenvForms(unittest.TestCase):
         self.assertIn("NOTE", r.stderr)
         self.assertNotIn("name", r.stderr)
 
-    def test_comments_and_backticks_read_as_dotenv_reads_them(self):
-        r = self.check(b'API_TOKEN="encrypted:abc" # rotated in May\nEMPTY= # a template line\nTICK=``\n')
+    def test_backtick_quotes_are_quotes(self):
+        r = self.check(b'API_TOKEN=`encrypted:abc`\nTICK=``\n')
         self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_a_trailing_comment_is_read_as_part_of_the_value(self):
+        # Its text is committed, so a secret could sit in it: reported, as before this PR.
+        for line in (b'API_TOKEN="encrypted:abc" # sk_live_plain\n', b"API_TOKEN= # sk_live_plain\n"):
+            r = self.check(line)
+            self.assertEqual(r.returncode, 1, line)
+
+    def test_only_dotenv_line_breaks_split_lines(self):
+        r = self.check("API_TOKEN=\u2028OTHER=plain\n".encode())
+        self.assertEqual(r.returncode, 1, r.stderr)
 
     def test_text_after_a_closing_quote_is_part_of_the_value(self):
         # dotenv reads the whole raw text, so a quoted blank or ciphertext with more after it
@@ -264,10 +274,6 @@ class DotenvForms(unittest.TestCase):
         r = self.check(b"API_TOKEN=#sk_live_plain\n")
         self.assertEqual(r.returncode, 1, r.stderr)
         self.assertIn("API_TOKEN", r.stderr)
-
-    def test_a_comment_right_after_the_closing_quote(self):
-        r = self.check(b'API_TOKEN="encrypted:abc"#rotated\n')
-        self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_an_unclosed_quote_hides_nothing(self):
         # Even on a public key: an unclosed quote is reported, and when nothing closes it the

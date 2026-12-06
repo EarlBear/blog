@@ -49,20 +49,15 @@ QUOTES = "\"'`"
 
 
 def _unquote(v: str) -> str:
-    """The value as dotenv reads it: inside its quotes (" ' or `), and an unquoted value up to a
-    ` #` comment."""
+    """The value inside its quotes (" ' or `). Nothing may follow the closing quote, not even a
+    comment: a comment's text is committed too, so it is read as part of the value and a secret
+    can't hide in it. Unquoted values are taken whole for the same reason."""
     v = v.strip()
     if v and v[0] in QUOTES:
         end = v.find(v[0], 1)
-        # Only spaces and a # comment may follow the closing quote. Anything else (or no
-        # closing quote) is the raw text, quotes and all, which is never blank or ciphertext.
-        if end != -1 and re.fullmatch(r"\s*(#.*)?", v[end + 1:]):
+        if end != -1 and not v[end + 1:].strip():
             return v[1:end]
-        return v
-    # A comment is "# ..." on its own or " #..." after a value. `KEY=#secret` is not a blank
-    # line with a comment: it is reported, so nothing hides behind a bare #.
-    cut = re.search(r"^#(\s|$)|\s#", v)
-    return v[: cut.start()].rstrip() if cut else v
+    return v
 
 
 def _is_ok_value(key: str, raw: str) -> bool:
@@ -123,7 +118,9 @@ def _problems(rel: str, data: bytes) -> list[str]:
         return [f"{rel}: not UTF-8 text, so its values can't be checked — save it as UTF-8."]
     errs: list[str] = []
     open_quote = ""  # inside a quoted value that runs over several lines
-    lines = text.splitlines()
+    # Only the line breaks dotenv knows: str.splitlines() also breaks at \x0b, \x85, U+2028
+    # and others, which would let a value hide on a "line" dotenv never sees.
+    lines = re.split(r"\r\n|\r|\n", text)
     for i, line in enumerate(lines, 1):
         if open_quote:
             if open_quote in line:
