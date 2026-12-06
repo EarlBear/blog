@@ -23,6 +23,10 @@ fi
 # Structural dotenvx guard: gitleaks only catches secret-SHAPED values; this fails a commit
 # if a staged .env* file has ANY plaintext value (must be `encrypted:`, blank, or the public
 # key). Catches a forgotten `make encrypt` after `make decrypt`, or a plaintext config value.
-if command -v python3 >/dev/null 2>&1; then
-    python3 .claude/hooks/check-env-encrypted.py --staged || exit 1
+# No python3 means the check can't run, and a check that can't run blocks the commit.
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "ERROR: python3 is not installed, so the .env* plaintext check can't run. Commit blocked."
+    echo "Install it (brew install python) and commit again."
+    exit 1
 fi
+python3 .claude/hooks/check-env-encrypted.py --staged || exit 1
