@@ -45,11 +45,18 @@ PUBLIC_KEYS = {"DOTENV_PUBLIC_KEY"}
 FULL_CHECK = "make secrets-check"
 
 
+QUOTES = "\"'`"
+
+
 def _unquote(v: str) -> str:
+    """The value as dotenv reads it: inside its quotes (" ' or `), and an unquoted value up to a
+    ` #` comment."""
     v = v.strip()
-    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
-        return v[1:-1]
-    return v
+    if v and v[0] in QUOTES:
+        end = v.find(v[0], 1)
+        return v[1:end] if end != -1 else v[1:]
+    cut = re.search(r"(^|\s)#", v)
+    return v[: cut.start()].rstrip() if cut else v
 
 
 def _is_ok_value(key: str, raw: str) -> bool:
@@ -104,9 +111,17 @@ def _problems(rel: str, data: bytes) -> list[str]:
     if b"\0" in data:
         # UTF-16 or binary: decoding it as UTF-8 leaves no line the checks can read.
         return [f"{rel}: not UTF-8 text (it has NUL bytes), so its values can't be checked — save it as UTF-8."]
-    text = data.decode("utf-8-sig", "ignore")  # -sig: a byte-order mark would hide line 1
+    try:
+        text = data.decode("utf-8-sig")  # -sig: a byte-order mark would hide line 1
+    except UnicodeDecodeError:
+        return [f"{rel}: not UTF-8 text, so its values can't be checked — save it as UTF-8."]
     errs: list[str] = []
+    open_quote = ""  # inside a quoted value that runs over several lines
     for i, line in enumerate(text.splitlines(), 1):
+        if open_quote:
+            if open_quote in line:
+                open_quote = ""
+            continue  # a line of the value, not a key
         s = line.strip()
         if not s or s.startswith("#"):
             continue
@@ -114,7 +129,14 @@ def _problems(rel: str, data: bytes) -> list[str]:
         if not m:
             continue
         key, raw = m.group(1), m.group(2)
-        if not _is_ok_value(key, raw):
+        v = raw.strip()
+        if v and v[0] in QUOTES and v.find(v[0], 1) == -1:
+            # A value that runs over several lines (a PEM key) is never ciphertext or blank.
+            open_quote = v[0]
+            ok = key in PUBLIC_KEYS
+        else:
+            ok = _is_ok_value(key, raw)
+        if not ok:
             errs.append(
                 f"{rel}:{i}: PLAINTEXT value for {key} in a committed .env* — "
                 f"run `make encrypt` (or blank it if this is a template)."
@@ -144,7 +166,7 @@ def staged_violations(root: Path, files: list[str]) -> tuple[list[str], list[str
     errs: list[str] = []
     unreadable: list[str] = []
     for rel in files:
-        out = _git(root, "show", f":{rel}")
+        out = _git(root, "show", f":0:{rel}")
         if out is None:
             unreadable.append(rel)
             continue
@@ -174,6 +196,19 @@ def _root(start: Path | None = None) -> Path | str | None:
     if b"not a git repository" in r.stderr:
         return NOT_A_REPO
     return None
+
+
+def _same_repo(root: Path) -> bool | None:
+    """Whether root is a checkout of this script's own repo (any worktree of it); None when git
+    can't say (the caller must refuse)."""
+    dirs = [_git(p, "rev-parse", "--path-format=absolute", "--git-common-dir") for p in (root, OWN_ROOT)]
+    if None in dirs:
+        return None
+    a, b = (d.decode("utf-8", "surrogateescape").strip() for d in dirs)
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return None
 
 
 def _full_check() -> int:
@@ -235,7 +270,7 @@ def main() -> int:
 
     # Nothing on stdin (a script or skill running it with no arguments): the full check.
     try:
-        raw = sys.stdin.read()
+        raw = sys.stdin.buffer.read().decode("utf-8")
     except UnicodeDecodeError:
         return _refuse_hook("the input on stdin is not UTF-8 text")
     if not raw.strip():
@@ -248,6 +283,8 @@ def main() -> int:
         return _refuse_hook("expected a tool-use JSON on stdin and could not read one")
     if not isinstance(payload, dict):
         return _refuse_hook("the tool-use JSON on stdin is not an object")
+    if "hook_event_name" not in payload and "tool_name" not in payload:
+        return _full_check()  # not a hook's payload: a script piping something in
     tool_input = payload.get("tool_input")
     if tool_input is None:
         tool_input = {}
@@ -266,7 +303,10 @@ def main() -> int:
         return 0  # the edited file is in no git repo, so nothing here can be committed
     if root is None:
         return _refuse_hook("git failed or refused the folder while finding the edited file's repo")
-    if root.resolve() != OWN_ROOT:
+    same = _same_repo(root)
+    if same is None:
+        return _refuse_hook("git could not tell whether the edited file is in this repo")
+    if not same:
         return 0  # another repo's .env* file: that repo's own rules apply, not this one's
     files = _tracked_env_files(root)
     if files is None:

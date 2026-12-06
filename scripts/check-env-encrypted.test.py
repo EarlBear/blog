@@ -54,7 +54,7 @@ def temp_root(test):
 
 
 def hook_input(path, cwd=None):
-    payload = {"tool_input": {"file_path": str(path)}}
+    payload = {"hook_event_name": "PostToolUse", "tool_name": "Edit", "tool_input": {"file_path": str(path)}}
     if cwd is not None:
         payload["cwd"] = str(cwd)
     return json.dumps(payload)
@@ -160,7 +160,8 @@ class EditHook(unittest.TestCase):
         self.assertIn("could not read one", r.stderr)
 
     def test_json_that_is_not_an_object_is_refused(self):
-        for text in ("[1, 2]", '"x"', '{"tool_input": ["a"]}', '{"tool_input": []}', '{"tool_input": ""}'):
+        hook = '"hook_event_name": "PostToolUse", '
+        for text in ("[1, 2]", '"x"', "{" + hook + '"tool_input": ["a"]}', "{" + hook + '"tool_input": []}', "{" + hook + '"tool_input": ""}'):
             r = self.hook(self.elsewhere, text)
             self.assertEqual(r.returncode, 2, (text, r.stderr))
             self.assertIn("not an object", r.stderr)
@@ -180,9 +181,25 @@ class EditHook(unittest.TestCase):
         # git prints its errors in the user's language; the check runs git in the C locale.
         (self.elsewhere / ".env").write_text("API_TOKEN=plain-value\n")
         env = {**ENV, "LANG": "de_DE.UTF-8", "LC_ALL": "de_DE.UTF-8", "LANGUAGE": "de"}
+        probe = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=self.elsewhere, env=env, capture_output=True, text=True)
+        if "not a git repository" in probe.stderr:
+            self.skipTest("git here prints English under de_DE, so this can't show the C-locale fix")
         r = self.hook(self.elsewhere, hook_input(self.elsewhere / ".env"), env=env)
         self.assertEqual(r.returncode, 0, r.stderr)
 
+
+    def test_an_edit_in_a_linked_worktree_of_this_repo_is_checked(self):
+        git(self.repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "one")
+        wt = temp_root(self) / "wt"
+        git(self.repo, "worktree", "add", "-q", str(wt))
+        r = self.hook(self.elsewhere, hook_input(wt / "sub/.env"))
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_json_that_is_not_a_hook_payload_gets_the_full_check(self):
+        r = self.hook(self.repo, '{"anything": 1}')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("FAIL", r.stdout)
 
     def test_an_edit_in_another_repo_is_left_to_that_repo(self):
         other = temp_root(self)
@@ -223,6 +240,30 @@ class DotenvForms(unittest.TestCase):
             r = self.check(line)
             self.assertEqual(r.returncode, 1, (line, r.stderr))
             self.assertIn(key, r.stderr)
+
+    def test_a_multi_line_value_is_one_value(self):
+        # Lines inside the quotes are not keys; the value itself is plain text.
+        r = self.check(b'NOTE="first line\nname: value\nlast"\nOTHER=\n')
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("NOTE", r.stderr)
+        self.assertNotIn("name", r.stderr)
+
+    def test_comments_and_backticks_read_as_dotenv_reads_them(self):
+        r = self.check(b'API_TOKEN="encrypted:abc" # rotated in May\nEMPTY= # a template line\nTICK=``\n')
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_a_value_that_is_not_utf8_is_refused(self):
+        r = self.check(b"API_TOKEN=caf\xe9\n")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("not UTF-8", r.stderr)
+
+    def test_a_path_that_looks_like_a_stage_is_read(self):
+        (self.root / "1:x").mkdir()
+        (self.root / "1:x/.env").write_text("API_TOKEN=plain-value\n")
+        git(self.root, "add", "-f", "1:x/.env")
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
 
     def test_an_unreadable_tracked_file_fails_the_full_check(self):
         (self.root / ".env").write_text('API_TOKEN="encrypted:abc"\n')
