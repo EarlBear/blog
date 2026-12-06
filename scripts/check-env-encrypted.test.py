@@ -258,9 +258,16 @@ class DotenvForms(unittest.TestCase):
             r = self.check(line)
             self.assertEqual(r.returncode, 1, line)
 
-    def test_only_dotenv_line_breaks_split_lines(self):
-        r = self.check("API_TOKEN=\u2028OTHER=plain\n".encode())
-        self.assertEqual(r.returncode, 1, r.stderr)
+    def test_nothing_hides_behind_an_unusual_line_break(self):
+        # Read both ways: U+2028 inside a value, and U+2028 starting a "line" after a comment.
+        for text in ("API_TOKEN=\u2028OTHER=plain\n", "# note\u2028OTHER=plain\n"):
+            r = self.check(text.encode())
+            self.assertEqual(r.returncode, 1, text)
+            self.assertIn("OTHER", r.stderr)
+
+    def test_a_public_key_for_another_environment_passes(self):
+        r = self.check(b"DOTENV_PUBLIC_KEY_PRODUCTION=03abc\n")
+        self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_text_after_a_closing_quote_is_part_of_the_value(self):
         # dotenv reads the whole raw text, so a quoted blank or ciphertext with more after it

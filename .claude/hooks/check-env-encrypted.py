@@ -64,7 +64,7 @@ def _is_ok_value(key: str, raw: str) -> bool:
     val = _unquote(raw)
     if val == "":
         return True  # empty placeholder — a template line
-    if key in PUBLIC_KEYS:
+    if key in PUBLIC_KEYS or key.startswith("DOTENV_PUBLIC_KEY_"):  # dotenvx: one per environment
         return True  # dotenvx public key is meant to be public
     if val.startswith("encrypted:"):
         return True  # dotenvx ciphertext
@@ -116,11 +116,18 @@ def _problems(rel: str, data: bytes) -> list[str]:
         text = data.decode("utf-8-sig")  # -sig: a byte-order mark would hide line 1
     except UnicodeDecodeError:
         return [f"{rel}: not UTF-8 text, so its values can't be checked — save it as UTF-8."]
+    # Read twice, and report what either reading finds. Split only at \r and \n, a value
+    # could hide after U+2028 (dotenv's multi-line regex starts a line there); split at every
+    # break str.splitlines() knows, one could hide on a "line" dotenv never sees.
+    errs: list[str] = []
+    for lines in (re.split(r"\r\n|\r|\n", text), text.splitlines()):
+        errs += [e for e in _line_problems(rel, lines) if e not in errs]
+    return errs
+
+
+def _line_problems(rel: str, lines: list[str]) -> list[str]:
     errs: list[str] = []
     open_quote = ""  # inside a quoted value that runs over several lines
-    # Only the line breaks dotenv knows: str.splitlines() also breaks at \x0b, \x85, U+2028
-    # and others, which would let a value hide on a "line" dotenv never sees.
-    lines = re.split(r"\r\n|\r|\n", text)
     for i, line in enumerate(lines, 1):
         if open_quote:
             if open_quote in line:
