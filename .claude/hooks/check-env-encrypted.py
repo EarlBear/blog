@@ -23,6 +23,8 @@ Modes (mirrors check-task-files.py):
 Pre-commit usage: `python3 .claude/hooks/check-env-encrypted.py --staged` checks only the
 files staged for commit (so it blocks the actual commit, not unrelated working-tree state).
 """
+from __future__ import annotations
+
 import json
 import re
 import subprocess
@@ -35,6 +37,8 @@ ENV_GLOB_RE = re.compile(r"(^|/)\.env(\.[^/]+)?$")
 KV_RE = re.compile(r'^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$')
 # Keys whose value is public by design (safe to store plaintext).
 PUBLIC_KEYS = {"DOTENV_PUBLIC_KEY"}
+# The command that runs the full check in this repo (named in the edit hook's error).
+FULL_CHECK = "make secrets-check"
 
 
 def _unquote(v: str) -> str:
@@ -55,79 +59,110 @@ def _is_ok_value(key: str, raw: str) -> bool:
     return False  # a plaintext value in a committed .env* → not allowed
 
 
-def _tracked_env_files(root: Path) -> "list[str] | None":
-    """The tracked .env* files, or None when git can't list them (so the caller fails, not passes)."""
+def _git(cwd: Path, *args: str) -> bytes | None:
+    """git's output, or None when git fails or can't run (the caller must refuse, not pass)."""
     try:
-        out = subprocess.run(
-            ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True
+        return subprocess.run(
+            ["git", *args], cwd=cwd, capture_output=True, check=True
         ).stdout
     except Exception:
         return None
-    return [p for p in out.splitlines() if ENV_GLOB_RE.search(p)]
 
 
-def _staged_env_files(root: Path) -> "list[str] | None":
-    """The staged .env* files, or None when git can't list them (so the caller fails, not passes)."""
-    try:
-        out = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
-            cwd=root, capture_output=True, text=True, check=True,
-        ).stdout
-    except Exception:
-        return None
-    return [p for p in out.splitlines() if ENV_GLOB_RE.search(p)]
+def _env_paths(out: bytes) -> list[str]:
+    # -z output: no quoting, so a path with non-ASCII characters is matched as it is.
+    names = out.decode("utf-8", "surrogateescape").split("\0")
+    return [p for p in names if p and ENV_GLOB_RE.search(p)]
+
+
+def _tracked_env_files(root: Path) -> list[str] | None:
+    """The tracked .env* files, or None when git can't list them (the caller must refuse)."""
+    out = _git(root, "ls-files", "-z")
+    return None if out is None else _env_paths(out)
+
+
+def _staged_env_files(root: Path) -> list[str] | None:
+    """The staged .env* files, or None when git can't list them (the caller must refuse).
+
+    --no-renames: a file renamed into a .env* name shows as added, so it is checked too.
+    """
+    out = _git(
+        root, "diff", "--cached", "--name-only", "-z", "--no-renames", "--diff-filter=ACMT"
+    )
+    return None if out is None else _env_paths(out)
+
+
+def _problems(rel: str, text: str) -> list[str]:
+    errs: list[str] = []
+    for i, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        m = KV_RE.match(line)
+        if not m:
+            continue
+        key, raw = m.group(1), m.group(2)
+        if not _is_ok_value(key, raw):
+            errs.append(
+                f"{rel}:{i}: PLAINTEXT value for {key} in a committed .env* — "
+                f"run `make encrypt` (or blank it if this is a template)."
+            )
+    return errs
 
 
 def violations(root: Path, files: list[str]) -> list[str]:
+    """Plaintext values in the working-tree copies of files (make check, the edit hook)."""
     errs: list[str] = []
     for rel in files:
         f = root / rel
         if not f.exists():
-            continue
-        for i, line in enumerate(
-            f.read_text(encoding="utf-8", errors="ignore").splitlines(), 1
-        ):
-            s = line.strip()
-            if not s or s.startswith("#"):
-                continue
-            m = KV_RE.match(line)
-            if not m:
-                continue
-            key, raw = m.group(1), m.group(2)
-            if not _is_ok_value(key, raw):
-                errs.append(
-                    f"{rel}:{i}: PLAINTEXT value for {key} in a committed .env* — "
-                    f"run `make encrypt` (or blank it if this is a template)."
-                )
+            continue  # tracked but deleted here: the deletion is what a commit would hold
+        errs += _problems(rel, f.read_text(encoding="utf-8", errors="ignore"))
     return errs
 
 
-def _root() -> Path:
-    try:
-        top = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            capture_output=True, text=True, check=True,
-        ).stdout.strip()
-        return Path(top)
-    except Exception:
-        return Path.cwd()
+def staged_violations(root: Path, files: list[str]) -> tuple[list[str], list[str]]:
+    """Plaintext values in the staged copies (what the commit holds), and the files git
+    could not show (the caller must refuse)."""
+    errs: list[str] = []
+    unreadable: list[str] = []
+    for rel in files:
+        out = _git(root, "show", f":{rel}")
+        if out is None:
+            unreadable.append(rel)
+            continue
+        errs += _problems(rel, out.decode("utf-8", "ignore"))
+    return errs, unreadable
+
+
+def _root(start: Path | None = None) -> Path | None:
+    """The top of the git repo holding start (default: here), or None outside one."""
+    out = _git(start or Path.cwd(), "rev-parse", "--show-toplevel")
+    return None if out is None else Path(out.decode("utf-8", "surrogateescape").strip())
 
 
 def main() -> int:
     args = set(sys.argv[1:])
-    root = _root()
 
-    # --staged: only the files staged for this commit (pre-commit hook).
+    # --staged: only the files staged for this commit (pre-commit hook), read as staged.
     if "--staged" in args:
-        files = _staged_env_files(root)
-        if files is None:
+        root = _root()
+        files = None if root is None else _staged_env_files(root)
+        if root is None or files is None:
             sys.stderr.write(
                 "check-env-encrypted: git could not list the staged files, so nothing was "
                 "checked — commit blocked. Run `git status` to see what git says, fix it, and "
                 "commit again.\n"
             )
             return 1
-        errs = violations(root, files)
+        errs, unreadable = staged_violations(root, files)
+        if unreadable:
+            sys.stderr.write(
+                "check-env-encrypted: git could not show the staged copy of "
+                + ", ".join(unreadable)
+                + ", so it was not checked — commit blocked.\n"
+            )
+            return 1
         if errs:
             sys.stderr.write("Plaintext secret in a staged .env* file — commit blocked:\n")
             sys.stderr.write("\n".join("  " + e for e in errs) + "\n")
@@ -136,8 +171,9 @@ def main() -> int:
 
     # --check / CLI: the whole tracked set (make check).
     if "--check" in args or sys.stdin.isatty():
-        files = _tracked_env_files(root)
-        if files is None:
+        root = _root()
+        files = None if root is None else _tracked_env_files(root)
+        if root is None or files is None:
             print("check-env-encrypted: FAIL — git could not list the tracked files, so nothing was checked")
             return 1
         errs = violations(root, files)
@@ -153,14 +189,28 @@ def main() -> int:
     try:
         payload = json.load(sys.stdin)
     except Exception:
-        return 0
+        sys.stderr.write(
+            "check-env-encrypted: expected a tool-use JSON on stdin and could not read one, so "
+            "nothing was checked. Run it with --check to check the tracked files.\n"
+        )
+        return 2
     tool_input = payload.get("tool_input", {}) or {}
-    touched = str(tool_input.get("file_path", "") or "")
-    if not ENV_GLOB_RE.search(touched.replace("\\", "/")):
+    touched = str(tool_input.get("file_path", "") or "").replace("\\", "/")
+    if not ENV_GLOB_RE.search(touched):
         return 0
+    # Check the repo the edited file is in, not the folder the session started in.
+    edited = Path(touched)
+    if not edited.is_absolute():
+        edited = Path(str(payload.get("cwd") or Path.cwd())) / edited
+    root = _root(edited.parent if edited.parent.is_dir() else Path.cwd())
+    if root is None:
+        return 0  # the edited file is in no git repo, so nothing here can be committed
     files = _tracked_env_files(root)
     if files is None:
-        sys.stderr.write("check-env-encrypted: git could not list the tracked files, so nothing was checked.\n")
+        sys.stderr.write(
+            f"check-env-encrypted: git could not list the tracked files in {root}, so the .env* "
+            f"files were not checked. Run `{FULL_CHECK}` once git works again.\n"
+        )
         return 2
     errs = violations(root, files)
     if errs:

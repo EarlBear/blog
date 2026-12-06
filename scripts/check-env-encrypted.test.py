@@ -1,8 +1,10 @@
-"""Tests for .claude/hooks/check-env-encrypted.py: it blocks a plain-text .env value, and it
-refuses (never passes) when git can't list the files it should check.
+"""Tests for .claude/hooks/check-env-encrypted.py: it blocks a plain-text .env value in what a
+commit holds, and it refuses (never passes) when git can't list or show the files it should
+check.
 
 Run: python3 scripts/check-env-encrypted.test.py  (make check runs it)
 """
+import json
 import os
 import subprocess
 import sys
@@ -11,14 +13,16 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / ".claude/hooks/check-env-encrypted.py"
-# No personal git config and no inherited GIT_DIR/GIT_INDEX_FILE/GIT_WORK_TREE (set when run
-# from inside a git hook), so the temp repos behave the same on every machine. The ceiling stops
-# git from finding a repo above the temp dir, so GitCannotList really is outside a repository.
+# No personal git config, and no inherited GIT_* settings (a git hook sets GIT_DIR and
+# GIT_INDEX_FILE), so the temp repos behave the same on every machine. The ceiling stops git
+# looking above the temp folder, so a temp folder inside some other repo can't make "not a repo"
+# pass.
+_TMP = tempfile.gettempdir()
 ENV = {
     **{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
     "GIT_CONFIG_GLOBAL": "/dev/null",
     "GIT_CONFIG_NOSYSTEM": "1",
-    "GIT_CEILING_DIRECTORIES": os.path.realpath(tempfile.gettempdir()),
+    "GIT_CEILING_DIRECTORIES": os.pathsep.join(sorted({_TMP, os.path.realpath(_TMP)})),
 }
 
 
@@ -34,10 +38,17 @@ def git(cwd, *args):
 
 
 def temp_root(test):
-    """A fresh temp directory, removed when the test ends."""
+    """A fresh temp folder, removed when the test ends."""
     d = tempfile.TemporaryDirectory()
     test.addCleanup(d.cleanup)
     return Path(d.name)
+
+
+def hook_input(path, cwd=None):
+    payload = {"tool_input": {"file_path": str(path)}}
+    if cwd is not None:
+        payload["cwd"] = str(cwd)
+    return json.dumps(payload)
 
 
 class StagedCheck(unittest.TestCase):
@@ -45,11 +56,13 @@ class StagedCheck(unittest.TestCase):
         self.root = temp_root(self)
         git(self.root, "init", "-q")
 
-    def stage(self, text):
-        (self.root / ".env").write_text(text)
-        # -f: a developer's global excludes file (~/.config/git/ignore, which GIT_CONFIG_GLOBAL
-        # does not turn off) often ignores .env, and a plain `git add` would then fail.
-        git(self.root, "add", "-f", ".env")
+    def stage(self, text, name=".env"):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        # -f: a personal excludes file (~/.config/git/ignore, which GIT_CONFIG_GLOBAL does not
+        # turn off) often ignores .env, and a plain `git add` would then fail.
+        git(self.root, "add", "-f", name)
 
     def test_a_plain_text_value_blocks_the_commit(self):
         self.stage("API_TOKEN=plain-value\n")
@@ -62,6 +75,33 @@ class StagedCheck(unittest.TestCase):
         r = run(self.root, "--staged")
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_the_staged_copy_is_checked_not_the_one_on_disk(self):
+        self.stage("API_TOKEN=plain-value\n")
+        (self.root / ".env").write_text('API_TOKEN="encrypted:abc"\n')
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_a_staged_file_deleted_from_disk_is_still_checked(self):
+        self.stage("API_TOKEN=plain-value\n")
+        (self.root / ".env").unlink()
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+
+    def test_a_rename_into_a_dotenv_name_is_checked(self):
+        self.stage("API_TOKEN=plain-value\n", name="notes.txt")
+        git(self.root, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "one")
+        git(self.root, "mv", "notes.txt", ".env")
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+
+    def test_a_dotenv_under_a_non_ascii_folder_is_checked(self):
+        self.stage("API_TOKEN=plain-value\n", name="café/.env")
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        r = run(self.root, "--check")
+        self.assertEqual(r.returncode, 1, r.stdout)
+
     def test_full_check_blocks_a_tracked_plain_text_value(self):
         self.stage("API_TOKEN=plain-value\n")
         r = run(self.root, "--check")
@@ -69,8 +109,37 @@ class StagedCheck(unittest.TestCase):
         self.assertIn("FAIL", r.stdout)
 
 
+class EditHook(unittest.TestCase):
+    def setUp(self):
+        self.repo = temp_root(self)
+        git(self.repo, "init", "-q")
+        (self.repo / "sub").mkdir()
+        (self.repo / "sub/.env").write_text("API_TOKEN=plain-value\n")
+        git(self.repo, "add", "-f", "sub/.env")
+        self.elsewhere = temp_root(self)
+
+    def test_an_edit_in_a_repo_is_checked_from_any_starting_folder(self):
+        r = run(self.elsewhere, stdin=hook_input(self.repo / "sub/.env"))
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_a_relative_path_is_read_from_the_sessions_folder(self):
+        r = run(self.elsewhere, stdin=hook_input("sub/.env", cwd=self.repo))
+        self.assertEqual(r.returncode, 2, r.stderr)
+
+    def test_an_edit_outside_any_repo_is_left_alone(self):
+        (self.elsewhere / ".env").write_text("API_TOKEN=plain-value\n")
+        r = run(self.elsewhere, stdin=hook_input(self.elsewhere / ".env"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_input_that_is_not_json_is_refused(self):
+        r = run(self.elsewhere, stdin="not json")
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("could not read one", r.stderr)
+
+
 class GitCannotList(unittest.TestCase):
-    """Outside a git repository git can't list files: every mode must refuse, not pass."""
+    """Outside a git repository git can't list files: the commit and full checks refuse."""
 
     def setUp(self):
         self.root = temp_root(self)
@@ -85,11 +154,6 @@ class GitCannotList(unittest.TestCase):
         r = run(self.root, "--check")
         self.assertEqual(r.returncode, 1, r.stdout)
         self.assertIn("could not list the tracked files", r.stdout)
-
-    def test_edit_hook_refuses(self):
-        r = run(self.root, stdin='{"tool_input": {"file_path": ".env"}}')
-        self.assertEqual(r.returncode, 2, r.stderr)
-        self.assertIn("could not list the tracked files", r.stderr)
 
 
 if __name__ == "__main__":
