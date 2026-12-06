@@ -19,9 +19,10 @@
 #
 # How it reads moved files: --no-renames shows a moved or renamed file as the old path deleted and
 # the new path added in full. With rename detection on (git's default), a move shows only a
-# "rename from/to" header and no lines, so a secret first committed under a path .gitleaks.toml
-# allowlists, then moved to an ordinary path, would never be read. The cost: every move rescans
-# the whole file under its new path, so a finding accepted under the old path is found again.
+# "rename from/to" header and only the lines it changed, so a secret first committed under a path
+# .gitleaks.toml allowlists, then moved to an ordinary path, would never be read. The cost: every
+# move rescans the whole file under its new path, so a finding accepted under the old path is
+# found again.
 #
 # What this check can't stop:
 # - On a pull request, GitHub runs the PR's own copy of this file, the Makefile, the workflow,
@@ -108,8 +109,11 @@ else
 fi
 
 # gitleaks exits 0 and says "no leaks found" when its own `git log` fails. Run the same `git log`
-# first, so a range this checkout can't read (or a git older than 2.36) stops here.
-if ! git log -1 --format=%H --no-renames --diff-merges=remerge "$range" -- >/dev/null; then
+# first, so a range this checkout can't read (or a git older than 2.36) stops here. Both runs take
+# their diff options from log_opts so the check can't drift from the scan.
+log_opts='--no-renames --diff-merges=remerge'
+# shellcheck disable=SC2086 # log_opts is a list of options
+if ! git log -1 --format=%H $log_opts "$range" -- >/dev/null; then
   echo "secret-scan-ci: git cannot list '$range' in this checkout, so nothing would be scanned. Run git fetch, pass a BASE this checkout has, or update git (2.36 or later)." >&2
   exit 2
 fi
@@ -155,7 +159,7 @@ GIT_CONFIG_COUNT=9 \
   GIT_CONFIG_KEY_7=log.abbrevCommit GIT_CONFIG_VALUE_7=false \
   GIT_CONFIG_KEY_8=core.attributesFile GIT_CONFIG_VALUE_8=/dev/null \
   gitleaks git --no-banner --redact --report-format json --report-path "$tmp/report.json" \
-  --log-opts="--no-textconv --no-renames --diff-merges=remerge $range --" . 2>"$tmp/log"
+  --log-opts="--no-textconv $log_opts $range --" . 2>"$tmp/log"
 status=$?
 cat "$tmp/log" >&2
 
