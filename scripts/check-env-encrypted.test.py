@@ -6,6 +6,7 @@ Run: python3 scripts/check-env-encrypted.test.py  (make check runs it)
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,11 +27,19 @@ ENV = {
 }
 
 
-def run(cwd, *args, stdin=None, env=ENV):
+def run(cwd, *args, stdin=None, env=ENV, script=SCRIPT):
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *args], cwd=cwd, env=env,
+        [sys.executable, str(script), *args], cwd=cwd, env=env,
         capture_output=True, text=True, input=stdin,
     )
+
+
+def install(repo):
+    """A copy of the script inside repo's .claude/hooks/: the edit hook judges only its own repo."""
+    dest = repo / ".claude/hooks/check-env-encrypted.py"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(SCRIPT, dest)
+    return dest
 
 
 def git(cwd, *args):
@@ -125,41 +134,45 @@ class EditHook(unittest.TestCase):
         (self.repo / "sub").mkdir()
         (self.repo / "sub/.env").write_text("API_TOKEN=plain-value\n")
         git(self.repo, "add", "-f", "sub/.env")
+        self.script = install(self.repo)
         self.elsewhere = temp_root(self)
 
+    def hook(self, cwd, stdin, env=ENV):
+        return run(cwd, stdin=stdin, env=env, script=self.script)
+
     def test_an_edit_in_a_repo_is_checked_from_any_starting_folder(self):
-        r = run(self.elsewhere, stdin=hook_input(self.repo / "sub/.env"))
+        r = self.hook(self.elsewhere, hook_input(self.repo / "sub/.env"))
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("API_TOKEN", r.stderr)
 
     def test_a_relative_path_is_read_from_the_sessions_folder(self):
-        r = run(self.elsewhere, stdin=hook_input("sub/.env", cwd=self.repo))
+        r = self.hook(self.elsewhere, hook_input("sub/.env", cwd=self.repo))
         self.assertEqual(r.returncode, 2, r.stderr)
 
     def test_an_edit_outside_any_repo_is_left_alone(self):
         (self.elsewhere / ".env").write_text("API_TOKEN=plain-value\n")
-        r = run(self.elsewhere, stdin=hook_input(self.elsewhere / ".env"))
+        r = self.hook(self.elsewhere, hook_input(self.elsewhere / ".env"))
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_input_that_is_not_json_is_refused(self):
-        r = run(self.elsewhere, stdin="not json")
+        r = self.hook(self.elsewhere, "not json")
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("could not read one", r.stderr)
 
     def test_json_that_is_not_an_object_is_refused(self):
-        for text in ("[1, 2]", '"x"', '{"tool_input": ["a"]}'):
-            r = run(self.elsewhere, stdin=text)
+        for text in ("[1, 2]", '"x"', '{"tool_input": ["a"]}', '{"tool_input": []}', '{"tool_input": ""}'):
+            r = self.hook(self.elsewhere, text)
             self.assertEqual(r.returncode, 2, (text, r.stderr))
             self.assertIn("not an object", r.stderr)
 
     def test_a_missing_folder_falls_back_to_the_sessions_folder(self):
-        r = run(self.elsewhere, stdin=hook_input("gone/.env", cwd=self.repo))
+        r = self.hook(self.elsewhere, hook_input("gone/.env", cwd=self.repo))
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("API_TOKEN", r.stderr)
 
     def test_git_failing_is_refused_not_read_as_no_repo(self):
         env = {**ENV, "PATH": str(self.elsewhere)}  # no git on PATH
-        r = run(self.elsewhere, stdin=hook_input(self.repo / "sub/.env"), env=env)
+        r = self.hook(self.elsewhere, hook_input(self.repo / "sub/.env"), env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("git failed or refused the folder", r.stderr)
 
@@ -167,8 +180,58 @@ class EditHook(unittest.TestCase):
         # git prints its errors in the user's language; the check runs git in the C locale.
         (self.elsewhere / ".env").write_text("API_TOKEN=plain-value\n")
         env = {**ENV, "LANG": "de_DE.UTF-8", "LC_ALL": "de_DE.UTF-8", "LANGUAGE": "de"}
-        r = run(self.elsewhere, stdin=hook_input(self.elsewhere / ".env"), env=env)
+        r = self.hook(self.elsewhere, hook_input(self.elsewhere / ".env"), env=env)
         self.assertEqual(r.returncode, 0, r.stderr)
+
+
+    def test_an_edit_in_another_repo_is_left_to_that_repo(self):
+        other = temp_root(self)
+        git(other, "init", "-q")
+        (other / ".env").write_text("API_TOKEN=plain-value\n")
+        git(other, "add", "-f", ".env")
+        r = self.hook(self.elsewhere, hook_input(other / ".env"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_input_that_is_not_utf8_is_refused(self):
+        r = subprocess.run(
+            [sys.executable, str(self.script)], cwd=self.elsewhere, env=ENV,
+            capture_output=True, input=b'{"tool_input": {"file_path": "\xff"}}',
+        )
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn(b"not UTF-8", r.stderr)
+
+
+class DotenvForms(unittest.TestCase):
+    """Lines dotenv reads as variables are checked, whatever form they take."""
+
+    def setUp(self):
+        self.root = temp_root(self)
+        git(self.root, "init", "-q")
+
+    def check(self, data: bytes):
+        (self.root / ".env").write_bytes(data)
+        git(self.root, "add", "-f", ".env")
+        return run(self.root, "--staged")
+
+    def test_a_byte_order_mark_does_not_hide_line_one(self):
+        r = self.check(b"\xef\xbb\xbfAPI_TOKEN=plain-value\n")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
+    def test_colon_form_and_dotted_keys_are_checked(self):
+        for line, key in ((b"API_TOKEN: plain-value\n", "API_TOKEN"), (b"api.token=plain-value\n", "api.token"), (b"API-TOKEN=plain-value\n", "API-TOKEN")):
+            r = self.check(line)
+            self.assertEqual(r.returncode, 1, (line, r.stderr))
+            self.assertIn(key, r.stderr)
+
+    def test_an_unreadable_tracked_file_fails_the_full_check(self):
+        (self.root / ".env").write_text('API_TOKEN="encrypted:abc"\n')
+        git(self.root, "add", "-f", ".env")
+        (self.root / ".env").unlink()
+        (self.root / ".env").mkdir()  # a folder where the tracked file was
+        r = run(self.root, "--check")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("could not be read", r.stdout)
 
 
 class NoArguments(unittest.TestCase):

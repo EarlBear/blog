@@ -37,7 +37,8 @@ from pathlib import Path
 # A .env* file we police. Not .env.example's siblings only — any dotenv file.
 ENV_GLOB_RE = re.compile(r"(^|/)\.env(\.[^/]+)?$")
 # A KEY=VALUE line (dotenv). Captures the raw value (may be quoted).
-KV_RE = re.compile(r'^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$')
+# The forms dotenv reads: keys may hold '.' and '-', and `KEY: value` works like `KEY=value`.
+KV_RE = re.compile(r'^\s*(?:export\s+)?([\w.-]+)(?:\s*=\s*|:\s+)(.*)$')
 # Keys whose value is public by design (safe to store plaintext).
 PUBLIC_KEYS = {"DOTENV_PUBLIC_KEY"}
 # The command that runs the full check in this repo (named in the edit hook's error).
@@ -103,7 +104,7 @@ def _problems(rel: str, data: bytes) -> list[str]:
     if b"\0" in data:
         # UTF-16 or binary: decoding it as UTF-8 leaves no line the checks can read.
         return [f"{rel}: not UTF-8 text (it has NUL bytes), so its values can't be checked — save it as UTF-8."]
-    text = data.decode("utf-8", "ignore")
+    text = data.decode("utf-8-sig", "ignore")  # -sig: a byte-order mark would hide line 1
     errs: list[str] = []
     for i, line in enumerate(text.splitlines(), 1):
         s = line.strip()
@@ -128,7 +129,12 @@ def violations(root: Path, files: list[str]) -> list[str]:
         f = root / rel
         if not f.exists():
             continue  # tracked but deleted here: the deletion is what a commit would hold
-        errs += _problems(rel, f.read_bytes())
+        try:
+            data = f.read_bytes()
+        except OSError as e:
+            errs.append(f"{rel}: could not be read ({e.strerror}), so it was not checked.")
+            continue
+        errs += _problems(rel, data)
     return errs
 
 
@@ -147,6 +153,9 @@ def staged_violations(root: Path, files: list[str]) -> tuple[list[str], list[str
 
 
 NOT_A_REPO = "not a repo"
+# The repo this script belongs to (.claude/hooks/ is two folders down): the only one whose .env*
+# files it judges.
+OWN_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _root(start: Path | None = None) -> Path | str | None:
@@ -225,7 +234,10 @@ def main() -> int:
         return _full_check()
 
     # Nothing on stdin (a script or skill running it with no arguments): the full check.
-    raw = sys.stdin.read()
+    try:
+        raw = sys.stdin.read()
+    except UnicodeDecodeError:
+        return _refuse_hook("the input on stdin is not UTF-8 text")
     if not raw.strip():
         return _full_check()
 
@@ -236,7 +248,9 @@ def main() -> int:
         return _refuse_hook("expected a tool-use JSON on stdin and could not read one")
     if not isinstance(payload, dict):
         return _refuse_hook("the tool-use JSON on stdin is not an object")
-    tool_input = payload.get("tool_input") or {}
+    tool_input = payload.get("tool_input")
+    if tool_input is None:
+        tool_input = {}
     if not isinstance(tool_input, dict):
         return _refuse_hook("the tool-use JSON's tool_input is not an object")
     touched = str(tool_input.get("file_path", "") or "").replace("\\", "/")
@@ -252,6 +266,8 @@ def main() -> int:
         return 0  # the edited file is in no git repo, so nothing here can be committed
     if root is None:
         return _refuse_hook("git failed or refused the folder while finding the edited file's repo")
+    if root.resolve() != OWN_ROOT:
+        return 0  # another repo's .env* file: that repo's own rules apply, not this one's
     files = _tracked_env_files(root)
     if files is None:
         sys.stderr.write(
