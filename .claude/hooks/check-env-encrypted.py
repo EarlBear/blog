@@ -54,7 +54,11 @@ def _unquote(v: str) -> str:
     v = v.strip()
     if v and v[0] in QUOTES:
         end = v.find(v[0], 1)
-        return v[1:end] if end != -1 else v[1:]
+        # Only spaces and a # comment may follow the closing quote. Anything else (or no
+        # closing quote) is the raw text, quotes and all, which is never blank or ciphertext.
+        if end != -1 and re.fullmatch(r"(\s+#.*|\s*)", v[end + 1:]):
+            return v[1:end]
+        return v
     cut = re.search(r"(^|\s)#", v)
     return v[: cut.start()].rstrip() if cut else v
 
@@ -131,9 +135,12 @@ def _problems(rel: str, data: bytes) -> list[str]:
         key, raw = m.group(1), m.group(2)
         v = raw.strip()
         if v and v[0] in QUOTES and v.find(v[0], 1) == -1:
-            # A value that runs over several lines (a PEM key) is never ciphertext or blank.
-            open_quote = v[0]
-            ok = key in PUBLIC_KEYS
+            # An unclosed quote: a value that runs over several lines (a PEM key) when a later
+            # line closes it, else a broken line. Neither is ciphertext or blank, whatever the
+            # key, so it is reported; the value's own lines are then not read as keys.
+            if v[0] in text.split("\n", i)[-1]:
+                open_quote = v[0]
+            ok = False
         else:
             ok = _is_ok_value(key, raw)
         if not ok:
@@ -201,10 +208,11 @@ def _root(start: Path | None = None) -> Path | str | None:
 def _same_repo(root: Path) -> bool | None:
     """Whether root is a checkout of this script's own repo (any worktree of it); None when git
     can't say (the caller must refuse)."""
-    dirs = [_git(p, "rev-parse", "--path-format=absolute", "--git-common-dir") for p in (root, OWN_ROOT)]
+    # No --path-format=absolute (git 2.31+): the answer may be relative to the folder asked.
+    dirs = [_git(p, "rev-parse", "--git-common-dir") for p in (root, OWN_ROOT)]
     if None in dirs:
         return None
-    a, b = (d.decode("utf-8", "surrogateescape").strip() for d in dirs)
+    a, b = (p / d.decode("utf-8", "surrogateescape").strip() for p, d in zip((root, OWN_ROOT), dirs))
     try:
         return os.path.samefile(a, b)
     except OSError:

@@ -252,6 +252,22 @@ class DotenvForms(unittest.TestCase):
         r = self.check(b'API_TOKEN="encrypted:abc" # rotated in May\nEMPTY= # a template line\nTICK=``\n')
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_text_after_a_closing_quote_is_part_of_the_value(self):
+        # dotenv reads the whole raw text, so a quoted blank or ciphertext with more after it
+        # is not blank or ciphertext.
+        for line in (b'API_TOKEN=""sk_live_plain\n', b'API_TOKEN="encrypted:abc"plain\n'):
+            r = self.check(line)
+            self.assertEqual(r.returncode, 1, line)
+            self.assertIn("API_TOKEN", r.stderr)
+
+    def test_an_unclosed_quote_hides_nothing(self):
+        # Even on a public key: an unclosed quote is reported, and when nothing closes it the
+        # next lines are still read as keys.
+        r = self.check(b'DOTENV_PUBLIC_KEY="abc\nAPI_TOKEN=plain-value\n')
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("DOTENV_PUBLIC_KEY", r.stderr)
+        self.assertIn("API_TOKEN", r.stderr)
+
     def test_a_value_that_is_not_utf8_is_refused(self):
         r = self.check(b"API_TOKEN=caf\xe9\n")
         self.assertEqual(r.returncode, 1, r.stderr)
