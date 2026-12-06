@@ -26,9 +26,9 @@ ENV = {
 }
 
 
-def run(cwd, *args, stdin=None):
+def run(cwd, *args, stdin=None, env=ENV):
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *args], cwd=cwd, env=ENV,
+        [sys.executable, str(SCRIPT), *args], cwd=cwd, env=env,
         capture_output=True, text=True, input=stdin,
     )
 
@@ -95,6 +95,15 @@ class StagedCheck(unittest.TestCase):
         r = run(self.root, "--staged")
         self.assertEqual(r.returncode, 1, r.stderr)
 
+    def test_a_utf16_file_is_refused_not_read_as_empty(self):
+        (self.root / ".env").write_bytes("API_TOKEN=plain-value\n".encode("utf-16"))
+        git(self.root, "add", "-f", ".env")
+        r = run(self.root, "--staged")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("not UTF-8", r.stderr)
+        r = run(self.root, "--check")
+        self.assertEqual(r.returncode, 1, r.stdout)
+
     def test_a_dotenv_under_a_non_ascii_folder_is_checked(self):
         self.stage("API_TOKEN=plain-value\n", name="café/.env")
         r = run(self.root, "--staged")
@@ -150,12 +159,16 @@ class EditHook(unittest.TestCase):
 
     def test_git_failing_is_refused_not_read_as_no_repo(self):
         env = {**ENV, "PATH": str(self.elsewhere)}  # no git on PATH
-        r = subprocess.run(
-            [sys.executable, str(SCRIPT)], cwd=self.elsewhere, env=env,
-            capture_output=True, text=True, input=hook_input(self.repo / "sub/.env"),
-        )
+        r = run(self.elsewhere, stdin=hook_input(self.repo / "sub/.env"), env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
-        self.assertIn("git could not run", r.stderr)
+        self.assertIn("git failed or refused the folder", r.stderr)
+
+    def test_a_translated_git_still_reads_as_not_a_repo(self):
+        # git prints its errors in the user's language; the check runs git in the C locale.
+        (self.elsewhere / ".env").write_text("API_TOKEN=plain-value\n")
+        env = {**ENV, "LANG": "de_DE.UTF-8", "LC_ALL": "de_DE.UTF-8", "LANGUAGE": "de"}
+        r = run(self.elsewhere, stdin=hook_input(self.elsewhere / ".env"), env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 class NoArguments(unittest.TestCase):

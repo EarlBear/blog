@@ -28,6 +28,7 @@ files staged for commit (so it blocks the actual commit, not unrelated working-t
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -61,11 +62,15 @@ def _is_ok_value(key: str, raw: str) -> bool:
     return False  # a plaintext value in a committed .env* → not allowed
 
 
+# git in the C locale, so its "not a git repository" reads the same in every language.
+GIT_ENV = {**os.environ, "LC_ALL": "C"}
+
+
 def _git(cwd: Path, *args: str) -> bytes | None:
     """git's output, or None when git fails or can't run (the caller must refuse, not pass)."""
     try:
         return subprocess.run(
-            ["git", *args], cwd=cwd, capture_output=True, check=True
+            ["git", *args], cwd=cwd, env=GIT_ENV, capture_output=True, check=True
         ).stdout
     except Exception:
         return None
@@ -94,7 +99,11 @@ def _staged_env_files(root: Path) -> list[str] | None:
     return None if out is None else _env_paths(out)
 
 
-def _problems(rel: str, text: str) -> list[str]:
+def _problems(rel: str, data: bytes) -> list[str]:
+    if b"\0" in data:
+        # UTF-16 or binary: decoding it as UTF-8 leaves no line the checks can read.
+        return [f"{rel}: not UTF-8 text (it has NUL bytes), so its values can't be checked — save it as UTF-8."]
+    text = data.decode("utf-8", "ignore")
     errs: list[str] = []
     for i, line in enumerate(text.splitlines(), 1):
         s = line.strip()
@@ -119,7 +128,7 @@ def violations(root: Path, files: list[str]) -> list[str]:
         f = root / rel
         if not f.exists():
             continue  # tracked but deleted here: the deletion is what a commit would hold
-        errs += _problems(rel, f.read_text(encoding="utf-8", errors="ignore"))
+        errs += _problems(rel, f.read_bytes())
     return errs
 
 
@@ -133,7 +142,7 @@ def staged_violations(root: Path, files: list[str]) -> tuple[list[str], list[str
         if out is None:
             unreadable.append(rel)
             continue
-        errs += _problems(rel, out.decode("utf-8", "ignore"))
+        errs += _problems(rel, out)
     return errs, unreadable
 
 
@@ -142,11 +151,12 @@ NOT_A_REPO = "not a repo"
 
 def _root(start: Path | None = None) -> Path | str | None:
     """The top of the git repo holding start (default: here); NOT_A_REPO when start is in no
-    repo; None when git itself failed (missing, refused the folder): the caller must refuse."""
+    repo; None when git failed or refused the folder (missing, dubious ownership, inside .git):
+    the caller must refuse."""
     try:
         r = subprocess.run(
             ["git", "rev-parse", "--show-toplevel"],
-            cwd=start or Path.cwd(), capture_output=True,
+            cwd=start or Path.cwd(), env=GIT_ENV, capture_output=True,
         )
     except Exception:
         return None
@@ -241,7 +251,7 @@ def main() -> int:
     if root == NOT_A_REPO:
         return 0  # the edited file is in no git repo, so nothing here can be committed
     if root is None:
-        return _refuse_hook("git could not run to find the edited file's repo")
+        return _refuse_hook("git failed or refused the folder while finding the edited file's repo")
     files = _tracked_env_files(root)
     if files is None:
         sys.stderr.write(
