@@ -138,6 +138,13 @@ def _line_problems(rel: str, lines: list[str]) -> list[str]:
             continue
         m = KV_RE.match(line)
         if not m:
+            # Not a key line. dotenv can still read it as a value: `KEY=` followed by a quoted
+            # value on the next line is KEY's value. Report it rather than skip it.
+            errs.append(
+                f"{rel}:{i}: a line that is not KEY=value, a comment or blank in a committed "
+                f".env* — it may be a value dotenv reads; move it onto its key's line and run "
+                f"`make encrypt`."
+            )
             continue
         key, raw = m.group(1), m.group(2)
         v = raw.strip()
