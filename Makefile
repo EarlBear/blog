@@ -26,7 +26,7 @@ install-hooks: ## Wire git hooks (secret scan + concurrent-change capture) — r
 	@echo "  core.hooksPath -> .githooks (secret scan + concurrent-capture active)"
 
 scan: ## Full gitleaks secret scan of the working tree + history
-	gitleaks detect --source . --verbose
+	gitleaks detect --source . --verbose --redact
 
 # The GitHub check (.github/workflows/secret-scan.yml) runs this target; scripts/secret-scan-ci.sh
 # does the scan and says at its top what it scans and what it can't stop. BASE=all scans every

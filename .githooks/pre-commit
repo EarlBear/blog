@@ -12,7 +12,7 @@ if ! command -v gitleaks >/dev/null 2>&1; then
 fi
 
 echo "Scanning staged changes for secrets..."
-gitleaks protect --staged --verbose
+gitleaks protect --staged --verbose --redact
 if [ $? -ne 0 ]; then
     echo ""
     echo "ERROR: Secret found in staged changes. Commit blocked."

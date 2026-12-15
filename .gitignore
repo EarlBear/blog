@@ -17,3 +17,11 @@ __pycache__/
 # ES256 signing key for the Supabase token exchange — private JWK (also matches the symlink
 # to the shared gtm key used for the local /api/auth-token mint). NEVER commit.
 .signing-key*.json
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
