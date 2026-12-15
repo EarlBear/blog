@@ -25,8 +25,15 @@ install-hooks: ## Wire git hooks (secret scan + concurrent-change capture) — r
 	@sh scripts/setup-concurrency.sh
 	@echo "  core.hooksPath -> .githooks (secret scan + concurrent-capture active)"
 
+# No --verbose: --redact hides only each finding's own secret, and --verbose prints the whole line
+# around it, so a second secret on that line would still show. Findings are listed from the report.
 scan: ## Full gitleaks secret scan of the working tree + history
-	gitleaks detect --source . --verbose
+	@tmp=$$(mktemp -d) || exit 2; trap 'rm -rf "$$tmp"' EXIT; \
+	 gitleaks detect --source . --redact --no-banner --report-format json --report-path "$$tmp/report.json"; rc=$$?; \
+	 if [ -s "$$tmp/report.json" ] && command -v jq >/dev/null 2>&1; then \
+	   jq -r '.[] | "  \(.File):\(.StartLine)  rule \(.RuleID)  commit \(.Commit[0:12])"' "$$tmp/report.json"; \
+	 fi; \
+	 exit $$rc
 
 # The GitHub check (.github/workflows/secret-scan.yml) runs this target; scripts/secret-scan-ci.sh
 # does the scan and says at its top what it scans and what it can't stop. BASE=all scans every
