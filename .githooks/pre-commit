@@ -12,8 +12,16 @@ if ! command -v gitleaks >/dev/null 2>&1; then
 fi
 
 echo "Scanning staged changes for secrets..."
-gitleaks protect --staged --verbose --redact
+# No --verbose: --redact hides only each finding's own secret, and --verbose prints the whole
+# line around it, so a second secret on that line would still show. The findings are listed
+# from the report instead, without the secret text (as scripts/secret-scan-ci.sh does).
+tmp=$(mktemp -d) || { echo "ERROR: could not make a temporary folder. Commit blocked."; exit 1; }
+trap 'rm -rf "$tmp"' EXIT
+gitleaks protect --staged --redact --no-banner --report-format json --report-path "$tmp/report.json"
 if [ $? -ne 0 ]; then
+    if [ -s "$tmp/report.json" ] && command -v jq >/dev/null 2>&1; then
+        jq -r '.[] | "  \(.File):\(.StartLine)  rule \(.RuleID)"' "$tmp/report.json" 2>/dev/null
+    fi
     echo ""
     echo "ERROR: Secret found in staged changes. Commit blocked."
     echo "If this is a false positive, add it to .gitleaks.toml allowlist."
