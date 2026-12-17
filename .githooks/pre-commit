@@ -2,31 +2,9 @@
 # Block commits that contain secrets.
 # Install once with: make install-hooks  (sets core.hooksPath to .githooks)
 
-if ! command -v gitleaks >/dev/null 2>&1; then
-    echo ""
-    echo "ERROR: gitleaks is not installed."
-    echo "Install it with: brew install gitleaks"
-    echo ""
-    echo "Commits are blocked until gitleaks is available."
-    exit 1
-fi
-
-echo "Scanning staged changes for secrets..."
-# No --verbose: --redact hides only each finding's own secret, and --verbose prints the whole
-# line around it, so a second secret on that line would still show. The findings are listed
-# from the report instead, without the secret text (as scripts/secret-scan-ci.sh does).
-tmp=$(mktemp -d) || { echo "ERROR: could not make a temporary folder. Commit blocked."; exit 1; }
-trap 'rm -rf "$tmp"' EXIT
-gitleaks protect --staged --redact --no-banner --report-format json --report-path "$tmp/report.json"
-if [ $? -ne 0 ]; then
-    if [ -s "$tmp/report.json" ] && command -v jq >/dev/null 2>&1; then
-        jq -r '.[] | "  \(.File):\(.StartLine)  rule \(.RuleID)"' "$tmp/report.json" 2>/dev/null
-    fi
-    echo ""
-    echo "ERROR: Secret found in staged changes. Commit blocked."
-    echo "If this is a false positive, add it to .gitleaks.toml allowlist."
-    exit 1
-fi
+# The secret scan is the shared one from the config-manager plugin (.githooks/secret-scan):
+# one copy for every repo; it blocks the commit when gitleaks is missing or errors, too.
+sh .githooks/secret-scan || exit $?
 
 # Structural dotenvx guard: gitleaks only catches secret-SHAPED values; this fails a commit
 # if a staged .env* file has ANY plaintext value (must be `encrypted:`, blank, or the public
