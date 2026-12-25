@@ -1,4 +1,12 @@
 {
+  "permissions": {
+    "ask": [
+      "Bash(make *deploy)",
+      "Bash(make *deploy *)",
+      "Bash(npm *run deploy)",
+      "Bash(npm *run deploy *)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
