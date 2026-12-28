@@ -30,7 +30,7 @@ Candidates that surfaced while building the diagram catalog (`enrich-post` /
 
 ## Deferred infra
 
-- [ ] Astro/dependency security advisories: `npm audit` reports pre-existing Astro-5 XSS/SSR classes (don't apply to this prerendered static site; fixing means an Astro 7 major upgrade). Revisit as a scoped upgrade, not a routine fix. Surfaced by the `frontend-audit` skill.
+- [ ] **Move the blog from Astro 5 to Astro 7.** GitHub warns about ten packages that only that step fixes, one of them critical: a harmful AVIF picture could run code while the site is built. The blog is a static site made from our own files, so someone would first have to put such a file in this repo. Until then, add no AVIF picture from outside. The Astro-5 XSS/SSR advisories that the `frontend-audit` skill reports don't apply to this prerendered site; the same upgrade clears them. Do it as its own scoped upgrade, not a routine fix. With it: two posts with the same date can swap places from one build to the next; sort them by a second value. Done when `npm audit` shows nothing high, both builds match today's pages, and `make check` passes. (Found 2026-12-28.)
 
 ## Blog on-ramp follow-ups (from the reader-review audit — docs/blog-arc-audit.md)
 
