@@ -43,6 +43,7 @@ All dependencies are public — the design system is vendored into the repo, so 
 tokens or private-registry auth are needed:
 
 ```bash
+nvm use                # Node 22 (.nvmrc); an older one stops the install
 npm install
 make install-hooks   # wire the gitleaks secret-scan hooks (once; needs brew install gitleaks)
 npm run dev          # http://localhost:4343
