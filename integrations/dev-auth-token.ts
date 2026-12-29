@@ -29,9 +29,9 @@ const PATH = '/api/auth-token';
 const FINDER = '../earlbear-agentic-workflow/scripts/lib/signing-key.mjs';
 
 async function loadSigningJWK(root: string) {
-  const { signingKeyText, NO_KEY } = await import(/* @vite-ignore */ pathToFileURL(resolve(root, FINDER)).href);
+  const { signingKeyText } = await import(/* @vite-ignore */ pathToFileURL(resolve(root, FINDER)).href);
   const key = signingKeyText(root);
-  if (!key) throw new Error(NO_KEY);
+  if (!key) throw new Error('no signing key'); // the handler turns any failure here into its 401
   return parseSigningJWK(key);
 }
 
@@ -57,13 +57,14 @@ function makeHandler(root: string) {
       return json(401, { error: 'no local signing key (make signing-key-status) — dev auto-login off' });
     }
 
-    signSupabaseJWT(email, jwk)
-      .then(({ token, expires_at }) => {
-        // Loud breadcrumb so a DEV identity is never minted silently.
-        console.log(`[dev-auth-token] minted a DEV @earlbear.com token for ${email} (local only)`);
-        json(200, { token, expires_at, email, dev: true });
-      })
-      .catch((err) => json(500, { error: `dev mint failed: ${err?.message || err}` }));
+    try {
+      const { token, expires_at } = await signSupabaseJWT(email, jwk);
+      // Loud breadcrumb so a DEV identity is never minted silently.
+      console.log(`[dev-auth-token] minted a DEV @earlbear.com token for ${email} (local only)`);
+      json(200, { token, expires_at, email, dev: true });
+    } catch (err: any) {
+      json(500, { error: `dev mint failed: ${err?.message || err}` });
+    }
   };
 }
 

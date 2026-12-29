@@ -292,8 +292,11 @@ wire-comment-secrets: node_modules ## Set the 3 CF Pages secrets the comment Fun
 	@test -n "$(CF_ACCOUNT_ID)" || { echo "FAIL: no CLOUDFLARE_ACCOUNT_ID (is ../earlbear-domain present?)"; exit 1; }
 	@$(MAKE) -s signing-key-status
 	@echo "→ SUPABASE_SIGNING_KEY (piping the private JWK from where signing-key-status found it)"
-	@node --input-type=module -e 'import { signingKeyText } from "$(abspath $(SIGNING_KEY))"; process.stdout.write(signingKeyText(process.cwd()))' | CLOUDFLARE_ACCOUNT_ID=$(CF_ACCOUNT_ID) ./node_modules/.bin/dotenvx run --quiet -- \
-	  ./node_modules/.bin/wrangler pages secret put SUPABASE_SIGNING_KEY --project-name $(CF_INTERNAL_PROJECT)
+	@# Read the key first, then pipe it: wrangler uploads an EMPTY secret when nothing is piped in.
+	@key=$$(node --input-type=module -e 'import { signingKeyText } from "$(abspath $(SIGNING_KEY))"; process.stdout.write(signingKeyText(process.cwd()) || "")') && test -n "$$key" \
+	  || { echo "FAIL: could not read the shared signing key — see make signing-key-status"; exit 1; }; \
+	  printf '%s' "$$key" | CLOUDFLARE_ACCOUNT_ID=$(CF_ACCOUNT_ID) ./node_modules/.bin/dotenvx run --quiet -- \
+	    ./node_modules/.bin/wrangler pages secret put SUPABASE_SIGNING_KEY --project-name $(CF_INTERNAL_PROJECT)
 	@echo "→ CF_ACCESS_TEAM_DOMAIN ($(CF_ACCESS_TEAM_DOMAIN))"
 	@printf '%s' "$(CF_ACCESS_TEAM_DOMAIN)" | CLOUDFLARE_ACCOUNT_ID=$(CF_ACCOUNT_ID) ./node_modules/.bin/dotenvx run --quiet -- \
 	  ./node_modules/.bin/wrangler pages secret put CF_ACCESS_TEAM_DOMAIN --project-name $(CF_INTERNAL_PROJECT)
