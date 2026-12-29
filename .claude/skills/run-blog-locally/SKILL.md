@@ -69,7 +69,7 @@ operator's **local signing key** — for a default identity `dev@earlbear.com` (
 `EB_DEV_LOGIN_EMAIL`). So `make dev-internal` auto-logs-you-in as a genuine `@earlbear.com`
 identity; nothing is weakened.
 
-- **Have the signing key** (`.signing-key.jwk.json` or `SUPABASE_SIGNING_KEY`) → comments load,
+- **Have the signing key** (in the Mac's Keychain) → comments load,
   read, and write against the live table. Check with `make signing-key-status`.
 - **No signing key** → the layer still loads (URL/key are valid) but `/api/auth-token` returns
   401, so it reads nothing — the correct secure default, same as prod with no CF Access.
