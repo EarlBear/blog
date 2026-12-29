@@ -290,10 +290,11 @@ CF_INTERNAL_PROJECT := earlbear-blog-internal
 CF_ACCESS_TEAM_DOMAIN := earlbear.cloudflareaccess.com
 wire-comment-secrets: node_modules ## Set the 3 CF Pages secrets the comment Function needs (values piped via stdin, never printed)
 	@test -n "$(CF_ACCOUNT_ID)" || { echo "FAIL: no CLOUDFLARE_ACCOUNT_ID (is ../earlbear-domain present?)"; exit 1; }
-	@$(MAKE) -s signing-key-status
+	@env -u SUPABASE_SIGNING_KEY $(MAKE) -s signing-key-status
 	@echo "→ SUPABASE_SIGNING_KEY (piping the private JWK from where signing-key-status found it)"
-	@# Read the key first, then pipe it: wrangler uploads an EMPTY secret when nothing is piped in.
-	@key=$$(node --input-type=module -e 'import { signingKeyText } from "$(abspath $(SIGNING_KEY))"; process.stdout.write(signingKeyText(process.cwd()) || "")') && test -n "$$key" \
+	@# Read the key first, then pipe it: wrangler uploads an EMPTY secret when nothing is piped in. This goes live, so a
+	@# key set in this shell (a test's, an old one) is not looked at, and anything but a private EC P-256 key stops here.
+	@key=$$(env -u SUPABASE_SIGNING_KEY node --input-type=module -e 'import { signingKeyText } from "$(abspath $(SIGNING_KEY))"; const text = signingKeyText(process.cwd()) || "{}", all = JSON.parse(text), k = all.keys?.[0] ?? all; if (k.kty === "EC" && k.crv === "P-256" && k.d && k.kid) process.stdout.write(text)') && test -n "$$key" \
 	  || { echo "FAIL: could not read the shared signing key — see make signing-key-status"; exit 1; }; \
 	  printf '%s' "$$key" | CLOUDFLARE_ACCOUNT_ID=$(CF_ACCOUNT_ID) ./node_modules/.bin/dotenvx run --quiet -- \
 	    ./node_modules/.bin/wrangler pages secret put SUPABASE_SIGNING_KEY --project-name $(CF_INTERNAL_PROJECT)
