@@ -44,7 +44,7 @@ Guardrails that back this up: `.githooks/pre-commit` runs gitleaks **and**
 - **Secret?** No (publishable by design). `PUBLIC_`, internal build only.
 - **Set:** in `.env`. gtm and the blog share the same project + key.
 
-### `SUPABASE_SIGNING_KEY` / `.signing-key.jwk.json` — SECRET (ES256 private JWK)
+### `SUPABASE_SIGNING_KEY` — SECRET (ES256 private JWK)
 
 - **What:** the EC P-256 **private** key that signs the minted Supabase JWT in the token
   exchange. This is the one true secret in the pattern — it lets the Function vouch identity.
@@ -52,15 +52,14 @@ Guardrails that back this up: `.githooks/pre-commit` runs gitleaks **and**
   `make -C ../earlbear-agentic-workflow import-signing-key` (needs `SUPABASE_ACCESS_TOKEN`;
   imports+rotates the key into the Supabase project's JWT signing keys, no dashboard). There
   is **one shared key** for the earlbear apps; don't mint a second unless rotating.
-- **Local dev:** the Astro dev-mint (`integrations/dev-auth-token.ts`) reads
-  `.signing-key.jwk.json`. Point it at the shared key:
-  `ln -s ../earlbear-agentic-workflow/.signing-key.jwk.json .signing-key.jwk.json`
-  (gitignored via `.signing-key*.json`; check with `make signing-key-status`). No key →
+- **Local dev:** the Astro dev-mint (`integrations/dev-auth-token.ts`) asks
+  gtm's `scripts/lib/signing-key.mjs`, which reads it from the Mac's Keychain. No copy or link is
+  needed here; check with `make signing-key-status`. No key →
   local `/api/auth-token` returns 401 and the feature stays inert (secure default).
 - **Prod (CF Pages Function):** set as a **wrangler pages secret** on the internal project,
   NOT in `.env`:
   `wrangler pages secret put SUPABASE_SIGNING_KEY --project-name earlbear-blog-internal`
-  (paste the JWK JSON). Rotating the key requires re-setting this secret.
+  (`make wire-comment-secrets` pipes it in). Rotating the key requires re-setting this secret.
 - **Secret?** **Yes — never commit, never expose to the client, never put in `.env` for a
   browser build.** It only ever lives in the Function's server-side env / the operator laptop.
 
@@ -99,7 +98,7 @@ Guardrails that back this up: `.githooks/pre-commit` runs gitleaks **and**
 |---|:---:|:---:|:---:|
 | `PUBLIC_SUPABASE_URL` | ✅ | (build env) | — |
 | `PUBLIC_SUPABASE_ANON_KEY` | ✅ | (build env) | — |
-| `SUPABASE_SIGNING_KEY` | ❌ never | ✅ | `.signing-key.jwk.json` (dev, gitignored) |
+| `SUPABASE_SIGNING_KEY` | ❌ never | ✅ | the Mac's Keychain (dev) |
 | `CF_ACCESS_TEAM_DOMAIN` | — | ✅ | — |
 | `CF_ACCESS_AUDIENCE` | — | ✅ | — |
 | `CLOUDFLARE_API_TOKEN` | ✅ | — | — |

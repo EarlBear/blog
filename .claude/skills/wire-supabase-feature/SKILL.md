@@ -78,7 +78,7 @@ CF Access (Google SSO, @earlbear.com)  ── gates the page
 - The internal blog is a **different CF Access app** than gtm → its `CF_ACCESS_AUDIENCE`
   secret is distinct; a wrong value denies every token mint (403).
 - **Local dev** needs the Astro dev-mint integration (`integrations/dev-auth-token.ts`)
-  and a local `.signing-key.jwk.json` (gitignored) — `astro dev` then serves
+  and the signing key (`make signing-key-status`) — `astro dev` then serves
   `/api/auth-token`.
 - Render any **user-supplied text as `textContent`**, never `set:html` (stored-XSS).
 - Wire interactive handlers **before** the async identity/data load, and declare all
