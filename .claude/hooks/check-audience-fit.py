@@ -31,7 +31,7 @@ POSTS_DIR = Path("src/content/blog")
 # Phrases that lean INTERNAL. Weighted: some are near-certain (an internal
 # hostname), others are soft hints (roadmap language).
 INTERNAL_SIGNALS = [
-    (r"\binternal\.earlbear\.com\b", 3, "internal hostname"),
+    (r"\binternal\.(?:earlbear|sudorev)\.com\b", 3, "internal hostname"),
     (r"\bcloudflare access\b", 2, "Cloudflare Access (internal gating)"),
     (r"\bwrangler\b", 1, "wrangler (internal deploy)"),
     (r"\bdo not share\b|\bconfidential\b|\binternal[- ]only\b", 3, "explicit internal marker"),

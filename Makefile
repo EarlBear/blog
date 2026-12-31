@@ -188,6 +188,7 @@ site-address-check: ## Fail if the site addresses in public/CNAME, astro.config.
 
 env-encrypted-test: ## The .env* plaintext check blocks plain values and refuses when git can't list files (quiet unless it fails)
 	@out=$$(python3 scripts/check-env-encrypted.test.py 2>&1) || { echo "$$out"; exit 1; }
+	@out=$$(python3 scripts/check-audience-fit.test.py 2>&1) || { echo "$$out"; exit 1; }
 
 plugin-marker-test: ## The plugin-check hook in .claude/settings.json runs once, and skips under the new or the old marker name
 	@bash scripts/test-plugin-check-marker.sh
