@@ -2,7 +2,7 @@
 
 The EarlBear blog — a static Astro site. It builds **two audiences from one repo**:
 the public **external** site at **https://blog.earlbear.com** (GitHub Pages,
-Cloudflare CNAME → `earlbear.github.io`) and the org-only **internal** site at
+Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
 **https://blog.internal.earlbear.com** (Cloudflare Pages, CF Access-gated).
 
 ## Architecture

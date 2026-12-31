@@ -87,7 +87,7 @@ every build so the custom domain and raw-file serving survive each deploy.
 2. **Repo → Settings → Pages → Source:** Deploy from a branch → `gh-pages` /
    `(root)`.
 3. **Cloudflare DNS:** add a `CNAME` record — name `blog`, target
-   `earlbear.github.io`, **DNS only (grey cloud)**. Keep it grey-clouded: GitHub
+   `sudorev.github.io`, **DNS only (grey cloud)**. Keep it grey-clouded: GitHub
    needs to complete HTTP validation to issue and renew the TLS cert.
 4. **Repo → Settings → Pages → Custom domain:** `blog.earlbear.com`. Wait for
    the DNS check and cert (minutes to ~1 hour), then enable **Enforce HTTPS**.

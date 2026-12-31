@@ -124,7 +124,7 @@ Copy verbatim from `/Users/omareid/Workspace/git-earlbear/earlbear-domain`:
 
 Seed `docs/tasks/backlog.md` with this project's work items, including the manual/external ones so nothing is lost:
 - [ ] Scaffold Astro blog (config, content model, layouts, components, pages, seed post)
-- [ ] [MANUAL] Cloudflare DNS: CNAME `blog` → `earlbear.github.io`, DNS only (grey cloud)
+- [ ] [MANUAL] Cloudflare DNS: CNAME `blog` → `sudorev.github.io`, DNS only (grey cloud)
 - [ ] [MANUAL] Repo Settings → Pages: Deploy from branch → `gh-pages` / root; custom domain `blog.earlbear.com`; Enforce HTTPS after cert issues
 - [ ] [MANUAL] Org Settings → Pages → verify `earlbear.com` domain (prevents subdomain takeover)
 - [ ] Upstream: add `"./assets/*"` export to `@earlbear/ui` and publish 0.3.2 (removes fs-path asset workaround)
@@ -136,7 +136,7 @@ Items completed during implementation move to `done.md` with `@done(...)` + `#gi
 
 1. First `npm run deploy` creates the `gh-pages` branch (contains `index.html`, `blog/`, `rss.xml`, `CNAME`, `.nojekyll`).
 2. Repo Settings → Pages → Source: **Deploy from a branch** → `gh-pages` / `(root)`.
-3. Cloudflare: CNAME record, name `blog`, target `earlbear.github.io`, **DNS only (grey cloud), permanently** — GitHub must complete HTTP-01 validation to issue and renew the Let's Encrypt cert; proxying breaks silent renewals and Pages already fronts a CDN. (If proxy is ever wanted later: only after cert issuance, with Cloudflare SSL mode Full (strict).)
+3. Cloudflare: CNAME record, name `blog`, target `sudorev.github.io`, **DNS only (grey cloud), permanently** — GitHub must complete HTTP-01 validation to issue and renew the Let's Encrypt cert; proxying breaks silent renewals and Pages already fronts a CDN. (If proxy is ever wanted later: only after cert issuance, with Cloudflare SSL mode Full (strict).)
 4. Settings → Pages → Custom domain: `blog.earlbear.com` (after the DNS record exists) → wait for DNS check + cert (minutes to ~1 hour) → **Enforce HTTPS**.
 5. Recommended: org Settings → Pages → verified domains → verify `earlbear.com`.
 
@@ -156,8 +156,8 @@ Note: Pages custom domain settings live in repo Settings, but the `CNAME` file i
 2. `npm run dev` → check `/` (Plex fonts, ivory canvas, terra favicon), post page (Shiki block = cream bg, inline code reset OK, mono meta line, eyebrow kickers), `/tags/`, `/tags/meta/`, `/about/`, bogus URL → 404.
 3. `npm run build && npm run preview` → confirm `dist/CNAME`, `dist/.nojekyll`, `dist/rss.xml`, `dist/sitemap-index.xml`, `dist/404.html`, `dist/vendor/icons.svg` exist.
 4. `python3 .claude/hooks/check-task-files.py --check` passes; commit source to `main`, push.
-5. `npm run deploy` → `gh-pages` branch appears on GitHub with expected contents; Pages settings step; site live at `https://earlbear.github.io/blog/` equivalent is skipped — go straight to custom domain once DNS is set.
-6. `dig +short blog.earlbear.com CNAME` → `earlbear.github.io.`; `curl -sI https://blog.earlbear.com` → 200 with `server: GitHub.com`; http→https redirect after Enforce HTTPS; validate `https://blog.earlbear.com/rss.xml` at validator.w3.org/feed.
+5. `npm run deploy` → `gh-pages` branch appears on GitHub with expected contents; Pages settings step; site live at `https://sudorev.github.io/blog/` equivalent is skipped — go straight to custom domain once DNS is set.
+6. `dig +short blog.earlbear.com CNAME` → `sudorev.github.io.`; `curl -sI https://blog.earlbear.com` → 200 with `server: GitHub.com`; http→https redirect after Enforce HTTPS; validate `https://blog.earlbear.com/rss.xml` at validator.w3.org/feed.
 
 ---
 

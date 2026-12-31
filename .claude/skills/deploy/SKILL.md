@@ -153,7 +153,7 @@ content**.
    deploy serving the prior build.
 
    For a first-ever deploy, DNS + Pages settings must be done once (tracked in
-   `docs/tasks/backlog.md`): Cloudflare CNAME `blog → earlbear.github.io`
+   `docs/tasks/backlog.md`): Cloudflare CNAME `blog → sudorev.github.io`
    (DNS-only), repo Settings → Pages → Deploy from branch `gh-pages`, custom
    domain + Enforce HTTPS. Until those exist, verify at the `*.github.io` URL.
 
