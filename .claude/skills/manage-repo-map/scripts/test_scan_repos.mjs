@@ -16,11 +16,11 @@ var REPOS = {
   "earlbear-sites":         { icon: "🎨", group: "frontend", remote: "EarlBear/sites",
     stack: ["TypeScript"], purpose: "Frontend assets." },
   "earlbear-design-system": { icon: "🧩", group: "frontend", remote: "EarlBear/design-system",
-    stack: ["TypeScript"], purpose: "Tokens + @earlbear/ui." }
+    stack: ["TypeScript"], purpose: "Tokens + @sudorev/ui." }
 };
 var EDGES = [
   { from: "earlbear-sites", to: "earlbear-design-system", kind: "dep",
-    reason: "file: dep on @earlbear/ui." },
+    reason: "file: dep on @sudorev/ui." },
   { from: "earlbear-sites", to: "earlbear", kind: "flow",
     reason: "publishes gallery." }
 ];
@@ -60,13 +60,13 @@ test('jsObjectToJson: preserves an apostrophe inside a double-quoted-ish value',
 
 test('detectFileDeps: finds file: specs across dep fields', () => {
   const pkg = {
-    dependencies: { '@earlbear/ui': 'file:../../../earlbear-design-system', react: '^18' },
-    devDependencies: { '@types/node': '^20', '@earlbear/x': 'file:../earlbear-x' },
+    dependencies: { '@sudorev/ui': 'file:../../../earlbear-design-system', react: '^18' },
+    devDependencies: { '@types/node': '^20', '@sudorev/x': 'file:../earlbear-x' },
   }
   const deps = detectFileDeps(pkg)
   assert.deepEqual(deps, [
-    { name: '@earlbear/ui', target: '../../../earlbear-design-system' },
-    { name: '@earlbear/x', target: '../earlbear-x' },
+    { name: '@sudorev/ui', target: '../../../earlbear-design-system' },
+    { name: '@sudorev/x', target: '../earlbear-x' },
   ])
 })
 
@@ -80,7 +80,7 @@ test('fileDepEdges: resolves file: target to the matching sibling slug', () => {
   const known = new Set(['earlbear-sites', 'earlbear-design-system'])
   const edges = fileDepEdges(
     'earlbear-sites',
-    [{ name: '@earlbear/ui', target: '../../../earlbear-design-system' }],
+    [{ name: '@sudorev/ui', target: '../../../earlbear-design-system' }],
     known,
   )
   assert.deepEqual(edges, [{ from: 'earlbear-sites', to: 'earlbear-design-system' }])
@@ -102,8 +102,8 @@ test('fileDepEdges: ignores targets not in the known slug set and self-edges', (
 test('fileDepEdges: dedupes repeated edges to the same target', () => {
   const known = new Set(['earlbear-sites', 'earlbear-design-system'])
   const edges = fileDepEdges('earlbear-sites', [
-    { name: '@earlbear/ui', target: '../../../earlbear-design-system' },
-    { name: '@earlbear/ui', target: '../../earlbear-design-system' },
+    { name: '@sudorev/ui', target: '../../../earlbear-design-system' },
+    { name: '@sudorev/ui', target: '../../earlbear-design-system' },
   ], known)
   assert.equal(edges.length, 1)
 })

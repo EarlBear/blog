@@ -61,7 +61,7 @@ npm run dev          # http://localhost:4343
 
 ### Design tokens
 
-The design system is **vendored**, not consumed as an npm package: `@earlbear/ui`
+The design system is **vendored**, not consumed as an npm package: `@sudorev/ui`
 lives on GitHub Packages, whose downloads are billing-gated and currently over
 the org quota (the same limit that disables Actions). `npm run sync-assets`
 copies `colors_and_type.css` → `src/styles/tokens.css` and the SVG assets →
@@ -104,7 +104,7 @@ src/
   pages/               index, blog/[...slug], tags/, about, 404, rss.xml
   styles/global.css    layout scaffolding + Shiki code-block overrides
 scripts/
-  sync-ui-assets.mjs   copies SVGs from @earlbear/ui into public/vendor/
+  sync-ui-assets.mjs   copies SVGs from @sudorev/ui into public/vendor/
 public/                CNAME, .nojekyll, favicon.svg
 docs/tasks/            backlog.md + done.md (durable task record)
 ```

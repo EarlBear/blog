@@ -27,7 +27,7 @@
  * string via `mermaid=` — the shared engine's parseMermaidER converts it (our own
  * extended Mermaid, ER edition; no Mermaid runtime).
  */
-import { parseMermaidER } from '@earlbear/ui/diagram';
+import { parseMermaidER } from '@sudorev/ui/diagram';
 
 export type FieldKey = 'pk' | 'fk';
 export interface EntityField {
@@ -59,7 +59,7 @@ interface Props {
   entities?: Entity[];
   relations?: Relation[];
   /** A Mermaid `erDiagram` string (the extended-Mermaid path). Parsed into
-   *  entities/relations via @earlbear/ui/diagram's parseMermaidER. */
+   *  entities/relations via @sudorev/ui/diagram's parseMermaidER. */
   mermaid?: string;
   /** Fixed number of grid columns. Default: a near-square packing of the count. */
   columns?: number;

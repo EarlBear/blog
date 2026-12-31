@@ -1,7 +1,7 @@
 // Vendor the design-system tokens CSS and the SVG assets we use out of the
 // EarlBear design-system repo into this repo.
 //
-// Why not consume @earlbear/ui from GitHub Packages? Package downloads are
+// Why not consume @sudorev/ui from GitHub Packages? Package downloads are
 // billing-gated and the org has hit its limit (same reason Actions are off), so
 // `npm install` of the private package 403s. We vendor instead: copy the files
 // from a local clone of the design system and record the exact source commit in

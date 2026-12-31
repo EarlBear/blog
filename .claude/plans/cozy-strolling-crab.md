@@ -19,11 +19,11 @@ We want it to live in **exactly one place**: the org-only internal blog
 
 ### Why embed the artifact as-is (not rebuild it natively)
 
-The blog has a house diagram engine (`FlowDiagram` over `@earlbear/ui/diagram`) that
+The blog has a house diagram engine (`FlowDiagram` over `@sudorev/ui/diagram`) that
 renders zero-dep build-time SVG with a click-to-focus modal. It is **not** a drop-in
 substitute here:
 
-- The engine's Mermaid parser (`parseMermaidFlow`, `node_modules/@earlbear/ui/dist/diagram/index.js:24`)
+- The engine's Mermaid parser (`parseMermaidFlow`, `node_modules/@sudorev/ui/dist/diagram/index.js:24`)
   reads only flowchart direction + nodes + edges — it **ignores `subgraph`**. The
   repo-map's defining feature is its 6 role subgraphs, which have no native counterpart.
 - `FlowDiagram`'s modal shows step detail; it has no equivalent of the artifact's

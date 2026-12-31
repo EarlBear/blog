@@ -30,7 +30,7 @@ Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
   `public/vendor/*.svg` (assets), both committed. We import the tokens once in
   `src/layouts/BaseLayout.astro` and use **semantic tokens only** — never raw
   hex. Single light theme; do not add dark-mode overrides.
-  - Why vendored, not the `@earlbear/ui` npm package? GitHub Packages downloads
+  - Why vendored, not the `@sudorev/ui` npm package? GitHub Packages downloads
     are billing-gated and the org has hit its limit (same reason Actions are
     off), so `npm install` of the private package 403s. Vendoring also removes
     all token/CI auth complexity.

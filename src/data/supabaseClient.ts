@@ -1,15 +1,15 @@
 // The blog's supabase-js client for the internal comment layer. The token-exchange wiring — a
 // singleton client whose `accessToken` callback fetches the minted @earlbear.com JWT from
 // /api/auth-token, caches it, and refetches before expiry (carried on REST + Realtime) — lives in
-// the shared @earlbear/auth-client package, so this file is just the Astro-specific binding: it
+// the shared @sudorev/auth-client package, so this file is just the Astro-specific binding: it
 // supplies the build-injected PUBLIC_SUPABASE_* env and re-exports the same names this app already
 // uses. (gtm's client is the same three-line binding over the same package — no more copy-paste.)
 //
 // Keys: the build-injected PUBLISHABLE key (import.meta.env.PUBLIC_SUPABASE_*, internal build only) is
 // the base apikey; blog_comments has no anon SELECT policy, so it reads nothing without the minted
 // token. Offline / external build (no key, no Function) → getSupabase() is null / accessToken fails →
-// the comment layer stays inert. See @earlbear/auth-client for the mechanism.
-import { createEbSupabaseClient } from '@earlbear/auth-client';
+// the comment layer stays inert. See @sudorev/auth-client for the mechanism.
+import { createEbSupabaseClient } from '@sudorev/auth-client';
 
 const eb = createEbSupabaseClient({
   url: import.meta.env.PUBLIC_SUPABASE_URL as string,

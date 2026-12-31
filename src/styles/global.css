@@ -1,5 +1,5 @@
 /*
- * Site-specific styles. The design-system tokens CSS (@earlbear/ui/tokens,
+ * Site-specific styles. The design-system tokens CSS (@sudorev/ui/tokens,
  * imported in BaseLayout) already sets body / heading / link / inline-code
  * element defaults, so this file only adds layout scaffolding and the code-block
  * overrides. Use semantic tokens only — never raw hex.

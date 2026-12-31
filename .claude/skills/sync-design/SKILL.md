@@ -5,7 +5,7 @@ description: Re-pull the vendored EarlBear design tokens and SVG assets from the
 
 # Sync design system
 
-The blog **vendors** the design system rather than consuming the `@earlbear/ui`
+The blog **vendors** the design system rather than consuming the `@sudorev/ui`
 npm package (GitHub Packages downloads are billing-gated / over quota — see
 CLAUDE.md and `.sync-source.json`). This skill re-pulls the tokens CSS and SVG
 assets from a local clone of the design system and records the source commit.

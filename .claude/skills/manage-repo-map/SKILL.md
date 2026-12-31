@@ -110,4 +110,4 @@ The map never appears on the public site. See `docs/features/audience-split.md` 
 |---|---|
 | `deploy` | The guided internal/external blog deploy; run `make repo-map-check` before deploying the internal build. |
 | `audience-audit` | Judges whether a post's declared audience fits its content; this artifact is fixed `internal` and served outside the post pipeline. |
-| `enrich-post` / `new-diagram-kind` | The blog's native diagram path (`FlowDiagram` over `@earlbear/ui/diagram`). The repo-map is instead a vendored self-contained artifact — its 6 subgraphs have no native `FlowDiagram` shape (yet). |
+| `enrich-post` / `new-diagram-kind` | The blog's native diagram path (`FlowDiagram` over `@sudorev/ui/diagram`). The repo-map is instead a vendored self-contained artifact — its 6 subgraphs have no native `FlowDiagram` shape (yet). |

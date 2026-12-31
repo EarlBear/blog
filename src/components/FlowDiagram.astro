@@ -15,7 +15,7 @@
  *
  * Authors can write the nodes/edges spec directly, or a Mermaid flowchart string.
  * Layout, the overlap gate, and Mermaid parsing all live in the shared, framework-
- * free engine @earlbear/ui/diagram — this component is now just the Astro renderer
+ * free engine @sudorev/ui/diagram — this component is now just the Astro renderer
  * over that engine's output. The gtm React app renders the same engine. See
  * earlbear-agentic-workflow/docs/diagram-engine-design.md.
  */
@@ -28,7 +28,7 @@ import {
   type FlowNode,
   type FlowEdge,
   type FlowNodeKind,
-} from '@earlbear/ui/diagram';
+} from '@sudorev/ui/diagram';
 
 export type { FlowNode, FlowEdge, FlowNodeKind };
 

@@ -9,12 +9,12 @@ Tasks must exist here (or in done.md) **before** being deleted from the live tas
 - [ ] [MANUAL] Org Settings → Pages → verified domains: verify `earlbear.com` (prevents subdomain takeover)
 - [ ] First deploy: run `npm run deploy` to create the `gh-pages` branch (needs the Pages settings above)
 - [ ] Seed docs/features/ why-docs for the shipped v1 features (rss-feed, tags, authors, syntax-highlighting, vendored-design-system) with real HEAD-pinned anchors, then `npm run features:seed`
-- [ ] When GitHub Packages billing is restored: consider migrating from vendored `src/styles/tokens.css` back to consuming `@earlbear/ui` as an npm dependency (also publish the design system's `./tokens` + `./assets/*` exports first)
+- [ ] When GitHub Packages billing is restored: consider migrating from vendored `src/styles/tokens.css` back to consuming `@sudorev/ui` as an npm dependency (also publish the design system's `./tokens` + `./assets/*` exports first)
 - [ ] Footer + author social links: replace placeholder `#` hrefs with real profile URLs (github/x, optionally bluesky/discord)
 - [ ] Add apple-touch-icon.png (180px) generated from earl-mark.svg for iOS home-screen bookmarks
 - [ ] Real author portraits to replace the shared Earl-mark avatar on author cards/pages
 - [ ] Revisit React (or other framework) integration in Astro via islands (`@astrojs/react`) — only if a post needs genuine client-side interactivity. Astro is HTML-first and ships zero JS by default; framework components are opt-in islands that pull in a renderer runtime, so weigh that cost against the blog's zero-JS baseline. Prefer plain `.astro` components or build-time SVG (see `UseCaseDiagram`) unless interactivity is required.
-- [ ] When GitHub Packages billing is restored: consider upstreaming the diagram actor glyphs (`src/components/diagram/actors.ts` — the external "customer" and "system" line marks the design system currently lacks) into `@earlbear/ui` as framework-agnostic SVG primitives, then consume them here via the vendored-assets sync.
+- [ ] When GitHub Packages billing is restored: consider upstreaming the diagram actor glyphs (`src/components/diagram/actors.ts` — the external "customer" and "system" line marks the design system currently lacks) into `@sudorev/ui` as framework-agnostic SVG primitives, then consume them here via the vendored-assets sync.
 - [ ] Secret-scan hardening left by the Dec 15 review (PR #43): The hook and `make scan` run gitleaks under the personal git config, so a setting such as `diff.noprefix`, `color.diff=always` or a textconv filter can hide the diff from it; run both with `GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1`, as `scripts/secret-scan-ci.sh` does. gitleaks still blocks the secret in each case. Done when each is fixed or closed with a reason.
 
 ## Diagram system — deferred ideas

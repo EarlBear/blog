@@ -67,7 +67,7 @@ const links = [
       {/* Email filled in client-side from CF Access get-identity (below); hidden until known. */}
       <span class="user-email" data-user-email hidden></span>
       {/* Standard EarlBear Sign-out: clears the CF Access session on this host. Matches the shared
-          @earlbear/ui UserMenu / gallery pattern. See earlbear-domain/docs/internal-nav-design.md. */}
+          @sudorev/ui UserMenu / gallery pattern. See earlbear-domain/docs/internal-nav-design.md. */}
       <a
         class="signout"
         href="/cdn-cgi/access/logout"
@@ -176,7 +176,7 @@ const links = [
     text-decoration: none;
     border: none;
   }
-  /* Signed-in email + Sign-out (internal build only) — mirrors the shared @earlbear/ui UserMenu.
+  /* Signed-in email + Sign-out (internal build only) — mirrors the shared @sudorev/ui UserMenu.
      Sits just right of the nav links (which carry the margin-left:auto), separated by a comfortable
      gap so the links + sign-out read as one right-aligned cluster rather than drifting apart. */
   .usermenu {
