@@ -22,7 +22,7 @@ embedded data against a live scan of the sibling repos.
 
 - "is the repo map still accurate?" / "check the repo map for drift"
 - after adding, removing, or renaming an `earlbear-*` repo
-- after adding a new `@earlbear/*` `file:` dependency between repos
+- after adding a new `@sudorev/*` `file:` dependency between repos
 - before `make deploy-internal`, as a pre-flight accuracy check on the map
 
 ## What it verifies (and what it can't)

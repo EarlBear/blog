@@ -109,9 +109,9 @@ test('fileDepEdges: dedupes repeated edges to the same target', () => {
 })
 
 test('normRemote: normalizes git URLs and shorthand to org/name', () => {
-  assert.equal(normRemote('git@github.com:SudoRev/sites.git'), 'earlbear/sites')
-  assert.equal(normRemote('https://github.com/SudoRev/sites.git'), 'earlbear/sites')
-  assert.equal(normRemote('SudoRev/sites'), 'earlbear/sites')
+  assert.equal(normRemote('git@github.com:SudoRev/sites.git'), 'sudorev/sites')
+  assert.equal(normRemote('https://github.com/SudoRev/sites.git'), 'sudorev/sites')
+  assert.equal(normRemote('SudoRev/sites'), 'sudorev/sites')
   assert.equal(normRemote(''), '')
 })
 
