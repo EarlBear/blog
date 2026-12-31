@@ -9,7 +9,7 @@ The blog is one Astro repo that builds **two audiences** selected by `PUBLIC_AUD
 
 - **external** — the public site (`blog.earlbear.com`, GitHub Pages). No server, no database,
   no comment layer, no CF-Access-gated content. Reads **no secrets**.
-- **internal** — the team site (`blog.internal.earlbear.com`, Cloudflare Pages behind CF
+- **internal** — the team site (`blog.internal.sudorev.com`, Cloudflare Pages behind CF
   Access). Ships the **Figma-style comment layer** (Supabase-backed, RLS-gated to
   `@earlbear.com`). Reads the Supabase URL + publishable key from the dotenvx-encrypted `.env`.
 

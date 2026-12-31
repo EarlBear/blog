@@ -16,14 +16,14 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 
 Someone signed out of an internal EarlBear app, clicked back in, and asked a fair
 question: *why am I on `cloudflareaccess.com`?* Our staff apps —
-`wireframes.earlbear.com`, and now a couple more — sit behind Cloudflare Access
+`wireframes.sudorev.com`, and now a couple more — sit behind Cloudflare Access
 with Google sign-in. The gate works. But a signed-out visitor's first sight was a
 bare `cloudflareaccess.com` screen with a cryptic token in the URL. It looks like
 someone else's site. For a page that's supposed to say "this is EarlBear, sign in,"
 that's the wrong first impression.
 
 The fix seemed obvious: put *our* branded page in front. We had one already —
-`login.earlbear.com`. Send unauthenticated visitors there first, let them click a
+`login.sudorev.com`. Send unauthenticated visitors there first, let them click a
 trustworthy "Sign in," then hand them off to Google. How hard could it be.
 
 This is the story of building that, watching our own proof-of-concept tests take it
@@ -36,7 +36,7 @@ Cloudflare Access won't let you host its login on your own domain — the sign-i
 page stays on `cloudflareaccess.com`, and you can only brand it a little. So we
 couldn't move the page. Instead we'd *intercept before* it: a Cloudflare **Redirect
 Rule** at the edge, firing on any unauthenticated request to a gated host, sending
-the visitor to `login.earlbear.com` with their original destination attached so we
+the visitor to `login.sudorev.com` with their original destination attached so we
 could return them there after sign-in.
 
 We wrote it down as a design with options and a rule we hold ourselves to: no
@@ -63,7 +63,7 @@ simply cannot build the token we designed. Fine, we moved the encoding into a sm
 function on the login side and pressed on.[^p2]
 
 The second surprise ended the whole approach. We put the redirect live and clicked
-through it as a real signed-out user. Landing on `login.earlbear.com` worked. Clicking
+through it as a real signed-out user. Landing on `login.sudorev.com` worked. Clicking
 "Sign in" did *nothing* — it bounced straight back to the same page. A loop.
 
 The cause is almost funny in hindsight. Our "Sign in" button pointed at the gated
@@ -75,7 +75,7 @@ locked behind itself.[^p4]
 
 And here's the part that stings: **the original premise was wrong too.** Cloudflare
 Access does append its own parameters — we confirmed that.[^p1] But it appends them on
-the `cloudflareaccess.com` hop, not on `login.earlbear.com`. Our return destination
+the `cloudflareaccess.com` hop, not on `login.sudorev.com`. Our return destination
 never shares a query string with Cloudflare's parameters, because they live on
 different hosts. The collision we architected a whole encoded-token scheme to avoid
 *could not happen on the leg where we'd have used a plain URL.* The scary claim that
@@ -96,7 +96,7 @@ We enabled it, deleted the edge rule, and watched. A signed-out visitor now goes
   shape="pipeline"
   desc="A signed-out visitor hits a gated host, Cloudflare Access forwards them straight to Google with no visible interstitial, and after Google auth they land on the app. No custom redirect, no branded interstitial, no loop."
   nodes={[
-    { id: 'visitor', label: 'Signed-out visitor', detail: 'Hits e.g. wireframes.earlbear.com/gallery with no Cloudflare Access session cookie.' },
+    { id: 'visitor', label: 'Signed-out visitor', detail: 'Hits e.g. wireframes.sudorev.com/gallery with no Cloudflare Access session cookie.' },
     { id: 'access', label: 'CF Access', kind: 'edge', detail: 'The gate. With instant authentication on and a single identity provider, it does not render its own login page — the cloudflareaccess.com stop is a sub-second JavaScript shell that forwards straight to Google (autoRedirect → window.location).' },
     { id: 'google', label: 'Google', kind: 'external', detail: 'Google Workspace SSO, restricted to earlbear.com accounts. The page the user actually sees and already trusts.' },
     { id: 'app', label: 'Gated app', detail: 'After Google authenticates, Cloudflare issues its session cookie and returns the user to the exact path they first requested.' },
@@ -145,7 +145,7 @@ the design.
 The reward for that discipline is usually not a clever system. It's permission to
 delete one. The best login page we shipped this week is the one we didn't build.
 
-[^p1]: Verified against the live gate: an unauthenticated request to the gated origin returns a 302 to `earlbear.cloudflareaccess.com/cdn-cgi/access/login/…?kid=…&meta=<JWT>&redirect_url=%2Fgallery` — Cloudflare's own parameters. The collision risk is real; it just doesn't occur on `login.earlbear.com`, which is a different host.
+[^p1]: Verified against the live gate: an unauthenticated request to the gated origin returns a 302 to `earlbear.cloudflareaccess.com/cdn-cgi/access/login/…?kid=…&meta=<JWT>&redirect_url=%2Fgallery` — Cloudflare's own parameters. The collision risk is real; it just doesn't occur on `login.sudorev.com`, which is a different host.
 [^p2]: Cloudflare's dynamic redirect `target_url` expression rejected `encode_base64` with *"the use of function encode_base64 is not allowed,"* and rejected nested `concat` with *"exceeding the maximum allowed number of calls 1."* Confirmed by the API on rule creation.
-[^p4]: Reproduced live: signed out, `wireframes.earlbear.com/gallery` → `login.earlbear.com`, and the "Sign in" link (pointing back at the gated host) was re-caught by the same edge rule → back to `login.earlbear.com`. Even `/cdn-cgi/access/login` was intercepted. No path escaped to Google.
+[^p4]: Reproduced live: signed out, `wireframes.sudorev.com/gallery` → `login.sudorev.com`, and the "Sign in" link (pointing back at the gated host) was re-caught by the same edge rule → back to `login.sudorev.com`. Even `/cdn-cgi/access/login` was intercepted. No path escaped to Google.
 [^p10]: Confirmed in a real browser session: after clearing the Cloudflare Access session, a fresh visit reported `auth_status: NONE` and forwarded to `accounts.google.com/v3/signin/accountchooser` with `hd=earlbear.com`. The `cloudflareaccess.com` page's own JavaScript (`autoRedirect` → `window.location`) does the forwarding.

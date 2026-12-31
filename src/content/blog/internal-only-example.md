@@ -13,7 +13,7 @@ questions:
 *New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
 
 This post is marked `audience: internal` in its frontmatter, so it belongs only
-to the internal blog at blog.internal.earlbear.com. It should never appear on the
+to the internal blog at blog.internal.sudorev.com. It should never appear on the
 public site at blog.earlbear.com — and because you are reading it on the internal
 site, it is its own proof that the split works.
 

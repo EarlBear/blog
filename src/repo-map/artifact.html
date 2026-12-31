@@ -4,7 +4,7 @@
 
   Ported from earlbear-sites/claude-artifacts/repo-map/artifact.html. Served by
   src/pages/repo-map.astro, which renders it ONLY on the internal build
-  (blog.internal.earlbear.com) and 404s on the external build — a standalone page
+  (blog.internal.sudorev.com) and 404s on the external build — a standalone page
   is NOT covered by the blog-post audience allowlist, so the page self-guards.
 
   Keep the embedded REPOS/EDGES data honest with the `manage-repo-map` skill
@@ -313,7 +313,7 @@ var REPOS = {
     purpose: "The EarlBear blog — a static Astro site that builds two audiences from one repo: a public external site on GitHub Pages and an org-only internal site on Cloudflare Pages behind CF Access." },
   "earlbear-agentic-workflow": { icon: "🔄", group: "frontend", remote: "EarlBear/gtm-workflow",
     stack: ["TypeScript", "React", "Vite", "Cloudflare", "Supabase", "Chart.js"],
-    purpose: "The site behind gtm.earlbear.com: the agentic go-to-market loop, a consolidated metrics dashboard, and a viewer for the Claude Code transcripts that power the numbers. Renders diagrams from the shared @earlbear/ui engine extracted from the blog." },
+    purpose: "The site behind gtm.sudorev.com: the agentic go-to-market loop, a consolidated metrics dashboard, and a viewer for the Claude Code transcripts that power the numbers. Renders diagrams from the shared @earlbear/ui engine extracted from the blog." },
 
   "earlbear-shopify-sites":      { icon: "🛍️", group: "shopify", remote: "EarlBear/shopify-sites",
     stack: ["Python", "YAML", "Docker", "GraphQL"],
@@ -419,7 +419,7 @@ var EDGES = [
   { from: "earlbear-blog", to: "earlbear-domain", kind: "flow",
     reason: "The internal site DNS + CF Access app are codified in earlbear-domain; the deploy must pass its deploy-contract audit." },
   { from: "earlbear-agentic-workflow", to: "earlbear-domain", kind: "flow",
-    reason: "Cloudflare Pages / domain + CF Access provisioning for gtm.earlbear.com follows the earlbear-domain flow." },
+    reason: "Cloudflare Pages / domain + CF Access provisioning for gtm.sudorev.com follows the earlbear-domain flow." },
   { from: "earlbear-landing", to: "earlbear-domain", kind: "flow",
     reason: "DNS for discover.earlbear.com is a Cloudflare CNAME → sudorev.github.io, a record earlbear-domain manages." }
 ];

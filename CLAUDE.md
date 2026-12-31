@@ -3,7 +3,7 @@
 The EarlBear blog — a static Astro site. It builds **two audiences from one repo**:
 the public **external** site at **https://blog.earlbear.com** (GitHub Pages,
 Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
-**https://blog.internal.earlbear.com** (Cloudflare Pages, CF Access-gated).
+**https://blog.internal.sudorev.com** (Cloudflare Pages, CF Access-gated).
 
 ## Architecture
 
@@ -70,7 +70,7 @@ No GitHub Actions (org billing is disabled). Deploys are local builds. There are
 
 ```bash
 npm run deploy            # EXTERNAL → blog.earlbear.com (GitHub Pages / gh-pages)
-npm run deploy:internal   # INTERNAL → blog.internal.earlbear.com (Cloudflare Pages)
+npm run deploy:internal   # INTERNAL → blog.internal.sudorev.com (Cloudflare Pages)
 # or, from ../earlbear-domain: make deploy HOST=blog GO=1  /  HOST=blog.internal GO=1
 ```
 

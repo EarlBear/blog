@@ -7,7 +7,7 @@ description: Audit which blog posts should be internal vs external, and move mis
 
 The blog serves two audiences from one repo (see `docs/features/audience-split.md`):
 **external** (public, `blog.earlbear.com`) and **internal** (org-gated,
-`blog.internal.earlbear.com`). The safety machinery — the allowlist filter, the
+`blog.internal.sudorev.com`). The safety machinery — the allowlist filter, the
 `check-audience.py` guard, the deploy gate — guarantees a *declared* internal post
 never leaks externally. But none of it judges whether a post is *labeled correctly
 in the first place*. That judgment is this skill's job.
@@ -31,7 +31,7 @@ Read each flagged post (and spot-check the rest) and classify by what it *reveal
 - **Unreleased or unshipped work** framed as not-yet-public (roadmap, "we haven't
   launched this," internal betas).
 - **Internal infrastructure detail** that isn't already public: internal hostnames
-  (`*.internal.earlbear.com`), the internal deploy path (Cloudflare Access, wrangler
+  (`*.internal.sudorev.com`), the internal deploy path (Cloudflare Access, wrangler
   project names), internal dashboards/tools by name.
 - **Operational specifics** you wouldn't hand a competitor or attacker: exact
   secret-handling internals beyond the public gist, on-call/runbook detail, capacity

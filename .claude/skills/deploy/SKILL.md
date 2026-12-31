@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy the EarlBear blog. It has TWO targets — the public EXTERNAL site (blog.earlbear.com, GitHub Pages) and the org-gated INTERNAL site (blog.internal.earlbear.com, Cloudflare Pages). Use when the user says "deploy", "publish the blog", "push to production", "ship it", "put it live", or asks to debug a failed deploy. ALWAYS asks (via AskUserQuestion) whether to deploy external, internal, or both, runs the right build+guard+deploy for each, verifies the result, and has a recovery path. Never deploys without explicit confirmation.
+description: Deploy the EarlBear blog. It has TWO targets — the public EXTERNAL site (blog.earlbear.com, GitHub Pages) and the org-gated INTERNAL site (blog.internal.sudorev.com, Cloudflare Pages). Use when the user says "deploy", "publish the blog", "push to production", "ship it", "put it live", or asks to debug a failed deploy. ALWAYS asks (via AskUserQuestion) whether to deploy external, internal, or both, runs the right build+guard+deploy for each, verifies the result, and has a recovery path. Never deploys without explicit confirmation.
 ---
 
 # Deploy the blog
@@ -11,7 +11,7 @@ so there are two deploy targets:
 - **External** → `https://blog.earlbear.com` (GitHub Pages, `gh-pages` branch).
   `npm run deploy` builds with `PUBLIC_AUDIENCE=external`, runs the audience guard,
   and force-pushes `dist/` to `gh-pages`.
-- **Internal** → `https://blog.internal.earlbear.com` (Cloudflare Pages, gated by
+- **Internal** → `https://blog.internal.sudorev.com` (Cloudflare Pages, gated by
   Cloudflare Access). `npm run deploy:internal` builds with
   `PUBLIC_AUDIENCE=internal`, runs the guard, strips the external CNAME, and
   `wrangler pages deploy`s to the `earlbear-blog-internal` project (auth via a
@@ -32,7 +32,7 @@ then internal.
 ```
 AskUserQuestion: "Which site(s) should I deploy?"
   - External only (blog.earlbear.com — public)
-  - Internal only (blog.internal.earlbear.com — org-gated)
+  - Internal only (blog.internal.sudorev.com — org-gated)
   - Both
 ```
 
@@ -62,12 +62,12 @@ Prerequisites (check before the first internal deploy):
   LastPass backup; if a fresh clone, `make key-restore` (needs `lpass login`).
   `CLOUDFLARE_API_TOKEN` in `.env` must be `encrypted:…`, not empty.
 - **The Cloudflare Pages project** — `earlbear-blog-internal` with
-  `blog.internal.earlbear.com` attached, plus the CF Access app. Verify with
+  `blog.internal.sudorev.com` attached, plus the CF Access app. Verify with
   `dotenvx run -- wrangler pages project list`. One-time provisioning is codified in
   the sibling `earlbear-domain` repo (tracked in `docs/tasks/backlog.md`).
 
 Verify after: the deployment lists under `wrangler pages deployment list`, and the
-site is reachable but **gated** — `blog.internal.earlbear.com` should return a
+site is reachable but **gated** — `blog.internal.sudorev.com` should return a
 Cloudflare Access login, not the content, when off-org.
 
 ## External deploy (GitHub Pages)
@@ -196,13 +196,13 @@ curl -sL -o /dev/null -w "%{http_code}\n" https://blog.earlbear.com/blog/<intern
 Home + external post = 200; **every internal post = 404**. A 200 on an internal
 post is a disclosure — treat as an incident.
 
-**Internal (`blog.internal.earlbear.com`):**
+**Internal (`blog.internal.sudorev.com`):**
 
 ```bash
 # The deployment is listed:
 dotenvx run -- wrangler pages deployment list --project-name earlbear-blog-internal
 # GATED: the domain must redirect to the CF Access login, NOT serve content off-org:
-curl -sL -o /dev/null -w "%{http_code} → %{url_effective}\n" https://blog.internal.earlbear.com/
+curl -sL -o /dev/null -w "%{http_code} → %{url_effective}\n" https://blog.internal.sudorev.com/
 ```
 The URL must resolve to `earlbear.cloudflareaccess.com/cdn-cgi/access/login/…`
 (a 302 → login), **not** the blog content. If it serves content off-org, the CF

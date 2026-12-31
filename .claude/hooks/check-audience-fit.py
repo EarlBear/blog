@@ -11,7 +11,7 @@ It is heuristic and ADVISORY — it never blocks. A human makes the call; this j
 surfaces the ones worth a second look, so nobody has to eyeball all of them.
 
 Signals that a post reads INTERNAL:
-  - internal hostnames / infra (`*.internal.earlbear.com`, Cloudflare Access,
+  - internal hostnames / infra (`*.internal.sudorev.com`, Cloudflare Access,
     wrangler, the internal deploy path)
   - "not shipped / not yet / internal-only / do not share / roadmap" framing
   - secrets/credentials operational detail, unreleased-plan language

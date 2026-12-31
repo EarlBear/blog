@@ -2,7 +2,7 @@
 
 ## Context
 
-`https://wireframes.earlbear.com/artifacts/repo-map/` is an interactive "Repo Map"
+`https://wireframes.sudorev.com/artifacts/repo-map/` is an interactive "Repo Map"
 artifact that currently lives in **`../earlbear-sites`** (`claude-artifacts/repo-map/`).
 It's a single self-contained HTML file: a **Mermaid flowchart of every `earlbear-*`
 repo**, grouped into 6 role-based subgraphs, with a **click-through side-drawer** per
@@ -10,7 +10,7 @@ repo (purpose, stack, GitHub remote, and clickable inbound/outbound interconnect
 It's already `audience: internal` in both its `prompt.md` and the sites `catalog.json`.
 
 We want it to live in **exactly one place**: the org-only internal blog
-(`blog.internal.earlbear.com`). Per the decisions taken:
+(`blog.internal.sudorev.com`). Per the decisions taken:
 
 - **Format:** a **standalone internal page** (a reference tool, not a blog post — no
   narrative article, no `questions` block).

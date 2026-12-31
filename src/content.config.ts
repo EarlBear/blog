@@ -28,7 +28,7 @@ const blog = defineCollection({
     // Audience gate — REQUIRED on every post, no default. Each post must state
     // its audience explicitly: 'external' publishes to the public site
     // (blog.earlbear.com); 'internal' publishes only to the access-gated internal
-    // site (blog.internal.earlbear.com) and is filtered out of the external build.
+    // site (blog.internal.sudorev.com) and is filtered out of the external build.
     // We make this required (rather than defaulting to external) so a forgotten
     // field can never silently ship a post to the public site — a missing audience
     // FAILS THE BUILD instead. The build target is chosen by PUBLIC_AUDIENCE — see

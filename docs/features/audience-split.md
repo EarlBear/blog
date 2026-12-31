@@ -5,7 +5,7 @@
 The blog needed to serve two audiences from one repo and one set of source posts:
 
 - **External** posts — the public blog at **blog.earlbear.com** (GitHub Pages).
-- **Internal** posts — an org-only blog at **blog.internal.earlbear.com**, behind
+- **Internal** posts — an org-only blog at **blog.internal.sudorev.com**, behind
   a login wall so the content is not world-readable even at its URL.
 - **localhost** (`npm run dev`) — every post, both audiences plus drafts, so an
   author sees their whole working set.
@@ -115,7 +115,7 @@ Consequences worth knowing:
   fails the deploy if any comment-layer artifact (`data-comment-layer` / `cl-*` /
   `blog_comments` / `@supabase`) leaks into the external `dist/`.
 - One-time infra (not in this repo): create the `earlbear-blog-internal` CF Pages
-  project, attach `blog.internal.earlbear.com`, and provision the CF Access app via
+  project, attach `blog.internal.sudorev.com`, and provision the CF Access app via
   `earlbear-domain` (`make cf-access-app-upsert`). The `domains.yaml` record is
   marked `awaiting_deploy` until the first internal deploy ships. For comments, also
   set the CF Pages secrets `SUPABASE_SIGNING_KEY`, `CF_ACCESS_TEAM_DOMAIN`, and the

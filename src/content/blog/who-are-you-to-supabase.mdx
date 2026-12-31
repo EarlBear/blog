@@ -20,7 +20,7 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 *New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
 
 Every real user of our dashboards is an `@earlbear.com` Google account — Cloudflare Access sees to
-that. Hit `gtm.earlbear.com`, get bounced to Google SSO, come back with a signed `CF_Authorization`
+that. Hit `gtm.sudorev.com`, get bounced to Google SSO, come back with a signed `CF_Authorization`
 cookie. The page is unreachable otherwise. So we're logged in.
 
 But **Supabase never learned any of that.** The scan-fleet page reads and writes Supabase with the

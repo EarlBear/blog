@@ -2,7 +2,7 @@
 #
 # Static Astro site with two audiences: the EXTERNAL site (blog.earlbear.com,
 # GitHub Pages / gh-pages branch, public) and the INTERNAL site
-# (blog.internal.earlbear.com, Cloudflare Pages, CF Access-gated). One repo, two
+# (blog.internal.sudorev.com, Cloudflare Pages, CF Access-gated). One repo, two
 # builds selected by PUBLIC_AUDIENCE — see CLAUDE.md. Deploys are local; the only CI is the
 # secret-scan and env-check GitHub checks (.github/workflows/).
 # Design system is vendored. Run `make` with no args (or `make help`) for targets.
@@ -271,7 +271,7 @@ deploy: node_modules ## Build + guard + push dist/ to gh-pages — publishes the
 # (the single source for sibling repos). Mirrors earlbear-gtm-workflow's Makefile.
 CF_ACCOUNT_ID ?= $(shell make -C ../earlbear-domain -s account-id 2>/dev/null)
 
-deploy-internal: node_modules ## Build + guard + deploy to Cloudflare Pages — publishes the INTERNAL site (blog.internal.earlbear.com)
+deploy-internal: node_modules ## Build + guard + deploy to Cloudflare Pages — publishes the INTERNAL site (blog.internal.sudorev.com)
 	@# Two fixes so `make deploy-internal` works standalone (was requiring both to be exported by hand):
 	@#  1. PUBLIC_AUDIENCE=internal — the deploy:internal script's `check-audience --assert-target internal`
 	@#     runs BEFORE build:internal sets it inline, so it must be in the env up front.

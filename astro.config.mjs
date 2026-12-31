@@ -13,7 +13,7 @@ import { rehypeTableScroll } from './integrations/rehype-table-scroll.mjs';
 const AUDIENCE = process.env.PUBLIC_AUDIENCE === 'internal' ? 'internal' : 'external';
 const site =
   AUDIENCE === 'internal'
-    ? 'https://blog.internal.earlbear.com'
+    ? 'https://blog.internal.sudorev.com'
     : 'https://blog.earlbear.com';
 
 // https://astro.build/config
