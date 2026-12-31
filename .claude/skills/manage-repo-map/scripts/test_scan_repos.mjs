@@ -109,8 +109,8 @@ test('fileDepEdges: dedupes repeated edges to the same target', () => {
 })
 
 test('normRemote: normalizes git URLs and shorthand to org/name', () => {
-  assert.equal(normRemote('git@github.com:EarlBear/sites.git'), 'earlbear/sites')
-  assert.equal(normRemote('https://github.com/EarlBear/sites.git'), 'earlbear/sites')
+  assert.equal(normRemote('git@github.com:SudoRev/sites.git'), 'earlbear/sites')
+  assert.equal(normRemote('https://github.com/SudoRev/sites.git'), 'earlbear/sites')
   assert.equal(normRemote('EarlBear/sites'), 'earlbear/sites')
   assert.equal(normRemote(''), '')
 })
@@ -122,8 +122,8 @@ test('diffMap: no drift when scanned == embedded', () => {
   }
   const scanned = {
     repos: {
-      'earlbear-sites': { remote: 'git@github.com:EarlBear/sites.git' },
-      'earlbear-design-system': { remote: 'git@github.com:EarlBear/design-system.git' },
+      'earlbear-sites': { remote: 'git@github.com:SudoRev/sites.git' },
+      'earlbear-design-system': { remote: 'git@github.com:SudoRev/design-system.git' },
     },
     depEdges: [{ from: 'earlbear-sites', to: 'earlbear-design-system' }],
   }
@@ -186,7 +186,7 @@ test('diffMap: flags a stale dep edge no longer on disk; ignores flow edges', ()
 
 test('diffMap: ignores remote diff when map says "(local only)"', () => {
   const embedded = { repos: { 'earlbear-x': { remote: '(local only)' } }, edges: [] }
-  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:EarlBear/x.git' } }, depEdges: [] }
+  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:SudoRev/x.git' } }, depEdges: [] }
   const d = diffMap(scanned, embedded)
   assert.equal(d.remoteChanges.length, 0)
   assert.equal(d.hasDrift, false)
@@ -215,7 +215,7 @@ test('parseEmbeddedData: extracts IGNORE_REPOS when present', () => {
 
 test('diffMap: flags a genuine remote change', () => {
   const embedded = { repos: { 'earlbear-x': { remote: 'EarlBear/x' } }, edges: [] }
-  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:EarlBear/x-renamed.git' } }, depEdges: [] }
+  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:SudoRev/x-renamed.git' } }, depEdges: [] }
   const d = diffMap(scanned, embedded)
   assert.equal(d.remoteChanges.length, 1)
   assert.equal(d.remoteChanges[0].slug, 'earlbear-x')

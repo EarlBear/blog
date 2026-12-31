@@ -38,7 +38,7 @@ own: **authoring** a rationale, and **reconciling** real drift.
    - Confirm the range with the current file (line numbers must bracket exactly
      the block you mean — read the file, don't guess).
    - Format:
-     `https://github.com/EarlBear/blog/blob/<sha>/<path>#L<start>-L<end> — <label>`
+     `https://github.com/SudoRev/blog/blob/<sha>/<path>#L<start>-L<end> — <label>`
 
 4. **Seed the cache.** `npm run features:seed` — writes the current normalized
    hash for every uncached anchor. Then `npm run features:check` must report all

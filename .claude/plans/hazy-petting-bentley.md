@@ -192,7 +192,7 @@ Every feature we implement and every question we investigate is tracked as a liv
 **Purpose:** For each feature, capture *why* it exists and map it to the exact code blocks that implement it, so intent stays discoverable and we notice when the code behind a rationale changes.
 
 **Anchor format** — GitHub-permalink style, clickable + provenance, stored in the feature doc:
-`https://github.com/EarlBear/blog/blob/<commitId>/<path>#L<start>-L<end>`
+`https://github.com/SudoRev/blog/blob/<commitId>/<path>#L<start>-L<end>`
 
 **Drift detection — content-hash cache:**
 - Cache at `docs/features/.anchors.json` (committed), keyed by `path#L<start>-L<end>` → **normalized** content hash (strip trailing whitespace / collapse blank lines so formatting-only edits don't trip it). Hash includes a small window of surrounding context lines to disambiguate identical blocks.

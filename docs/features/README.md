@@ -17,8 +17,8 @@ One doc per user-facing capability (e.g. `rss-feed.md`, `tags.md`,
 This is the durable rationale, written for someone who wasn't here.>
 
 ## Code
-- https://github.com/EarlBear/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
-- https://github.com/EarlBear/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
+- https://github.com/SudoRev/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
+- https://github.com/SudoRev/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
 
 ## Notes
 <Optional: gotchas, links to related features [[other-feature]], future work.>
