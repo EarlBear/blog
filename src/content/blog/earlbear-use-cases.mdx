@@ -1,13 +1,13 @@
 ---
-title: The EarlBear use cases, drawn as code
-description: A look at who uses EarlBear and what they do with it, drawn with a UML use-case diagram we render from a compact spec at build time.
+title: The SudoRev use cases, drawn as code
+description: A look at who uses SudoRev and what they do with it, drawn with a UML use-case diagram we render from a compact spec at build time.
 pubDate: 2026-07-04
 tags: [engineering, meta]
 expects: [use-case]
 authors: [omar]
 audience: internal
 questions:
-  - Who uses EarlBear, and what does each kind of user do with it?
+  - Who uses SudoRev, and what does each kind of user do with it?
   - How do we draw UML use-case diagrams on the blog without a heavy diagram engine?
   - What do the include and extend relationships mean in a use-case diagram?
 draft: true
@@ -15,17 +15,17 @@ draft: true
 
 import UseCaseDiagram from '../../components/UseCaseDiagram.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the words the other posts assume.*
 
 Every product is easier to reason about once you can see who touches it and what
-they reach for. This post draws EarlBear that way, using the one UML notation
+they reach for. This post draws SudoRev that way, using the one UML notation
 built for exactly this question: the use-case diagram. It also doubles as the
 first proof of a small capability we added to the blog — use-case diagrams
 authored as code and rendered to inline SVG at build time.
 
-## Who uses EarlBear
+## Who uses SudoRev
 
-EarlBear sits on live production traffic, so it has three distinct kinds of
+SudoRev sits on live production traffic, so it has three distinct kinds of
 user. Internal operators run experiments and watch results. External customers
 consume the outcome on their storefronts. And an automated scheduler drives the
 routine work that no human should have to trigger by hand.
@@ -33,8 +33,8 @@ routine work that no human should have to trigger by hand.
 Here is the whole picture at a glance.
 
 <UseCaseDiagram
-  title="EarlBear"
-  desc="Earl (internal operator), a customer (external), and the scheduler (automated) each interact with EarlBear's core use cases."
+  title="SudoRev"
+  desc="Earl (internal operator), a customer (external), and the scheduler (automated) each interact with SudoRev's core use cases."
   actors={[
     { id: 'earl', label: 'Earl (internal)', kind: 'internal' },
     { id: 'customer', label: 'Customer', kind: 'external' },
@@ -64,7 +64,7 @@ Here is the whole picture at a glance.
 ## Reading the diagram
 
 The rectangle is the **system boundary** — everything inside it is a thing
-EarlBear does. The ovals inside are **use cases**, each one a unit of observable
+SudoRev does. The ovals inside are **use cases**, each one a unit of observable
 value to some user. Click any use case to focus on it — who uses it, and what it
 includes or extends. The figures outside are the **actors**: the Earl monogram
 for the internal operator, a line person for the external customer, and a gear

@@ -1,5 +1,5 @@
 ---
-title: "Life without EarlBear: pricing the growth team you would have to hire"
+title: "Life without SudoRev: pricing the growth team you would have to hire"
 description: The roles, 2026 salary bands, hiring timeline, and monthly math of growing an ecommerce store by hand — with a calculator you can adjust for your own numbers.
 pubDate: 2026-07-03
 tags: [growth, economics]
@@ -14,7 +14,7 @@ questions:
   - What does the whole team cost per month, all-in — and how do you run that math for your own store?
 ---
 
-*New here? [Start with the short tour](/blog/start-here) — what EarlBear is and where to read next.*
+*New here? [Start with the short tour](/blog/start-here) — what SudoRev is and where to read next.*
 
 Say your store works. Traffic is real, orders arrive daily, and revenue has
 found a rhythm — call it 50,000 sessions a month converting at 2% on an $80
@@ -343,13 +343,13 @@ about the shape of the work: for a store under a few million in revenue, the
 manual path spends well over a million dollars a year to run about twelve
 experiments — and to keep the results alive once they ship.
 
-## Why we are building EarlBear
+## Why we are building SudoRev
 
 That loop — observe the funnel, form a hypothesis, build the variant, run the
-test, ship the winner, watch for regressions — is exactly the loop EarlBear
+test, ship the winner, watch for regressions — is exactly the loop SudoRev
 runs as software. Self-healing ecommerce means the analysis never sleeps, the
 test queue never waits on a hiring pipeline, and the cost scales with your
-store instead of with US salary bands. Life without EarlBear is not
+store instead of with US salary bands. Life without SudoRev is not
 impossible; it is just nine months and a million dollars away.
 
 [^scenario]: The store in this post is illustrative — 50,000 sessions a month, a 2% conversion rate, and an $80 average order value, chosen to sit near typical mid-market ecommerce figures. Substitute your own numbers in the calculator.

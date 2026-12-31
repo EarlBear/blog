@@ -1,12 +1,12 @@
-# EarlBear — Blog
+# SudoRev — Blog
 
-The EarlBear blog: engineering notes, product writing, and technical posts,
+The SudoRev blog: engineering notes, product writing, and technical posts,
 served as a **static Astro site via GitHub Pages** at
 **https://blog.earlbear.com**.
 
-Built with [Astro](https://astro.build). Styling comes from the shared EarlBear
+Built with [Astro](https://astro.build). Styling comes from the shared SudoRev
 design system (vendored into `src/styles/tokens.css` + `public/vendor/`), so the
-blog matches the rest of EarlBear (ivory canvas, terracotta accent, IBM Plex).
+blog matches the rest of SudoRev (ivory canvas, terracotta accent, IBM Plex).
 
 ## Authoring a post
 

@@ -9,7 +9,7 @@ A different question from the other post checks:
                              who has zero prior context on this system?
 
 The failure mode this catches is a post that is correct, polished, and impossible to
-follow because it assumes context the reader was never given — an EarlBear-local term
+follow because it assumes context the reader was never given — an SudoRev-local term
 used before it's introduced, or a declared question the body never actually answers.
 
 It is heuristic and ADVISORY — it never blocks, and it WILL over-flag (a term may be
@@ -31,7 +31,7 @@ from pathlib import Path
 
 POSTS_DIR = Path("src/content/blog")
 
-# EarlBear-local terms a newcomer does NOT arrive with — each should be introduced
+# SudoRev-local terms a newcomer does NOT arrive with — each should be introduced
 # on first use, or linked to the post that introduces it. Generic industry terms
 # (RLS, JWT, 404, Postgres) are intentionally NOT here — a reader is assumed to know
 # those. Keep this list to jargon that is local to THIS system.

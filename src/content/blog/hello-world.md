@@ -1,17 +1,17 @@
 ---
 title: Hello from the den
-description: The first post on the EarlBear blog, and a quick tour of how it is built.
+description: The first post on the SudoRev blog, and a quick tour of how it is built.
 pubDate: 2026-07-03
 tags: [meta, engineering]
 authors: [omar, sad]
 audience: internal
 questions:
-  - What is the EarlBear blog for, and what will it cover?
+  - What is the SudoRev blog for, and what will it cover?
   - How is the blog built and styled?
   - How do code samples render in posts?
 ---
 
-Welcome to the EarlBear blog. This is where we write about the systems behind
+Welcome to the SudoRev blog. This is where we write about the systems behind
 self-healing ecommerce, the experiments we run, and what we learn shipping to
 live storefronts.
 
@@ -24,10 +24,10 @@ The blog is a static site built with [Astro](https://astro.build). Posts are
 plain markdown files with a little frontmatter, and every page is pre-rendered
 to HTML at build time — no client-side JavaScript unless a post needs it.
 
-Styling comes from the shared EarlBear design system, so the blog uses the same
+Styling comes from the shared SudoRev design system, so the blog uses the same
 ivory canvas, terracotta accent, and IBM Plex type as the rest of our surfaces.
 We import the design tokens once and lean on them everywhere, which means a
-color like `var(--color-accent)` stays consistent across every EarlBear
+color like `var(--color-accent)` stays consistent across every SudoRev
 property.
 
 ## Code renders too

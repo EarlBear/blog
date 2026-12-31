@@ -1,6 +1,6 @@
 ---
 name: wire-supabase-feature
-description: Add a Cloudflare-Access-gated, RLS-identity, optionally-realtime Supabase feature to the internal blog (or another CF-Pages EarlBear app) the proven way. Use when a feature needs to read/write Supabase as the logged-in @earlbear.com user — comments, reactions, a saved-view, any per-user data on an internal, access-gated page. Codifies the token-exchange + identity-RLS + external-exclusion pattern the comment layer established, so the next such feature doesn't re-derive it.
+description: Add a Cloudflare-Access-gated, RLS-identity, optionally-realtime Supabase feature to the internal blog (or another CF-Pages SudoRev app) the proven way. Use when a feature needs to read/write Supabase as the logged-in @earlbear.com user — comments, reactions, a saved-view, any per-user data on an internal, access-gated page. Codifies the token-exchange + identity-RLS + external-exclusion pattern the comment layer established, so the next such feature doesn't re-derive it.
 ---
 
 # Wire a Supabase-backed feature into the internal blog

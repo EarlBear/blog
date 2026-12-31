@@ -1,6 +1,6 @@
 # House voice
 
-The EarlBear blog voice, in one page. The `check-posts.py` hook enforces the hard
+The SudoRev blog voice, in one page. The `check-posts.py` hook enforces the hard
 rule (no exclamation points in title/description) and warns on the soft ones (fluff,
 anthropomorphizing, hype); the **`design-post-review`** skill is the human judge
 and the place to fix a post against this standard. `new-post`/`enrich-post` defer

@@ -1,5 +1,5 @@
 // Vendor the design-system tokens CSS and the SVG assets we use out of the
-// EarlBear design-system repo into this repo.
+// SudoRev design-system repo into this repo.
 //
 // Why not consume @sudorev/ui from GitHub Packages? Package downloads are
 // billing-gated and the org has hit its limit (same reason Actions are off), so
@@ -24,7 +24,7 @@ const src = resolve(root, config.source_clone);
 if (!existsSync(src)) {
   console.error(
     `[sync] design-system clone not found at ${src}\n` +
-      `Set "source_clone" in .sync-source.json or clone EarlBear/design-system there.`
+      `Set "source_clone" in .sync-source.json or clone SudoRev/design-system there.`
   );
   process.exit(1);
 }

@@ -143,7 +143,7 @@ mystery. A public→internal move is the one worth recording — someone may hav
 
 - **2026-07-10 — `ecommerce-site-scanner` → `internal`** (was `external`). The public lead of
   the scanner/lead-engine pair narrated the go-to-market mechanism (how the agent discovers
-  stores, finds contacts, scores leads, drafts outreach) — EarlBear's moat, in plain prose.
+  stores, finds contacts, scores leads, drafts outreach) — SudoRev's moat, in plain prose.
   Softening it to outcome-only would gut it, so the lead joined its `-design` companion as
   internal. Both halves are now `internal`. This also drove the `external-post-review` skill's
   "business mechanism in plain prose" moat category + the pair-aware audience-fit fix.

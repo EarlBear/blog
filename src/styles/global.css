@@ -2124,7 +2124,7 @@ a:focus:not(:focus-visible) {
   font-style: italic;
 }
 
-/* UseCases — the three-column (EarlBear / Agent / Customer) value grid. */
+/* UseCases — the three-column (SudoRev / Agent / Customer) value grid. */
 .usecases .uc-cols {
   display: grid;
   grid-template-columns: repeat(var(--uc-cols, 3), 1fr);

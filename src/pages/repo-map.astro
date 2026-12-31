@@ -51,7 +51,7 @@ if (markerStart === -1) {
 const markerEnd = html.indexOf('-->', markerStart) + 3;
 html =
   html.slice(0, markerStart) +
-  `<style>\n/* Vendored EarlBear design-system tokens (src/styles/tokens.css) */\n${tokens}\n</style>` +
+  `<style>\n/* Vendored SudoRev design-system tokens (src/styles/tokens.css) */\n${tokens}\n</style>` +
   html.slice(markerEnd);
 
 return new Response(html, {

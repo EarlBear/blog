@@ -1,4 +1,4 @@
-// Regenerate public/favicon.svg from the EarlBear mark, tinted with the brand
+// Regenerate public/favicon.svg from the SudoRev mark, tinted with the brand
 // accent. Source of truth is the design system's earl-mark.svg (the glasses
 // mark) — we take the vendored copy at public/vendor/earl-mark.svg (falling back
 // to the design-system clone) and hardwire `color` to the accent, since a

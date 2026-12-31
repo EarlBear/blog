@@ -1,6 +1,6 @@
 ---
 name: external-post-review
-description: Review an EXTERNAL (public) blog post for over-sharing proprietary "secret sauce" — passages to SOFTEN so the post stays confidence-building without becoming a handbook a competitor could use to clone EarlBear. Use when the user asks to "review a post for what it gives away", "check we're not leaking secret sauce", "is this too much detail for public", "soften the how-to", or before publishing a technical external post. This is a section-level EDITORIAL pass on a correctly-public post — it recommends softer rewrites, not audience moves. For the binary "should this whole post be internal vs external" call, use the audience-audit skill instead.
+description: Review an EXTERNAL (public) blog post for over-sharing proprietary "secret sauce" — passages to SOFTEN so the post stays confidence-building without becoming a handbook a competitor could use to clone SudoRev. Use when the user asks to "review a post for what it gives away", "check we're not leaking secret sauce", "is this too much detail for public", "soften the how-to", or before publishing a technical external post. This is a section-level EDITORIAL pass on a correctly-public post — it recommends softer rewrites, not audience moves. For the binary "should this whole post be internal vs external" call, use the audience-audit skill instead.
 ---
 
 # Review external posts for over-shared "secret sauce"
@@ -30,7 +30,7 @@ an internal engineering doc in disguise, hand it to `audience-audit` for the mov
 
 External posts exist to **build confidence and lightly sell** — show competence,
 taste, and results. They are **not** a step-by-step handbook another engineer could
-use to clone EarlBear's edge.
+use to clone SudoRev's edge.
 
 **Share freely (the pitch):**
 - The *why* — the problem, the stakes, the decision behind an approach.
@@ -42,7 +42,7 @@ use to clone EarlBear's edge.
 **Hold back (the moat) — flag for softening:**
 - **The go-to-market / core-workflow MECHANISM in plain prose** — this is the one the
   tell-based checks miss, and the one that bites. A post can name *zero* prompts,
-  configs, or numbers and still hand over the moat by narrating **how EarlBear makes
+  configs, or numbers and still hand over the moat by narrating **how SudoRev makes
   its money or gets its edge**: how it *discovers* which stores to target, *finds* a
   verified contact, *scores* a lead and *why*, *sequences* the outreach, *decides* what
   to fix on a storefront. If the passage is a walkthrough of the business mechanism a

@@ -1,21 +1,21 @@
 ---
 name: import-design-post
-description: Import a rich design/HLD post from the sibling bytesofpurpose Docusaurus blog (../../git/omars-lab.github.io/bytesofpurpose-blog/designs/*.mdx) into the EarlBear blog, preserving the whole experience — walkthroughs, mockups, decision tables, use-case/flow/sequence/ER diagrams. Produces TWO authored flavors per source: an external (100k-ft "how it works", audience external) post and an internal (as-is, full detail, audience internal) post. Use when the user wants to bring a design doc from omars-lab into this blog. Pairs with new-post (voice + frontmatter), enrich-post (the diagram catalog), external-post-review / audience-audit (the external flavor's secret-sauce pass), and manage-authors.
+description: Import a rich design/HLD post from the sibling bytesofpurpose Docusaurus blog (../../git/omars-lab.github.io/bytesofpurpose-blog/designs/*.mdx) into the SudoRev blog, preserving the whole experience — walkthroughs, mockups, decision tables, use-case/flow/sequence/ER diagrams. Produces TWO authored flavors per source: an external (100k-ft "how it works", audience external) post and an internal (as-is, full detail, audience internal) post. Use when the user wants to bring a design doc from omars-lab into this blog. Pairs with new-post (voice + frontmatter), enrich-post (the diagram catalog), external-post-review / audience-audit (the external flavor's secret-sauce pass), and manage-authors.
 ---
 
-# Import a design post into the EarlBear blog
+# Import a design post into the SudoRev blog
 
 Two rich design docs live in the **sibling repo** `../../git/omars-lab.github.io`
-(a Docusaurus site). They describe how parts of the EarlBear stack are envisioned
+(a Docusaurus site). They describe how parts of the SudoRev stack are envisioned
 to work, with the full apparatus of a design doc: scripted UX **walkthroughs**, UI
 **mockups**, **decision tables**, **use-case / flow / sequence / ER diagrams**,
-and inline **assumption** annotations. This skill brings one into the EarlBear
+and inline **assumption** annotations. This skill brings one into the SudoRev
 Astro blog **with that experience preserved**.
 
 The source and target are different stacks (Docusaurus MDX vs Astro MDX) with
 different — but parallel — component sets. This is a **transformation, not a
 copy**, and it is **authored, not mechanically generated**: you read and interpret
-the source, then render each flavor in EarlBear house voice. There is deliberately
+the source, then render each flavor in SudoRev house voice. There is deliberately
 no deterministic transformer script; the judgement (what to keep, what to soften,
 how to phrase the 100k-ft view) is the work.
 
@@ -69,9 +69,9 @@ otherwise). Import from `../../components/<Name>.astro`.
    `audience: internal`, `draft: true`. Work section by section, translating each
    source construct via `component-map.md`. Preserve the section structure,
    every diagram, the decision tables, and the walkthrough. Convert prose to
-   EarlBear voice (sentence case, no emoji, no exclamation points, `##` short
+   SudoRev voice (sentence case, no emoji, no exclamation points, `##` short
    kickers, tabular numerics). De-em-dash as you go (the source is full of them;
-   EarlBear prose uses commas/periods/colons instead).
+   SudoRev prose uses commas/periods/colons instead).
 
 3. **Author the external (100k-ft) post** — `src/content/blog/<name>.mdx`,
    `audience: external`, `draft: true`. This is not a mechanical cut of the
@@ -83,10 +83,10 @@ otherwise). Import from `../../components/<Name>.astro`.
    (verbatim prompts, full configs, exact tuning knobs, internal economics →
    softer rewrites that keep the marketing value).
 
-4. **Frontmatter** for each post (the EarlBear schema — `src/content.config.ts` is
+4. **Frontmatter** for each post (the SudoRev schema — `src/content.config.ts` is
    the source of truth). Required: `title`, `description`, `pubDate` (today),
    `questions` (≥1, each ends with `?` — lift them from the source's purpose /
-   "who it's for"), `audience`. Map author `oeid` → the EarlBear author id
+   "who it's for"), `audience`. Map author `oeid` → the SudoRev author id
    `omar` (confirm with `ls src/content/authors/`; use `manage-authors` if adding
    one). Reuse existing lowercase `tags` (`grep -h '^tags:' src/content/blog/*.mdx | sort -u`).
    Add `expects:` for the visuals the post carries (`use-case`, `flow`,
@@ -131,13 +131,13 @@ from the external artifact and the two external posts are present.
 
 ## Notes and gotchas
 
-- **De-em-dash everything.** The source is written in an em-dash voice; EarlBear
+- **De-em-dash everything.** The source is written in an em-dash voice; SudoRev
   prose does not use `—`. Rewrite: numeric range `60–70` → "60 to 70"; aside pair
   `A — x — B` → "A, x, B"; sentence break ` — ` → period or semicolon; a
   heading/label dash → colon.
 - **Mermaid colors are theme-owned.** Strip any `classDef`/`style fill:`/`:::class`
   from a source Mermaid block when porting it to `FlowDiagram mermaid={...}`; the
-  EarlBear theme colors the diagram in one light theme.
+  SudoRev theme colors the diagram in one light theme.
 - **Walkthrough is interactive, not autoplay.** The source auto-plays; the port
   steps on click/scrub. Mark anchorable elements in each scene with ids and point
   the step `target` at them. Reduced-motion / no-JS readers still page through.

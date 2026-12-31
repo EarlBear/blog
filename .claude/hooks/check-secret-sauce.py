@@ -10,7 +10,7 @@ This is a DIFFERENT question from the other two audience checks:
                             even though the post is rightly public.
 
 External posts should be confidence-building / lightly-salesy — the WHY, the
-outcomes, the principles — not a step-by-step handbook to clone EarlBear's edge.
+outcomes, the principles — not a step-by-step handbook to clone SudoRev's edge.
 This scans external posts for "tells" that a section has drifted from storytelling
 into a reproducible recipe, so a human can decide whether to SOFTEN it (not move
 the whole post — that's audience-audit's job).

@@ -36,7 +36,7 @@ that is exactly the defect this skill exists to catch.
 
 ## The reader you are playing
 
-Read the post as a **smart engineer new to EarlBear** — competent, but with *zero*
+Read the post as a **smart engineer new to SudoRev** — competent, but with *zero*
 prior context on this specific system. They know Postgres, HTTP, JWTs in general; they
 do **not** know what a "mart" is here, what "the scan fleet" is, what CF Access is
 doing in front of the site, or which post they were supposed to read first. They will
@@ -55,7 +55,7 @@ Walk the post and flag each place it fails one of these:
    read empty *for whom*? If the reader needs paragraph 4 to understand paragraph 1,
    the open is broken.
 
-2. **Undefined terms.** Every piece of jargon that is *local to EarlBear* must be
+2. **Undefined terms.** Every piece of jargon that is *local to SudoRev* must be
    introduced on first use (or linked to the post that introduces it). "mart",
    "the scan fleet", "the snapshot builder", "the two-build split", "CF Access",
    "the publishable key" — each is a term a newcomer does not have. Generic industry
@@ -95,7 +95,7 @@ Walk the post and flag each place it fails one of these:
    the diagrams in place. The reader sees the render, not the source.
 
 2. **Run the fast pass:** `npm run reader-check`
-   (`.claude/hooks/check-reader-flow.py`). It flags mechanical tells — an EarlBear-local
+   (`.claude/hooks/check-reader-flow.py`). It flags mechanical tells — an SudoRev-local
    term used before it's introduced or linked, a `questions:` entry whose keywords never
    reappear in the body, a very long run of prose with no orienting sentence. It is
    **advisory and over-flags on purpose**; a clean pass is not a guarantee (checks 1, 3,

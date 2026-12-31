@@ -1,5 +1,5 @@
 ---
-// Design tokens, vendored from EarlBear/design-system (see .sync-source.json).
+// Design tokens, vendored from SudoRev/design-system (see .sync-source.json).
 // Re-pull with `npm run sync-assets`.
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -23,12 +23,12 @@ interface Props {
 
 const {
   title,
-  description = 'Engineering notes and product writing from EarlBear.',
+  description = 'Engineering notes and product writing from SudoRev.',
   ogType = 'website',
   publishedTime,
 } = Astro.props;
 
-const siteName = internal ? 'EarlBear blog (internal)' : 'EarlBear blog';
+const siteName = internal ? 'SudoRev blog (internal)' : 'SudoRev blog';
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/favicon.svg', Astro.site);

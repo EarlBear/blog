@@ -1,6 +1,6 @@
 ---
 name: run-blog-locally
-description: Run the EarlBear blog locally — external (public) vs internal (comment layer) audience, and why the internal run needs dotenvx + PUBLIC_AUDIENCE=internal or the comment layer silently fails.
+description: Run the SudoRev blog locally — external (public) vs internal (comment layer) audience, and why the internal run needs dotenvx + PUBLIC_AUDIENCE=internal or the comment layer silently fails.
 ---
 
 # Run the blog locally

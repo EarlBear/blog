@@ -45,13 +45,13 @@ architecture at a level you'd happily show a customer. Most posts are this. When
 post is borderline, ask: *would we be comfortable a competitor read this?* If yes,
 external; if it makes you hesitate, internal.
 
-Note the current posts describe real EarlBear systems (the agentic workflow, the
+Note the current posts describe real SudoRev systems (the agentic workflow, the
 telemetry pipeline) but at a *storytelling* level — that's external-safe. It tips
 to internal only when it exposes something unreleased or operationally sensitive.
 
 ## The paired-post pattern (read this before judging)
 
-A common EarlBear shape: a topic ships as **two posts** — an external *"what it does"*
+A common SudoRev shape: a topic ships as **two posts** — an external *"what it does"*
 lead (`X.mdx`, `audience: external`) plus a more detailed internal companion
 (`X-design.mdx`, `audience: internal`). The pair is deliberate: the public lead tells the
 story; the internal `-design` post holds the mechanism, decisions, data model, and anything

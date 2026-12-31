@@ -17,7 +17,7 @@ questions:
 
 import FlowDiagram from '../../components/FlowDiagram.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the words the other posts assume.*
 
 Our agents run as Claude Code sessions. Every session writes an append-only JSONL
 transcript to `~/.claude/projects/` — one JSON object per line, recording each user
@@ -127,7 +127,7 @@ are the agents' own transcripts, sanitized and rolled up. And the only way we
 trust them is that we ran the whole pipeline end to end and watched it catch its
 own bug.
 
-[^session]: Figures are from a single real EarlBear Claude Code session extracted
+[^session]: Figures are from a single real SudoRev Claude Code session extracted
 by the `sudotranscripts` tool on 2026-07-04; they are the derived per-session metrics
 (tokens, tool calls, subagent runs, skill uses) that the pipeline computes, not
 estimates.

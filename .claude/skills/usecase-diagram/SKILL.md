@@ -22,7 +22,7 @@ import UseCaseDiagram from '../../components/UseCaseDiagram.astro';
 
 ```mdx
 <UseCaseDiagram
-  title="EarlBear"                {/* system boundary label + a11y title */}
+  title="SudoRev"                {/* system boundary label + a11y title */}
   desc="One-line summary."        {/* optional caption + a11y desc */}
   actors={[
     { id: 'earl',      label: 'Earl (internal)', kind: 'internal' },

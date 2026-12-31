@@ -3,7 +3,7 @@
 
 The anchor ENGINE that used to live here (features_lib.py + this file's logic)
 was consolidated into the **decision-tracking-manager** marketplace plugin
-(one source of truth across EarlBear repos). This repo keeps only this shim so
+(one source of truth across SudoRev repos). This repo keeps only this shim so
 that `npm run features:check` / `make features-check` and the feature-docs skill
 keep working unchanged.
 
@@ -20,7 +20,7 @@ Flag mapping (preserves this repo's original CLI contract):
   --quiet    → plugin --quiet
 
 Config: the plugin reads docs/features locations + owner/repo from this repo's
-  .claude/hooks/decision-tracking.conf (ENABLE=1, OWNER=EarlBear, REPO=blog,
+  .claude/hooks/decision-tracking.conf (ENABLE=1, OWNER=SudoRev, REPO=blog,
   ANCHORS_DIR=docs/features). If the plugin isn't installed, this shim prints how
   to install it and exits non-zero (so CI surfaces the setup gap, not a false pass).
 """
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 # The plugin moved to the personal marketplace (marketplace #273). Look there
-# first, then in the old EarlBear marketplace, so a machine that has not
+# first, then in the old SudoRev marketplace, so a machine that has not
 # reinstalled yet keeps working.
 MARKETPLACES = ("oeid-claude-plugins", "earlbear-claude-plugins")
 MARKETPLACE = MARKETPLACES[0]

@@ -1,6 +1,6 @@
 ---
 name: competitor-analysis
-description: Deep-research one company (a competitor, an adjacent tool, or a name a customer might confuse us with) and write a structured dossier to docs/research/competitors/<slug>.md. Use when the user says "research <company>", "competitor analysis", "who is <company>", "how are we different from <company>", "look into these companies", or names a list of vendors to size up. Finds the official site, maps its sitemap, crawls the pages that carry positioning (product, use cases, pricing, customers, docs), runs a site: search battery for assets the marketing site hides, profiles the founders/team/size on LinkedIn and Crunchbase, and ends with an explicit "how we are different" delta against EarlBear.
+description: Deep-research one company (a competitor, an adjacent tool, or a name a customer might confuse us with) and write a structured dossier to docs/research/competitors/<slug>.md. Use when the user says "research <company>", "competitor analysis", "who is <company>", "how are we different from <company>", "look into these companies", or names a list of vendors to size up. Finds the official site, maps its sitemap, crawls the pages that carry positioning (product, use cases, pricing, customers, docs), runs a site: search battery for assets the marketing site hides, profiles the founders/team/size on LinkedIn and Crunchbase, and ends with an explicit "how we are different" delta against SudoRev.
 ---
 
 # Competitor analysis
@@ -145,7 +145,7 @@ cp .claude/skills/competitor-analysis/reference/dossier-template.md \
 
 ### 7. The delta section is not optional
 
-The last section, **"How EarlBear is different"**, is the reason the dossier
+The last section, **"How SudoRev is different"**, is the reason the dossier
 exists. Write it as a structural contrast, not a scoreboard. The axes that
 actually separate things in this market:
 

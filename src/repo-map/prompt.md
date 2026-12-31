@@ -1,10 +1,10 @@
 ---
 tags: [artifact, internal]
 audience: internal
-summary: "Interactive Mermaid map of every EarlBear repo and how they interconnect, with a click-through detail drawer per repo."
+summary: "Interactive Mermaid map of every SudoRev repo and how they interconnect, with a click-through detail drawer per repo."
 ---
 
-# EarlBear Repo Map — Claude Code Rebuild Prompt
+# SudoRev Repo Map — Claude Code Rebuild Prompt
 
 > Copy this entire block into Claude Code. It is a complete self-contained specification for rebuilding the `repo-map` artifact from scratch. No prior context required.
 
@@ -12,7 +12,7 @@ summary: "Interactive Mermaid map of every EarlBear repo and how they interconne
 
 ## Mission
 
-Build a **single-file HTML application** that visualizes the entire EarlBear
+Build a **single-file HTML application** that visualizes the entire SudoRev
 multi-repo ecosystem as one interactive diagram:
 
 - A **Mermaid flowchart** of every `earlbear-*` repository, grouped into subgraphs

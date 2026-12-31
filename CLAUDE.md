@@ -1,6 +1,6 @@
 # earlbear-blog
 
-The EarlBear blog — a static Astro site. It builds **two audiences from one repo**:
+The SudoRev blog — a static Astro site. It builds **two audiences from one repo**:
 the public **external** site at **https://blog.earlbear.com** (GitHub Pages,
 Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
 **https://blog.internal.sudorev.com** (Cloudflare Pages, CF Access-gated).
@@ -25,7 +25,7 @@ Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
   "internal" chrome marker). **An internal post must never reach blog.earlbear.com**
   — that guarantee is enforced by layered safeguards (see the Audience safety
   section below and `docs/features/audience-split.md`).
-- **Design system**: styling comes from the EarlBear design system, **vendored**
+- **Design system**: styling comes from the SudoRev design system, **vendored**
   into this repo — `src/styles/tokens.css` (the tokens CSS) and
   `public/vendor/*.svg` (assets), both committed. We import the tokens once in
   `src/layouts/BaseLayout.astro` and use **semantic tokens only** — never raw
@@ -212,7 +212,7 @@ Guided workflows live in `.claude/skills/` (invoke with `/<name>`):
   rather than moving the post. Run `secret-sauce-check` for the tells; use
   `audience-audit` when the fix is a move, not a softening.
 - **`reader-review`** — read a post as a *first-time reader* and find where the
-  story breaks: the cold open that drops you mid-system, EarlBear-local terms used
+  story breaks: the cold open that drops you mid-system, SudoRev-local terms used
   before they're introduced, unexplained leaps, the missing on-ramp (a post that
   assumes a system the reader was never shown), whether it answers its declared
   `questions`, and whether the narrative has a spine. A comprehension pass, distinct

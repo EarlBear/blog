@@ -85,7 +85,7 @@ def score(body: str):
     return internal, external, reasons
 
 
-# A recurring EarlBear authoring pattern: a post ships as a PAIR — an external "what it
+# A recurring SudoRev authoring pattern: a post ships as a PAIR — an external "what it
 # does" story (`X.mdx`) plus a more detailed internal companion (`X-design.mdx`). The two
 # halves are DELIBERATELY different audiences, so the naive "this internal post reads
 # public, move it to external" nudge is wrong for a companion, and an external half whose

@@ -1,12 +1,12 @@
 ---
 title: The login page we didn't build
-description: We set out to put a branded EarlBear page in front of Cloudflare Access so staff wouldn't land on a cryptic cloudflareaccess.com screen. We built an elaborate edge-redirect system, watched our own proofs demolish its assumptions, and shipped a one-setting native feature instead. A story about letting the tests win.
+description: We set out to put a branded SudoRev page in front of Cloudflare Access so staff wouldn't land on a cryptic cloudflareaccess.com screen. We built an elaborate edge-redirect system, watched our own proofs demolish its assumptions, and shipped a one-setting native feature instead. A story about letting the tests win.
 pubDate: 2026-07-04
 tags: [engineering, meta]
 authors: [omar]
 audience: internal
 questions:
-  - Why did visiting an internal EarlBear app drop you on an unfamiliar cloudflareaccess.com page?
+  - Why did visiting an internal SudoRev app drop you on an unfamiliar cloudflareaccess.com page?
   - How do you put your own branded page in front of Cloudflare Access without breaking the login?
   - What made us throw away a working-looking redirect system for a single Cloudflare setting?
 draft: true
@@ -14,12 +14,12 @@ draft: true
 
 import FlowDiagram from '../../components/FlowDiagram.astro';
 
-Someone signed out of an internal EarlBear app, clicked back in, and asked a fair
+Someone signed out of an internal SudoRev app, clicked back in, and asked a fair
 question: *why am I on `cloudflareaccess.com`?* Our staff apps —
 `wireframes.sudorev.com`, and now a couple more — sit behind Cloudflare Access
 with Google sign-in. The gate works. But a signed-out visitor's first sight was a
 bare `cloudflareaccess.com` screen with a cryptic token in the URL. It looks like
-someone else's site. For a page that's supposed to say "this is EarlBear, sign in,"
+someone else's site. For a page that's supposed to say "this is SudoRev, sign in,"
 that's the wrong first impression.
 
 The fix seemed obvious: put *our* branded page in front. We had one already —

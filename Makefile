@@ -1,4 +1,4 @@
-# EarlBear blog — common tasks
+# SudoRev blog — common tasks
 #
 # Static Astro site with two audiences: the EXTERNAL site (blog.earlbear.com,
 # GitHub Pages / gh-pages branch, public) and the INTERNAL site

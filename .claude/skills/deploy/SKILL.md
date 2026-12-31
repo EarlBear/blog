@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy the EarlBear blog. It has TWO targets — the public EXTERNAL site (blog.earlbear.com, GitHub Pages) and the org-gated INTERNAL site (blog.internal.sudorev.com, Cloudflare Pages). Use when the user says "deploy", "publish the blog", "push to production", "ship it", "put it live", or asks to debug a failed deploy. ALWAYS asks (via AskUserQuestion) whether to deploy external, internal, or both, runs the right build+guard+deploy for each, verifies the result, and has a recovery path. Never deploys without explicit confirmation.
+description: Deploy the SudoRev blog. It has TWO targets — the public EXTERNAL site (blog.earlbear.com, GitHub Pages) and the org-gated INTERNAL site (blog.internal.sudorev.com, Cloudflare Pages). Use when the user says "deploy", "publish the blog", "push to production", "ship it", "put it live", or asks to debug a failed deploy. ALWAYS asks (via AskUserQuestion) whether to deploy external, internal, or both, runs the right build+guard+deploy for each, verifies the result, and has a recovery path. Never deploys without explicit confirmation.
 ---
 
 # Deploy the blog
@@ -125,11 +125,11 @@ content**.
 
    ```bash
    # The auto-run for the gh-pages push — watch it to completion.
-   gh run list --repo EarlBear/blog --workflow pages-build-deployment \
+   gh run list --repo SudoRev/blog --workflow pages-build-deployment \
      --branch gh-pages --limit 1 --json databaseId,status,conclusion
-   gh run watch <databaseId> --repo EarlBear/blog     # blocks until done
+   gh run watch <databaseId> --repo SudoRev/blog     # blocks until done
    # Legacy branch-build status (the free path this repo uses):
-   gh api repos/EarlBear/blog/pages/builds/latest \
+   gh api repos/SudoRev/blog/pages/builds/latest \
      --jq '{status, error: .error.message, commit: .commit[0:8]}'
    ```
 
@@ -169,7 +169,7 @@ failed. In order:
 1. **Confirm it's the deploy, not the build.** `gh run view <id> --log-failed`.
    If the `build` job passed and only `deploy` failed with "try again later,"
    it's a transient/server-side (or org-billing) failure — our content is fine.
-2. **Re-run it.** `gh run rerun <databaseId> --repo EarlBear/blog`, then watch
+2. **Re-run it.** `gh run rerun <databaseId> --repo SudoRev/blog`, then watch
    again (step 5). This clears most transient failures.
 3. **Or re-push.** `npm run deploy` again force-pushes `dist/` and retriggers the
    build. (`npm run deploy` *is* the local build-and-deploy path — `astro build`

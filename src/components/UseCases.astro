@@ -1,12 +1,12 @@
 ---
 /**
- * UseCases — what a design powers, in three columns by actor: EarlBear · Agent ·
+ * UseCases — what a design powers, in three columns by actor: SudoRev · Agent ·
  * Customer. It sits under (or beside) a UseCaseDiagram: the diagram shows the
  * actor↔use-case graph; this lists the concrete use cases each actor gets, so the
  * reader sees the value from every side. The three-column framing is deliberate —
- * a design that only lists EarlBear's use cases hasn't shown the customer's.
+ * a design that only lists SudoRev's use cases hasn't shown the customer's.
  *
- * Columns default to EarlBear / Agent / Customer (the house cast) but can be
+ * Columns default to SudoRev / Agent / Customer (the house cast) but can be
  * overridden. Any column may be empty (renders a muted "—") so the asymmetry is
  * visible rather than hidden.
  *
@@ -38,7 +38,7 @@ interface Props {
 const { title = 'What it powers', desc, earlbear, agent, customer, columns } = Astro.props;
 
 const cols: UseCaseColumn[] = columns ?? [
-  { actor: 'EarlBear', items: earlbear ?? [] },
+  { actor: 'SudoRev', items: earlbear ?? [] },
   { actor: 'Agent', items: agent ?? [] },
   { actor: 'Customer', items: customer ?? [] },
 ];

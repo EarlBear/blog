@@ -2,7 +2,7 @@
 # Scan the commits a branch adds for secrets. The GitHub check (.github/workflows/secret-scan.yml)
 # runs this through `make secret-scan-ci`, and so does a person on the Mac.
 #
-# Every EarlBear repo has its own copy of this file, and some copies carry changes of their own.
+# Every SudoRev repo has its own copy of this file, and some copies carry changes of their own.
 # A fix goes into every copy at once, each keeping its own lines.
 #
 # Usage: sh scripts/secret-scan-ci.sh [BASE]

@@ -34,5 +34,5 @@ Candidates that surfaced while building the diagram catalog (`enrich-post` /
 
 ## Blog on-ramp follow-ups (from the reader-review audit — docs/blog-arc-audit.md)
 
-- [ ] Fix the PUBLIC self-healing-storefront.mdx on-ramp: name EarlBear as the operator (currently anonymous "us"/"we") and resolve the dangling "the scanner" reference (self-contain in one sentence or a public CTA — do NOT link the internal scanner posts). External post → must pass external-post-review / secret-sauce-check + the audience gate.
+- [ ] Fix the PUBLIC self-healing-storefront.mdx on-ramp: name SudoRev as the operator (currently anonymous "us"/"we") and resolve the dangling "the scanner" reference (self-contain in one sentence or a public CTA — do NOT link the internal scanner posts). External post → must pass external-post-review / secret-sauce-check + the audience gate.
 - [ ] Delete (or keep) the internal-only-example.md fixture now the audience split is verified. NOTE: the new start-here post links it as the audience-split example — repoint or drop that link first, then remove the file + re-run posts-check and both builds.

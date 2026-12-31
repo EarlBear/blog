@@ -1,6 +1,6 @@
 ---
 name: manage-repo-map
-description: Keep the "Repo Map" internal page's embedded data in sync with the real EarlBear ecosystem. Scans the sibling earlbear-* repos (git remotes + package.json file: deps), parses the REPOS/EDGES baked into src/repo-map/artifact.html (served by src/pages/repo-map.astro on the internal blog), and reports structural drift — new/removed repos, changed remotes, and file: dependency edges that appeared or disappeared. It does NOT rewrite the artifact: structural drift becomes a checklist for a human (or Claude) to fold in by hand, because each repo's purpose and each edge's reason is curated prose. Use after a repo is added/removed/renamed, or before deploying the internal blog, to confirm the map is accurate.
+description: Keep the "Repo Map" internal page's embedded data in sync with the real SudoRev ecosystem. Scans the sibling earlbear-* repos (git remotes + package.json file: deps), parses the REPOS/EDGES baked into src/repo-map/artifact.html (served by src/pages/repo-map.astro on the internal blog), and reports structural drift — new/removed repos, changed remotes, and file: dependency edges that appeared or disappeared. It does NOT rewrite the artifact: structural drift becomes a checklist for a human (or Claude) to fold in by hand, because each repo's purpose and each edge's reason is curated prose. Use after a repo is added/removed/renamed, or before deploying the internal blog, to confirm the map is accurate.
 allowed-tools: Bash(node *), Bash(make *), Read, Edit, Glob
 type: user-invocable
 ---
@@ -8,7 +8,7 @@ type: user-invocable
 # manage-repo-map
 
 The **Repo Map** (`src/repo-map/artifact.html`, served internal-only by
-`src/pages/repo-map.astro` at `/repo-map/`) is a Mermaid diagram of every EarlBear
+`src/pages/repo-map.astro` at `/repo-map/`) is a Mermaid diagram of every SudoRev
 repository and how they interconnect, with a click-through detail drawer per repo. It was
 ported from `earlbear-sites/claude-artifacts/repo-map/`; this blog copy is now canonical.
 Its data lives in three JS literals baked into the artifact:

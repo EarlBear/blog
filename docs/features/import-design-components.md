@@ -6,7 +6,7 @@ We wanted to bring rich **design/HLD posts** from the sibling bytesofpurpose
 Docusaurus blog into this Astro blog **with their whole experience preserved** —
 scripted walkthroughs, UI mockups, decision tables, and use-case / flow / sequence
 / ER diagrams. The source blog has a whole `@omars-lab/blog-ui` component library
-for these; EarlBear had targets for only some (`UseCaseDiagram`, `FlowDiagram` via
+for these; SudoRev had targets for only some (`UseCaseDiagram`, `FlowDiagram` via
 the Mermaid parser, `ComparisonMatrix`, `Accordion`). Several source constructs had
 **no target here**: admonitions, inline "assumption" marks, browser-chrome mockups,
 a scene walkthrough, decision catalogs, UML sequence diagrams, and ER data models.
