@@ -3,7 +3,7 @@
 to the public (external) site.
 
 A post's audience is set in frontmatter: `audience: internal` marks a post for
-the access-gated internal site (blog.internal.earlbear.com); anything else (the
+the access-gated internal site (blog.internal.sudorev.com); anything else (the
 default) is external and publishes to the public site (blog.earlbear.com). The
 build target is chosen by PUBLIC_AUDIENCE and the actual filter lives in
 src/lib/posts.ts (getPublishedPosts — an allowlist, fail-closed for external).

@@ -228,7 +228,7 @@ function snapshotText(el: Element): string {
 // layers in docs/comments-design.md.
 
 // buildRangeAnchor / wrapRange / resolveRangeAnchor + the three-layer re-anchor now live in the
-// shared @earlbear/comments lib (src/range.js). Re-exported here (the lib's defaults ARE the blog's
+// shared @sudorev/comments lib (src/range.js). Re-exported here (the lib's defaults ARE the blog's
 // .prose selectors) so existing imports of these from './comments' keep working unchanged.
 export {
   buildRangeAnchor,
@@ -237,8 +237,8 @@ export {
   PREFIX_LEN,
   SUFFIX_LEN,
   FUZZY_THRESHOLD,
-} from '@earlbear/comments';
-export type { RangeAnchor } from '@earlbear/comments';
+} from '@sudorev/comments';
+export type { RangeAnchor } from '@sudorev/comments';
 
 function cssEscape(s: string): string {
   // Minimal CSS attribute-value escape (CSS.escape isn't for attribute values).

@@ -7,7 +7,7 @@ authors: [omar]
 audience: internal
 expects: [comparison, flow]
 questions:
-  - Why does an internal EarlBear app show your email and a Sign-out button, and where does that come from?
+  - Why does an internal SudoRev app show your email and a Sign-out button, and where does that come from?
   - If Cloudflare Access handles login, why did we have to build the logout ourselves?
   - How do you share one nav across a React app, an Astro site with no JavaScript, and a static HTML page?
   - Is the email in the top bar something we can trust for anything?
@@ -17,7 +17,7 @@ draft: true
 import ComparisonMatrix from '../../components/ComparisonMatrix.astro';
 import FlowDiagram from '../../components/FlowDiagram.astro';
 
-Someone signed into `gtm.earlbear.com`, got past the login page, and then asked the
+Someone signed into `gtm.sudorev.com`, got past the login page, and then asked the
 obvious next question: *where's the logout button?* There wasn't one. Meanwhile the
 wireframes gallery next door had a tidy Sign-out chip in its corner. Same company,
 same login wall, two different experiences depending on which app you happened to
@@ -31,7 +31,7 @@ leaves on our plate.
 
 ## The gate is not the nav
 
-Every internal EarlBear site — the wireframes gallery, the GTM app, the internal
+Every internal SudoRev site — the wireframes gallery, the GTM app, the internal
 blog, the apps launcher — sits behind Cloudflare Access with Google sign-in
 restricted to `@earlbear.com`. That gate is genuinely all-or-nothing: an
 unauthenticated request never reaches the app. It gets a `302` to the sign-in page
@@ -64,7 +64,7 @@ a rendering model:
   `.astro` templates.
 - The **apps launcher** is a single static `index.html` with no bundler.
 
-So the tidy answer — "write one `EarlBearNav` component, import it everywhere" —
+So the tidy answer — "write one `SudoRevNav` component, import it everywhere" —
 is a trap. Two of the four sites can't import a React component without contradicting
 how they're deliberately built. We wrote the options down honestly before choosing,
 because the obvious one was the wrong one.
@@ -92,17 +92,17 @@ anything into. "Plain per-app, no sharing" is exactly the status quo that drifte
 duplicated markup, inconsistent copy, and easy to forget, which is how gtm shipped
 without a button at all.
 
-So we chose the **hybrid**: one shared React `EarlBearNav` component for the two
+So we chose the **hybrid**: one shared React `SudoRevNav` component for the two
 React apps, and a matching plain-HTML/Astro Sign-out snippet — same markup, same
 Cloudflare semantics, same tooltip copy — for the blog and the launcher. One spec,
 two adaptations. We accepted a small, honest cost: the spec lives in two places
 rather than one artifact. The alternative was pretending a component could go
 somewhere it structurally can't.
 
-The shared component lives in `@earlbear/ui` — which is just our existing
+The shared component lives in `@sudorev/ui` — which is just our existing
 design-system package under its published name. Both React apps already linked it,
 and the gallery already had a `UserMenu` doing exactly this. We generalized that
-proven pattern into `EarlBearNav` rather than inventing anything new.
+proven pattern into `SudoRevNav` rather than inventing anything new.
 
 ## Who am I signed in as, without a backend
 
@@ -158,7 +158,7 @@ Click a step for what it does.
   desc="Cloudflare Access owns the gate and the logout endpoint; the app owns the nav that shows your identity and offers the Sign-out link. Clicking Sign out clears the Access session for that host, so the next visit is gated again."
   nodes={[
     { id: 'gate', label: 'CF Access gate', kind: 'external', detail: 'An unauthenticated request never reaches the app — Cloudflare Access 302s it to Google sign-in (@earlbear.com only) and returns it with a valid session. This is the only security boundary.' },
-    { id: 'nav', label: 'App renders the nav', detail: 'Past the gate, the app renders EarlBearNav (React) or the plain Astro/HTML snippet. It fetches /cdn-cgi/access/get-identity to show your email — display-only, never used for authz.' },
+    { id: 'nav', label: 'App renders the nav', detail: 'Past the gate, the app renders SudoRevNav (React) or the plain Astro/HTML snippet. It fetches /cdn-cgi/access/get-identity to show your email — display-only, never used for authz.' },
     { id: 'signout', label: 'Click Sign out', detail: 'A plain link to /cdn-cgi/access/logout — Cloudflare provides this endpoint on every gated host. No backend, no library.' },
     { id: 'cleared', label: 'CF session cleared', kind: 'store', detail: 'The Access session for this host is gone. Note: your Google account stays signed in on the browser — the tooltip says so — so a full logout means signing out of Google directly.' },
     { id: 'regate', label: 'Next visit re-gated', kind: 'external', detail: 'With no session, the next request to the host is back to step one: 302 to sign-in. The loop is closed, and we verified it end to end on every host.' },
@@ -173,7 +173,7 @@ Click a step for what it does.
 />
 
 One detail in that flow is easy to under-explain to a teammate, so the tooltip on the
-Sign-out link says it out loud: clicking Sign out clears your *EarlBear* session, but
+Sign-out link says it out loud: clicking Sign out clears your *SudoRev* session, but
 your Google account stays signed in on the browser. That's Cloudflare's behavior, not
 ours — but a user who clicks "Sign out" and then finds Google still logged in
 elsewhere deserves to know why. So the button's hover text explains the two-session
@@ -181,7 +181,7 @@ distinction rather than surprising anyone.
 
 ## What shipped
 
-Four sites, one behavior. The gallery and gtm render the shared `EarlBearNav`; the
+Four sites, one behavior. The gallery and gtm render the shared `SudoRevNav`; the
 internal blog and the launcher carry the same Sign-out link and tooltip as a plain
 snippet in their own markup. Every internal host now shows who you're signed in as
 and offers a consistent way out, and we walked the full sign-in-to-sign-out-to-re-gate

@@ -17,8 +17,8 @@ One doc per user-facing capability (e.g. `rss-feed.md`, `tags.md`,
 This is the durable rationale, written for someone who wasn't here.>
 
 ## Code
-- https://github.com/EarlBear/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
-- https://github.com/EarlBear/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
+- https://github.com/SudoRev/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
+- https://github.com/SudoRev/blog/blob/<sha>/<path>#L<start>-L<end> — <label>
 
 ## Notes
 <Optional: gotchas, links to related features [[other-feature]], future work.>
@@ -48,7 +48,7 @@ review.
 ## Tools
 
 The anchor **engine** lives in the `decision-tracking-manager` marketplace plugin (one source of
-truth across EarlBear repos). This repo opts in via `.claude/hooks/decision-tracking.conf` and keeps
+truth across SudoRev repos). This repo opts in via `.claude/hooks/decision-tracking.conf` and keeps
 a thin launcher shim at `scripts/features_check.py` that discovers + runs the plugin CLI, so the
 commands below are unchanged.
 

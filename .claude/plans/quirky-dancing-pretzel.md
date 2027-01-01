@@ -9,7 +9,7 @@ Today the blog is a single Astro static site: every non-draft post is built into
 We now need **two audiences from one repo**:
 
 - **External** posts — unmarked (the default). Published to **blog.earlbear.com** (public).
-- **Internal** posts — explicitly marked. Published to **blog.internal.earlbear.com**,
+- **Internal** posts — explicitly marked. Published to **blog.internal.sudorev.com**,
   behind a login wall so they are not world-readable even at their URL.
 - **localhost** (`npm run dev`) — shows **everything** (both audiences, plus drafts), so
   authors see their full working set.
@@ -57,7 +57,7 @@ A single build-time env var selects what a build contains:
 |---|---|---|---|---|
 | dev (`npm run dev`) | unset → treated as "all" | external + internal + drafts | localhost:4343 | — |
 | external (`make deploy`) | `external` | non-draft **external only** | blog.earlbear.com (gh-pages) | public |
-| internal (`make deploy-internal`) | `internal` | non-draft **internal only** | blog.internal.earlbear.com (CF Pages) | CF Access (Google SSO) |
+| internal (`make deploy-internal`) | `internal` | non-draft **internal only** | blog.internal.sudorev.com (CF Pages) | CF Access (Google SSO) |
 
 The external build is the **default and the safe one**: `audience` defaults to `external`, and
 the external filter is an allowlist (`audience === 'external'`), so any post that forgets the
@@ -121,7 +121,7 @@ inherit this automatically — no per-page edits.
 
 **Per-target `site` / CNAME (`astro.config.mjs`).** Absolute URLs (RSS, sitemap, canonical) must
 match the host they're served on. Read `PUBLIC_AUDIENCE` in the config and set `site` to
-`https://blog.internal.earlbear.com` for the internal build, else `https://blog.earlbear.com`.
+`https://blog.internal.sudorev.com` for the internal build, else `https://blog.earlbear.com`.
 The public `CNAME`/`.nojekyll` are for GitHub Pages (external) only — CF Pages does not use a
 CNAME file, so the internal build's stray `dist/CNAME` must be removed before/within the CF
 deploy (a step in `deploy:internal`) so it can't accidentally claim the external domain.
@@ -134,15 +134,15 @@ This is what makes "internal" a real access boundary, not just an unlisted URL. 
 existing consolidation pattern (identity/DNS/Access live in `earlbear-domain`; deploy stays
 here and *calls in*):
 - **Create the CF Pages project** `earlbear-blog-internal` (wrangler, one-time) and attach the
-  custom domain `blog.internal.earlbear.com`.
+  custom domain `blog.internal.sudorev.com`.
 - **Gate it under CF Access**: `make -C ../earlbear-domain cf-access-app-upsert
-  DOMAINS="blog.internal.earlbear.com,earlbear-blog-internal.pages.dev" APP="EarlBear Blog
+  DOMAINS="blog.internal.sudorev.com,earlbear-blog-internal.pages.dev" APP="EarlBear Blog
   (internal)" EMAIL_DOMAIN=earlbear.com` — Google SSO, `@earlbear.com`, instant-auth, exactly
   like `wireframes`/`apps`.
 - **Add the `domains.yaml` record** for `blog.internal` (class `cf-pages`, `proxied: true`,
   `expect_http: access-gate`) **with a `deploy:` spec** pointing back here:
   `{ repo: "../earlbear-blog", cmd: "make deploy-internal" }`. Then
-  `make deploy HOST=blog.internal.earlbear.com` works from the domain repo, and
+  `make deploy HOST=blog.internal.sudorev.com` works from the domain repo, and
   `make validate-all` covers the new host.
   (The existing external `blog` record already has `deploy: { repo: "../earlbear-blog", cmd:
   "make deploy" }` — the internal one sits right beside it.)
@@ -223,12 +223,12 @@ it inspects real output, so it survives refactors of the filter.
    - Site accent is the normal terracotta; no "Internal" chrome marker.
 4. **Internal build excludes external.** `npm run build:internal`, then `grep` confirms the
    external post is absent, the internal post present; accent is the distinct hue; "Internal"
-   marker shows; `site`/canonical/RSS URLs read `blog.internal.earlbear.com`.
+   marker shows; `site`/canonical/RSS URLs read `blog.internal.sudorev.com`.
 5. **Deploy dry-runs.** `make deploy-internal` locally (up to the wrangler step) to confirm the
    pipeline builds and strips `dist/CNAME`. From `../earlbear-domain`,
-   `make deploy HOST=blog.internal.earlbear.com` (dry-run) resolves the new record.
+   `make deploy HOST=blog.internal.sudorev.com` (dry-run) resolves the new record.
 6. **Live (after infra).** `make validate-all` in `../earlbear-domain` shows `blog.internal`
-   green (access-gate); load blog.internal.earlbear.com signed-out → redirected to Google SSO;
+   green (access-gate); load blog.internal.sudorev.com signed-out → redirected to Google SSO;
    signed in as `@earlbear.com` → internal posts render; blog.earlbear.com unchanged and free of
    internal content.
 

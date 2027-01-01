@@ -70,9 +70,9 @@ this is the shortlist a confused customer is already on.>
 <Be specific and be honest. Name the actual surface where a customer could
 reasonably mistake one for the other.>
 
-## How EarlBear is different
+## How SudoRev is different
 
-| axis | <Company> | EarlBear |
+| axis | <Company> | SudoRev |
 |---|---|---|
 | the job it does | | |
 | tool vs. outcome | | |

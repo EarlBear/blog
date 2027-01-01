@@ -5,7 +5,7 @@
 # still supports `--check` CLI mode and reads .claude/hooks/task-management.conf.
 #
 # The plugin now lives in the personal marketplace (oeid-claude-plugins); the old
-# EarlBear marketplace places are still tried after it, so a machine that has not
+# SudoRev marketplace places are still tried after it, so a machine that has not
 # reinstalled keeps working. Within each, the source checkout (unversioned, stable
 # path) wins over the versioned plugin cache.
 # If the plugin isn't installed at all (e.g. a fresh clone without the

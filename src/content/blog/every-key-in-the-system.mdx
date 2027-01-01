@@ -17,7 +17,7 @@ questions:
 
 import FlowDiagram from '../../components/FlowDiagram.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the words the other posts assume.*
 
 This is the source of truth for **every credential in the go-to-market stack** — kept honest by the
 `audit-keys` skill, which enumerates keys across the bundle, CF Pages, `.env`, and the provider
@@ -33,7 +33,7 @@ The governing idea: **three environments, and a key's safety is defined by which
   legend
   desc="Every credential lives in exactly one of three trust zones: the public browser bundle (anyone who loads the gated page can extract it), the Cloudflare Pages server environment (only the edge Function reads it), or the operator's laptop (dotenvx-encrypted .env + LastPass). Safety is defined by the zone."
   nodes={[
-    { id: 'browser', label: 'browser bundle', kind: 'external', detail: 'Public by definition — baked into the JS at build. Anyone who loads gtm.earlbear.com (an @earlbear.com user) can read it from devtools. Only safe for keys designed to be public.' },
+    { id: 'browser', label: 'browser bundle', kind: 'external', detail: 'Public by definition — baked into the JS at build. Anyone who loads gtm.sudorev.com (an @earlbear.com user) can read it from devtools. Only safe for keys designed to be public.' },
     { id: 'edge', label: 'CF Pages env', kind: 'edge', detail: 'Server-side secrets read only by the /api/* Functions. Never sent to the browser. Set via wrangler pages secret put; encrypted at rest by Cloudflare.' },
     { id: 'operator', label: 'operator laptop', kind: 'store', detail: 'dotenvx-encrypted .env (values are encrypted: ciphertext) + the .env.keys private key, backed up to LastPass. Never committed.' },
   ]}

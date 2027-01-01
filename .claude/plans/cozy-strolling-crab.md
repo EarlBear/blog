@@ -2,7 +2,7 @@
 
 ## Context
 
-`https://wireframes.earlbear.com/artifacts/repo-map/` is an interactive "Repo Map"
+`https://wireframes.sudorev.com/artifacts/repo-map/` is an interactive "Repo Map"
 artifact that currently lives in **`../earlbear-sites`** (`claude-artifacts/repo-map/`).
 It's a single self-contained HTML file: a **Mermaid flowchart of every `earlbear-*`
 repo**, grouped into 6 role-based subgraphs, with a **click-through side-drawer** per
@@ -10,7 +10,7 @@ repo (purpose, stack, GitHub remote, and clickable inbound/outbound interconnect
 It's already `audience: internal` in both its `prompt.md` and the sites `catalog.json`.
 
 We want it to live in **exactly one place**: the org-only internal blog
-(`blog.internal.earlbear.com`). Per the decisions taken:
+(`blog.internal.sudorev.com`). Per the decisions taken:
 
 - **Format:** a **standalone internal page** (a reference tool, not a blog post — no
   narrative article, no `questions` block).
@@ -19,11 +19,11 @@ We want it to live in **exactly one place**: the org-only internal blog
 
 ### Why embed the artifact as-is (not rebuild it natively)
 
-The blog has a house diagram engine (`FlowDiagram` over `@earlbear/ui/diagram`) that
+The blog has a house diagram engine (`FlowDiagram` over `@sudorev/ui/diagram`) that
 renders zero-dep build-time SVG with a click-to-focus modal. It is **not** a drop-in
 substitute here:
 
-- The engine's Mermaid parser (`parseMermaidFlow`, `node_modules/@earlbear/ui/dist/diagram/index.js:24`)
+- The engine's Mermaid parser (`parseMermaidFlow`, `node_modules/@sudorev/ui/dist/diagram/index.js:24`)
   reads only flowchart direction + nodes + edges — it **ignores `subgraph`**. The
   repo-map's defining feature is its 6 role subgraphs, which have no native counterpart.
 - `FlowDiagram`'s modal shows step detail; it has no equivalent of the artifact's

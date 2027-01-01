@@ -1,5 +1,5 @@
 {
-  "source_repo": "EarlBear/design-system",
+  "source_repo": "SudoRev/design-system",
   "source_clone": "../earlbear-design-system",
   "files": [
     "colors_and_type.css -> src/styles/tokens.css",

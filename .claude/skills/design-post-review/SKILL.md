@@ -1,6 +1,6 @@
 ---
 name: design-post-review
-description: Audit a design/engineering blog post for quality and iterate on it — the single home for the standards a good EarlBear design post must meet (visual polish, right-component usage, and content/architecture substance). Use when the user says "review this post", "audit this design post", "is this post any good", "iterate on this post", "does this use the right diagram", or after new-post/enrich-post scaffolds a post. Runs against an EXISTING post: build + preview + screenshot, report gaps against the explicit do/avoid checklists below, then fix them. new-post and enrich-post invoke this rather than restating the rules.
+description: Audit a design/engineering blog post for quality and iterate on it — the single home for the standards a good SudoRev design post must meet (visual polish, right-component usage, and content/architecture substance). Use when the user says "review this post", "audit this design post", "is this post any good", "iterate on this post", "does this use the right diagram", or after new-post/enrich-post scaffolds a post. Runs against an EXISTING post: build + preview + screenshot, report gaps against the explicit do/avoid checklists below, then fix them. new-post and enrich-post invoke this rather than restating the rules.
 ---
 
 # Design-post review (audit + iterate)
@@ -105,13 +105,13 @@ there. These are the substance checks — the ones the geometry gates can't see.
 **Do — the design-post skeleton** (a design post should answer these; see also
 `design-to-blog`). Each has a **component** — use it, don't hand-roll the section:
 - **Requirements** → the `Requirements` component: framed **per actor** as must /
-  can / cannot — "EarlBear leadership must be able to X", "the agent must *not* do
+  can / cannot — "SudoRev leadership must be able to X", "the agent must *not* do
   B", "customers can do C". An actor × capability contract, not a vague wishlist.
 - **Personas + impact** → the `Personas` component: *whose* life does this touch
   (leadership, operator, agent, customer, partner — a consistent cast), and *what
   they do with it* (the outcome/JTBD, concrete). role → impact, one per line.
 - **Use cases** → the `UseCases` component: what it powers in **three columns —
-  EarlBear · Agent · Customer** (same cast as the personas); pair it with a
+  SudoRev · Agent · Customer** (same cast as the personas); pair it with a
   `UseCaseDiagram` for the actor↔use-case graph.
 - **Options tied to the above** — the architecture-options section evaluates each
   option **against the stated requirements and use cases**, and justifies the

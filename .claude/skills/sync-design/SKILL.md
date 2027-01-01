@@ -1,11 +1,11 @@
 ---
 name: sync-design
-description: Re-pull the vendored EarlBear design tokens and SVG assets from the design-system repo into this blog. Use when the user says "sync the design system", "update the tokens", "pull latest design", "refresh the assets", or when the design system has changed and the blog should pick it up. Shows what changed before copying; never auto-pushes.
+description: Re-pull the vendored SudoRev design tokens and SVG assets from the design-system repo into this blog. Use when the user says "sync the design system", "update the tokens", "pull latest design", "refresh the assets", or when the design system has changed and the blog should pick it up. Shows what changed before copying; never auto-pushes.
 ---
 
 # Sync design system
 
-The blog **vendors** the design system rather than consuming the `@earlbear/ui`
+The blog **vendors** the design system rather than consuming the `@sudorev/ui`
 npm package (GitHub Packages downloads are billing-gated / over quota — see
 CLAUDE.md and `.sync-source.json`). This skill re-pulls the tokens CSS and SVG
 assets from a local clone of the design system and records the source commit.

@@ -1,4 +1,4 @@
-# gitleaks configuration for the EarlBear blog.
+# gitleaks configuration for the SudoRev blog.
 # See: https://github.com/gitleaks/gitleaks#configuration
 
 [extend]

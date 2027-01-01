@@ -4,7 +4,7 @@ export type Post = CollectionEntry<'blog'>;
 
 /**
  * Which audience this build is for. Chosen at build time by PUBLIC_AUDIENCE:
- *   - 'internal' → the access-gated internal site (blog.internal.earlbear.com)
+ *   - 'internal' → the access-gated internal site (blog.internal.sudorev.com)
  *   - anything else / unset → the public external site (blog.earlbear.com)
  * In `astro dev` we ignore this and show every audience so authors see their
  * whole working set on localhost.

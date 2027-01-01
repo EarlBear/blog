@@ -2,7 +2,7 @@
 
 ## Why
 
-We needed to draw EarlBear's use cases — who uses the product (internal
+We needed to draw SudoRev's use cases — who uses the product (internal
 operators, external customers, an automated scheduler) and what each does — in
 the one UML notation built for that question: the use-case diagram (actors
 outside a system boundary, oval use cases inside, association / «include» /
@@ -107,5 +107,5 @@ and reads identically, so the zero-JS baseline holds everywhere else.
 - Animation lives entirely in CSS (`.usecase-diagram` in `global.css`), gated by
   `@media (prefers-reduced-motion: reduce)` → final state, no motion.
 - Candidate future work: upstream the customer/system actor glyphs into
-  `@earlbear/ui` once GitHub Packages billing is restored (the design system has
+  `@sudorev/ui` once GitHub Packages billing is restored (the design system has
   no customer icon today). Tracked in `docs/tasks/backlog.md`.

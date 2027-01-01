@@ -235,18 +235,18 @@ A default only sticks if it's *easy* to take. So B lives in two small, reusable 
 gated site installs — nobody re-derives the token exchange per app. The split into **two** packages is
 deliberate, and it mirrors the exchange's own two halves:
 
-- **`@earlbear/auth-server`** — the Function side: verify the CF Access JWT, assert `@earlbear.com`,
+- **`@sudorev/auth-server`** — the Function side: verify the CF Access JWT, assert `@earlbear.com`,
   mint the short-lived Supabase JWT. It's **dependency-free** (Web Crypto only) so it runs inside a
   Cloudflare Pages Function with nothing to bundle. A site's whole auth endpoint is three lines:
   ```js
-  import { handleAuthTokenRequest } from '@earlbear/auth-server';
+  import { handleAuthTokenRequest } from '@sudorev/auth-server';
   export const onRequestGet = ({ request, env }) => handleAuthTokenRequest(request, env);
   ```
-- **`@earlbear/auth-client`** — the browser side: a singleton `supabase-js` client whose `accessToken`
+- **`@sudorev/auth-client`** — the browser side: a singleton `supabase-js` client whose `accessToken`
   callback fetches that token, caches it, and refetches before expiry (carried on REST *and* Realtime).
   A site's whole client is one call:
   ```js
-  import { createEbSupabaseClient } from '@earlbear/auth-client';
+  import { createEbSupabaseClient } from '@sudorev/auth-client';
   const eb = createEbSupabaseClient({ url, publishableKey });
   ```
 

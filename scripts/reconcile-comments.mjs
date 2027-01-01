@@ -29,10 +29,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-// The reconcile ENGINE + block extractor now live in the shared @earlbear/comments lib, so any UI
+// The reconcile ENGINE + block extractor now live in the shared @sudorev/comments lib, so any UI
 // (not just the blog) reuses the same fail-loud self-heal. This script is the blog's thin CLI over
 // it: read the built post's HTML + a comments JSON, run reconcile, print the report, exit loud.
-import { reconcile, blocksFromHtml, FUZZY_THRESHOLD } from '@earlbear/comments';
+import { reconcile, blocksFromHtml, FUZZY_THRESHOLD } from '@sudorev/comments';
 
 // ---- CLI ------------------------------------------------------------------
 // Run the CLI only when invoked directly (`node reconcile-comments.mjs …`); when imported by a

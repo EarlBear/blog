@@ -1,6 +1,6 @@
 ---
-title: "Start here: the short tour of EarlBear"
-description: "The one post to read first. What this blog is, what EarlBear is, and the three-post reading order — the loop of agents, the growth team it replaces, and the storefront that heals itself."
+title: "Start here: the short tour of SudoRev"
+description: "The one post to read first. What this blog is, what SudoRev is, and the three-post reading order — the loop of agents, the growth team it replaces, and the storefront that heals itself."
 pubDate: 2026-07-13
 tags: [growth]
 authors: [omar]
@@ -12,7 +12,7 @@ questions:
   - In what order do the posts make the most sense?
 ---
 
-This is the EarlBear blog. EarlBear is software that runs online storefronts — finding
+This is the SudoRev blog. SudoRev is software that runs online storefronts — finding
 what is costing a store money, fixing it, testing the fix on real traffic, and keeping
 only what works. The posts here are written from inside that system rather than around
 it, so they tend to be specific: real numbers, real stores, real experiments that
@@ -22,12 +22,12 @@ If you read nothing else, read the first one below.
 
 ## The reading order
 
-1. **[What EarlBear is](/blog/what-is-earlbear)** — the whole thing in one page: four
+1. **[What SudoRev is](/blog/what-is-earlbear)** — the whole thing in one page: four
    agents in a loop, what each one does, and why closing the loop matters more than any
    single stage of it. Start here if you want the shape of the system before the
    details.
 
-2. **[Life without EarlBear](/blog/life-without-earlbear)** — the same work done by
+2. **[Life without SudoRev](/blog/life-without-earlbear)** — the same work done by
    hand. Every role you would have to hire, 2026 salary bands, how long each kind of
    change takes, and what the whole team costs per month. There is a calculator you can
    adjust to your own traffic and order value.

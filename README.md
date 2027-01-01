@@ -1,12 +1,12 @@
-# EarlBear — Blog
+# SudoRev — Blog
 
-The EarlBear blog: engineering notes, product writing, and technical posts,
+The SudoRev blog: engineering notes, product writing, and technical posts,
 served as a **static Astro site via GitHub Pages** at
 **https://blog.earlbear.com**.
 
-Built with [Astro](https://astro.build). Styling comes from the shared EarlBear
+Built with [Astro](https://astro.build). Styling comes from the shared SudoRev
 design system (vendored into `src/styles/tokens.css` + `public/vendor/`), so the
-blog matches the rest of EarlBear (ivory canvas, terracotta accent, IBM Plex).
+blog matches the rest of SudoRev (ivory canvas, terracotta accent, IBM Plex).
 
 ## Authoring a post
 
@@ -61,7 +61,7 @@ npm run dev          # http://localhost:4343
 
 ### Design tokens
 
-The design system is **vendored**, not consumed as an npm package: `@earlbear/ui`
+The design system is **vendored**, not consumed as an npm package: `@sudorev/ui`
 lives on GitHub Packages, whose downloads are billing-gated and currently over
 the org quota (the same limit that disables Actions). `npm run sync-assets`
 copies `colors_and_type.css` → `src/styles/tokens.css` and the SVG assets →
@@ -87,7 +87,7 @@ every build so the custom domain and raw-file serving survive each deploy.
 2. **Repo → Settings → Pages → Source:** Deploy from a branch → `gh-pages` /
    `(root)`.
 3. **Cloudflare DNS:** add a `CNAME` record — name `blog`, target
-   `earlbear.github.io`, **DNS only (grey cloud)**. Keep it grey-clouded: GitHub
+   `sudorev.github.io`, **DNS only (grey cloud)**. Keep it grey-clouded: GitHub
    needs to complete HTTP validation to issue and renew the TLS cert.
 4. **Repo → Settings → Pages → Custom domain:** `blog.earlbear.com`. Wait for
    the DNS check and cert (minutes to ~1 hour), then enable **Enforce HTTPS**.
@@ -104,7 +104,7 @@ src/
   pages/               index, blog/[...slug], tags/, about, 404, rss.xml
   styles/global.css    layout scaffolding + Shiki code-block overrides
 scripts/
-  sync-ui-assets.mjs   copies SVGs from @earlbear/ui into public/vendor/
+  sync-ui-assets.mjs   copies SVGs from @sudorev/ui into public/vendor/
 public/                CNAME, .nojekyll, favicon.svg
 docs/tasks/            backlog.md + done.md (durable task record)
 ```

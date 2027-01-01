@@ -229,9 +229,9 @@ scored, enriched ecommerce site record. "Operator" always means the growth opera
 
 <UseCases
   title="What it powers, by actor"
-  desc="The same pipeline serves three sides: EarlBear's growth team, the agent that runs it, and — in the later self-healing phase — the prospect merchant."
+  desc="The same pipeline serves three sides: SudoRev's growth team, the agent that runs it, and — in the later self-healing phase — the prospect merchant."
   columns={[
-    { actor: 'EarlBear', items: ['A ranked lead queue with auditable reasons', 'Per-employee throughput and cost', 'A repeatable ICP instead of hand-prospecting'] },
+    { actor: 'SudoRev', items: ['A ranked lead queue with auditable reasons', 'Per-employee throughput and cost', 'A repeatable ICP instead of hand-prospecting'] },
     { actor: 'Agent', items: ['Discover, scan, size, contact, score, draft — cheap-first', 'Escalate to paid signals only as a lead earns it', 'Reuse every scan as an asset for the next stage'] },
     { actor: 'Merchant (Phase 2)', items: ['A specific, prioritized fix list from the same scan', 'Self-healing remediation once detection is trusted'] },
   ]}
@@ -299,7 +299,7 @@ asset; and a human on the send.
 The build-versus-buy choice is really a question of who it serves. Each actor's use
 cases above set a bar: the operator needs a ranked queue with *auditable* reasons
 (not a vendor's opaque score), the agent needs to *own the signal taxonomy* so a scan
-is a reusable asset for the Phase 2 fix list, and EarlBear needs cost-per-lead under
+is a reusable asset for the Phase 2 fix list, and SudoRev needs cost-per-lead under
 control at volume. The three options differ on how much of that they let us own — from
 renting a generic stack to owning a purpose-built engine. The criteria below are
 scored against those needs, not just engineering effort.
@@ -315,7 +315,7 @@ scored against those needs, not just engineering effort.
   criteria={[
     { label: 'Operator: auditable score reasons', cells: { clay: 'no', built: 'yes', inhouse: 'yes' } },
     { label: 'Agent: owns the signal taxonomy (Phase 2 asset)', cells: { clay: 'no', built: 'yes', inhouse: 'yes' } },
-    { label: 'EarlBear: cost-per-lead at target volume', cells: { clay: 'high', built: 'medium', inhouse: 'low-ish' } },
+    { label: 'SudoRev: cost-per-lead at target volume', cells: { clay: 'high', built: 'medium', inhouse: 'low-ish' } },
     { label: 'Ecommerce specialization', cells: { clay: 'no', built: 'yes', inhouse: 'yes' } },
     { label: 'Time to first lead', cells: { clay: 'fastest', built: 'medium', inhouse: 'slowest' } },
     { label: 'Build + maintenance burden', cells: { clay: 'low', built: 'medium', inhouse: 'high' } },

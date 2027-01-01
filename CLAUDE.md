@@ -1,9 +1,9 @@
 # earlbear-blog
 
-The EarlBear blog — a static Astro site. It builds **two audiences from one repo**:
+The SudoRev blog — a static Astro site. It builds **two audiences from one repo**:
 the public **external** site at **https://blog.earlbear.com** (GitHub Pages,
-Cloudflare CNAME → `earlbear.github.io`) and the org-only **internal** site at
-**https://blog.internal.earlbear.com** (Cloudflare Pages, CF Access-gated).
+Cloudflare CNAME → `sudorev.github.io`) and the org-only **internal** site at
+**https://blog.internal.sudorev.com** (Cloudflare Pages, CF Access-gated).
 
 ## Architecture
 
@@ -25,12 +25,12 @@ Cloudflare CNAME → `earlbear.github.io`) and the org-only **internal** site at
   "internal" chrome marker). **An internal post must never reach blog.earlbear.com**
   — that guarantee is enforced by layered safeguards (see the Audience safety
   section below and `docs/features/audience-split.md`).
-- **Design system**: styling comes from the EarlBear design system, **vendored**
+- **Design system**: styling comes from the SudoRev design system, **vendored**
   into this repo — `src/styles/tokens.css` (the tokens CSS) and
   `public/vendor/*.svg` (assets), both committed. We import the tokens once in
   `src/layouts/BaseLayout.astro` and use **semantic tokens only** — never raw
   hex. Single light theme; do not add dark-mode overrides.
-  - Why vendored, not the `@earlbear/ui` npm package? GitHub Packages downloads
+  - Why vendored, not the `@sudorev/ui` npm package? GitHub Packages downloads
     are billing-gated and the org has hit its limit (same reason Actions are
     off), so `npm install` of the private package 403s. Vendoring also removes
     all token/CI auth complexity.
@@ -70,7 +70,7 @@ No GitHub Actions (org billing is disabled). Deploys are local builds. There are
 
 ```bash
 npm run deploy            # EXTERNAL → blog.earlbear.com (GitHub Pages / gh-pages)
-npm run deploy:internal   # INTERNAL → blog.internal.earlbear.com (Cloudflare Pages)
+npm run deploy:internal   # INTERNAL → blog.internal.sudorev.com (Cloudflare Pages)
 # or, from ../earlbear-domain: make deploy HOST=blog GO=1  /  HOST=blog.internal GO=1
 ```
 
@@ -212,7 +212,7 @@ Guided workflows live in `.claude/skills/` (invoke with `/<name>`):
   rather than moving the post. Run `secret-sauce-check` for the tells; use
   `audience-audit` when the fix is a move, not a softening.
 - **`reader-review`** — read a post as a *first-time reader* and find where the
-  story breaks: the cold open that drops you mid-system, EarlBear-local terms used
+  story breaks: the cold open that drops you mid-system, SudoRev-local terms used
   before they're introduced, unexplained leaps, the missing on-ramp (a post that
   assumes a system the reader was never shown), whether it answers its declared
   `questions`, and whether the narrative has a spine. A comprehension pass, distinct

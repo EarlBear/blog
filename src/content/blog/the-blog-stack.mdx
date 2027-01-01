@@ -15,7 +15,7 @@ questions:
 
 import FlowDiagram from '../../components/FlowDiagram.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the stack this runs on.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the stack this runs on.*
 
 This blog is a **static [Astro](https://astro.build) site** that ships *zero*
 client-side JavaScript — the pages are HTML built ahead of time. [Hello from the
@@ -55,7 +55,7 @@ write. There is no middle tier to trust, because there is no middle tier — the
 />
 
 That division of labor — **Access is a door, RLS is the room** — is the thesis the auth
-posts keep returning to. Access proves *you're an EarlBear employee at the front door*;
+posts keep returning to. Access proves *you're an SudoRev employee at the front door*;
 it does nothing about the API calls the page makes afterward. So the database needs its
 own gate, and that gate is identity carried into RLS. The bridge between them is a
 **mint step**: a tiny function turns your Cloudflare login into a short-lived token
@@ -68,7 +68,7 @@ passport](/blog/the-proxy-and-the-passport) are the whole story of that step.
 
 This blog builds **two sites from one repo**. The **external** site
 (`blog.earlbear.com`) is public — customer-facing storytelling. The **internal** site
-(`blog.internal.earlbear.com`, behind Cloudflare Access) is engineering dispatches like
+(`blog.internal.sudorev.com`, behind Cloudflare Access) is engineering dispatches like
 this one. Every post declares its audience in frontmatter, and the build ships only the
 matching set. [How the audience split works](/blog/internal-only-example) walks through
 it — and, being internal itself, proves it.

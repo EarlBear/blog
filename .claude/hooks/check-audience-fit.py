@@ -11,7 +11,7 @@ It is heuristic and ADVISORY — it never blocks. A human makes the call; this j
 surfaces the ones worth a second look, so nobody has to eyeball all of them.
 
 Signals that a post reads INTERNAL:
-  - internal hostnames / infra (`*.internal.earlbear.com`, Cloudflare Access,
+  - internal hostnames / infra (`*.internal.sudorev.com`, Cloudflare Access,
     wrangler, the internal deploy path)
   - "not shipped / not yet / internal-only / do not share / roadmap" framing
   - secrets/credentials operational detail, unreleased-plan language
@@ -31,7 +31,7 @@ POSTS_DIR = Path("src/content/blog")
 # Phrases that lean INTERNAL. Weighted: some are near-certain (an internal
 # hostname), others are soft hints (roadmap language).
 INTERNAL_SIGNALS = [
-    (r"\binternal\.earlbear\.com\b", 3, "internal hostname"),
+    (r"\binternal\.(?:earlbear|sudorev)\.com\b", 3, "internal hostname"),
     (r"\bcloudflare access\b", 2, "Cloudflare Access (internal gating)"),
     (r"\bwrangler\b", 1, "wrangler (internal deploy)"),
     (r"\bdo not share\b|\bconfidential\b|\binternal[- ]only\b", 3, "explicit internal marker"),
@@ -85,7 +85,7 @@ def score(body: str):
     return internal, external, reasons
 
 
-# A recurring EarlBear authoring pattern: a post ships as a PAIR — an external "what it
+# A recurring SudoRev authoring pattern: a post ships as a PAIR — an external "what it
 # does" story (`X.mdx`) plus a more detailed internal companion (`X-design.mdx`). The two
 # halves are DELIBERATELY different audiences, so the naive "this internal post reads
 # public, move it to external" nudge is wrong for a companion, and an external half whose

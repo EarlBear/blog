@@ -2,19 +2,19 @@
 
 ## Context
 
-Stand up a blog for EarlBear content and technical posts in this (currently empty) repo, `EarlBear/blog` (public). It uses the EarlBear design system (`../earlbear-design-system`, published as private GitHub Packages npm `@earlbear/ui@0.3.1`), deploys to GitHub Pages, and is served at `https://blog.earlbear.com` through a Cloudflare CNAME.
+Stand up a blog for EarlBear content and technical posts in this (currently empty) repo, `EarlBear/blog` (public). It uses the EarlBear design system (`../earlbear-design-system`, published as private GitHub Packages npm `@sudorev/ui@0.3.1`), deploys to GitHub Pages, and is served at `https://blog.earlbear.com` through a Cloudflare CNAME.
 
 **Constraints set by user:**
 - **No custom GitHub Actions** — org billing is disabled. Deploy = build locally, push output to a `gh-pages` branch, Pages set to "Deploy from a branch". This is proven in-org: `earlbear-landing` serves `discover.earlbear.com` off a branch with no workflows. (Branch deploys are executed by GitHub's internal, free "pages build and deployment" — not repo Actions.)
 - **Track work in a backlog** using the `earlbear-domain` convention: `docs/tasks/backlog.md` + `docs/tasks/done.md` with the two enforcement hooks.
 
-**Stack:** Astro v5 (markdown content collections, zero-JS static output). Tokens consumed as npm dep (`import '@earlbear/ui/tokens'`) so the blog tracks design-system releases; the token is only ever needed **locally** (no CI), which removes all CI auth complexity. v1 features: post index, post pages, tags + tag pages, RSS, sitemap, Shiki highlighting, About page, 404.
+**Stack:** Astro v5 (markdown content collections, zero-JS static output). Tokens consumed as npm dep (`import '@sudorev/ui/tokens'`) so the blog tracks design-system releases; the token is only ever needed **locally** (no CI), which removes all CI auth complexity. v1 features: post index, post pages, tags + tag pages, RSS, sitemap, Shiki highlighting, About page, 404.
 
 **Key design-system facts** (verified):
 - Single light theme, no dark mode (intentional — do not add `prefers-color-scheme` overrides).
 - Fonts via Google Fonts CDN: `IBM+Plex+Mono:wght@400;500;600` + `IBM+Plex+Sans:wght@300;400;500;600;700`.
 - Semantic tokens only: `--color-canvas/surface/surface-sunken`, `--color-text(-secondary/-muted/-accent)`, `--color-border(-subtle)`, `--color-accent` (#B14726), `--space-*` (`--space-reading: 64ch`), `--radius-*`, `--fs-*`, `--shadow-*`. Utility classes shipped: `.eyebrow`, `.num`, `.mono`, `.display`.
-- Package `exports` exposes only `.` and `./tokens` — SVG assets are **not importable by subpath**; copy via fs path from `node_modules/@earlbear/ui/assets/`.
+- Package `exports` exposes only `.` and `./tokens` — SVG assets are **not importable by subpath**; copy via fs path from `node_modules/@sudorev/ui/assets/`.
 - Article layout reference: `earlbear-design-system/watson/Artifacts.jsx` (ReportArtifact) — 720px centered article, eyebrow kicker, 40px/600 H1, mono meta line, uppercase-accent H2 kickers. Nav/footer reference: `earlbear-design-system/ui_kits/marketing/Marketing.jsx`.
 - Brand voice: sentence case, no emoji, no exclamation points, tabular numerics.
 - `assets/favicon.svg` in the package is an off-brand purple placeholder — do NOT use; derive favicon from `earlbear-icon.svg` tinted `#B14726`.
@@ -25,7 +25,7 @@ Stand up a blog for EarlBear content and technical posts in this (currently empt
 .npmrc                        # @earlbear:registry=https://npm.pkg.github.com/ + ${GITHUB_PACKAGES_TOKEN}
 .gitignore                    # node_modules, dist, .astro, .env, .DS_Store, public/vendor/
 .pre-commit-config.yaml       # gitleaks (org convention, same as earlbear-landing)
-package.json                  # astro@^5, @astrojs/rss@^4, @astrojs/sitemap@^3, @earlbear/ui@^0.3.1; devDep gh-pages
+package.json                  # astro@^5, @astrojs/rss@^4, @astrojs/sitemap@^3, @sudorev/ui@^0.3.1; devDep gh-pages
 astro.config.mjs              # site: 'https://blog.earlbear.com' (no base), sitemap(), shiki 'github-light'
 tsconfig.json                 # extends astro/tsconfigs/strict
 CLAUDE.md                     # task-tracking convention section (adapted from earlbear-domain)
@@ -34,7 +34,7 @@ docs/tasks/done.md            # closed tasks: '- [x] <task> @done(<iso>) #git:<f
 .claude/settings.json         # hook wiring (PreToolUse TaskUpdate guard, PostToolUse task-file check)
 .claude/hooks/guard-task-deletion.py   # copied from earlbear-domain
 .claude/hooks/check-task-files.py      # copied from earlbear-domain
-scripts/sync-ui-assets.mjs    # copies node_modules/@earlbear/ui/assets/{icons.svg,earl-analyst.svg} → public/vendor/
+scripts/sync-ui-assets.mjs    # copies node_modules/@sudorev/ui/assets/{icons.svg,earl-analyst.svg} → public/vendor/
                               # wired via predev/prebuild npm scripts
 public/CNAME                  # blog.earlbear.com
 public/.nojekyll              # branch deploys run Jekyll by default; this disables it
@@ -124,10 +124,10 @@ Copy verbatim from `/Users/omareid/Workspace/git-earlbear/earlbear-domain`:
 
 Seed `docs/tasks/backlog.md` with this project's work items, including the manual/external ones so nothing is lost:
 - [ ] Scaffold Astro blog (config, content model, layouts, components, pages, seed post)
-- [ ] [MANUAL] Cloudflare DNS: CNAME `blog` → `earlbear.github.io`, DNS only (grey cloud)
+- [ ] [MANUAL] Cloudflare DNS: CNAME `blog` → `sudorev.github.io`, DNS only (grey cloud)
 - [ ] [MANUAL] Repo Settings → Pages: Deploy from branch → `gh-pages` / root; custom domain `blog.earlbear.com`; Enforce HTTPS after cert issues
 - [ ] [MANUAL] Org Settings → Pages → verify `earlbear.com` domain (prevents subdomain takeover)
-- [ ] Upstream: add `"./assets/*"` export to `@earlbear/ui` and publish 0.3.2 (removes fs-path asset workaround)
+- [ ] Upstream: add `"./assets/*"` export to `@sudorev/ui` and publish 0.3.2 (removes fs-path asset workaround)
 - [ ] Footer social links: real profile URLs (github/x/bluesky/discord)
 - [ ] apple-touch-icon.png (180px) from earlbear-icon.svg
 Items completed during implementation move to `done.md` with `@done(...)` + `#git:` per the hooks.
@@ -136,7 +136,7 @@ Items completed during implementation move to `done.md` with `@done(...)` + `#gi
 
 1. First `npm run deploy` creates the `gh-pages` branch (contains `index.html`, `blog/`, `rss.xml`, `CNAME`, `.nojekyll`).
 2. Repo Settings → Pages → Source: **Deploy from a branch** → `gh-pages` / `(root)`.
-3. Cloudflare: CNAME record, name `blog`, target `earlbear.github.io`, **DNS only (grey cloud), permanently** — GitHub must complete HTTP-01 validation to issue and renew the Let's Encrypt cert; proxying breaks silent renewals and Pages already fronts a CDN. (If proxy is ever wanted later: only after cert issuance, with Cloudflare SSL mode Full (strict).)
+3. Cloudflare: CNAME record, name `blog`, target `sudorev.github.io`, **DNS only (grey cloud), permanently** — GitHub must complete HTTP-01 validation to issue and renew the Let's Encrypt cert; proxying breaks silent renewals and Pages already fronts a CDN. (If proxy is ever wanted later: only after cert issuance, with Cloudflare SSL mode Full (strict).)
 4. Settings → Pages → Custom domain: `blog.earlbear.com` (after the DNS record exists) → wait for DNS check + cert (minutes to ~1 hour) → **Enforce HTTPS**.
 5. Recommended: org Settings → Pages → verified domains → verify `earlbear.com`.
 
@@ -156,8 +156,8 @@ Note: Pages custom domain settings live in repo Settings, but the `CNAME` file i
 2. `npm run dev` → check `/` (Plex fonts, ivory canvas, terra favicon), post page (Shiki block = cream bg, inline code reset OK, mono meta line, eyebrow kickers), `/tags/`, `/tags/meta/`, `/about/`, bogus URL → 404.
 3. `npm run build && npm run preview` → confirm `dist/CNAME`, `dist/.nojekyll`, `dist/rss.xml`, `dist/sitemap-index.xml`, `dist/404.html`, `dist/vendor/icons.svg` exist.
 4. `python3 .claude/hooks/check-task-files.py --check` passes; commit source to `main`, push.
-5. `npm run deploy` → `gh-pages` branch appears on GitHub with expected contents; Pages settings step; site live at `https://earlbear.github.io/blog/` equivalent is skipped — go straight to custom domain once DNS is set.
-6. `dig +short blog.earlbear.com CNAME` → `earlbear.github.io.`; `curl -sI https://blog.earlbear.com` → 200 with `server: GitHub.com`; http→https redirect after Enforce HTTPS; validate `https://blog.earlbear.com/rss.xml` at validator.w3.org/feed.
+5. `npm run deploy` → `gh-pages` branch appears on GitHub with expected contents; Pages settings step; site live at `https://sudorev.github.io/blog/` equivalent is skipped — go straight to custom domain once DNS is set.
+6. `dig +short blog.earlbear.com CNAME` → `sudorev.github.io.`; `curl -sI https://blog.earlbear.com` → 200 with `server: GitHub.com`; http→https redirect after Enforce HTTPS; validate `https://blog.earlbear.com/rss.xml` at validator.w3.org/feed.
 
 ---
 
@@ -167,14 +167,14 @@ This section records decisions made during implementation. Where it conflicts wi
 
 ## A1. Design system is VENDORED, not an npm dependency (pivot)
 
-**What changed:** The plan assumed `@earlbear/ui` consumed from GitHub Packages. In practice, **GitHub Packages tarball downloads are billing-gated and the org is over its limit** (the same limit that disables Actions) — `npm install` of the private package returns `403 billing limit`, for every version. Registry *metadata* works (`npm view`), downloads do not.
+**What changed:** The plan assumed `@sudorev/ui` consumed from GitHub Packages. In practice, **GitHub Packages tarball downloads are billing-gated and the org is over its limit** (the same limit that disables Actions) — `npm install` of the private package returns `403 billing limit`, for every version. Registry *metadata* works (`npm view`), downloads do not.
 
 **Resolution — vendor the design system into the repo:**
 - `src/styles/tokens.css` ← copied from `../earlbear-design-system/colors_and_type.css` (0.3.1 working copy; all tokens the blog uses were verified present).
 - `public/vendor/{icons.svg,earl-analyst.svg,earl-mark.svg}` ← copied from the design system's `assets/`.
 - Both are **committed** (removed `public/vendor/` from `.gitignore`), so builds never depend on the clone.
 - `scripts/sync-ui-assets.mjs` re-pulls from the local design-system clone on demand (`npm run sync-assets`) and records the source commit in `.sync-source.json` (the `earlbear-landing` mirror pattern). **Not** wired into predev/prebuild.
-- Removed: `.npmrc`, the `@earlbear/ui` dependency, and the `predev`/`prebuild` sync wiring.
+- Removed: `.npmrc`, the `@sudorev/ui` dependency, and the `predev`/`prebuild` sync wiring.
 - `BaseLayout.astro` imports `../styles/tokens.css`; `EarlMark.astro` reads `public/vendor/earl-mark.svg`.
 - Backlog carries a task to migrate back to the npm package once billing is restored.
 
@@ -192,7 +192,7 @@ Every feature we implement and every question we investigate is tracked as a liv
 **Purpose:** For each feature, capture *why* it exists and map it to the exact code blocks that implement it, so intent stays discoverable and we notice when the code behind a rationale changes.
 
 **Anchor format** — GitHub-permalink style, clickable + provenance, stored in the feature doc:
-`https://github.com/EarlBear/blog/blob/<commitId>/<path>#L<start>-L<end>`
+`https://github.com/SudoRev/blog/blob/<commitId>/<path>#L<start>-L<end>`
 
 **Drift detection — content-hash cache:**
 - Cache at `docs/features/.anchors.json` (committed), keyed by `path#L<start>-L<end>` → **normalized** content hash (strip trailing whitespace / collapse blank lines so formatting-only edits don't trip it). Hash includes a small window of surrounding context lines to disambiguate identical blocks.

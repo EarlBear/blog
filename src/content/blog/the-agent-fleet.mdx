@@ -1,6 +1,6 @@
 ---
 title: "The agent fleet: who runs overnight and what each one does"
-description: "EarlBear runs a fleet of codenamed autonomous agents on one shared codebase — Watson works the Jira board, Scout audits storefronts, Medic heals owned stores, Envoy drafts outreach. This is the roster: what each agent does, how they hand work to each other, how one codebase runs all of them, and how a new agent gets added. The hub for the per-agent posts."
+description: "SudoRev runs a fleet of codenamed autonomous agents on one shared codebase — Watson works the Jira board, Scout audits storefronts, Medic heals owned stores, Envoy drafts outreach. This is the roster: what each agent does, how they hand work to each other, how one codebase runs all of them, and how a new agent gets added. The hub for the per-agent posts."
 pubDate: 2026-07-20
 tags: [fleet, agents, engineering]
 expects: [flow, use-case]
@@ -18,9 +18,9 @@ questions:
 import FlowDiagram from '../../components/FlowDiagram.astro';
 import UseCaseDiagram from '../../components/UseCaseDiagram.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the words the other posts assume.*
 
-EarlBear's overnight work is done by a **fleet of agents** — codenamed, each with
+SudoRev's overnight work is done by a **fleet of agents** — codenamed, each with
 one job, all running from a single codebase. Two are live and working tonight; two
 are freshly scaffolded and coming online. This post is the roster: who they are,
 what each one does, and how they hand work to each other. Each agent has its own
@@ -75,7 +75,7 @@ queue and findings tables, live storefronts, Drive — and a human reviewer sits
 all of it. Click any use case to see who does it.
 
 <UseCaseDiagram
-  title="EarlBear agent fleet"
+  title="SudoRev agent fleet"
   desc="Watson, Scout, Medic, and Envoy each interact with a different slice of the systems, with a human reviewer approving the work. Scout and Medic audit storefronts; Medic also heals them; Envoy drafts leads; Watson works the board. The reviewer signs off."
   actors={[
     { id: 'watson', label: 'Watson', kind: 'system' },

@@ -22,8 +22,8 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'EarlBear blog',
-    description: 'Engineering notes and product writing from EarlBear.',
+    title: 'SudoRev blog',
+    description: 'Engineering notes and product writing from SudoRev.',
     site: context.site,
     items,
   });

@@ -1,6 +1,6 @@
 ---
 name: frontend-audit
-description: Audit and optimize the EarlBear blog from a frontend perspective — performance, accessibility, SEO, bundle weight, and mobile-friendliness. Use when the user says "audit the site", "optimize the frontend", "check performance", "is this mobile-friendly", "run lighthouse", "make it faster", or wants a health check before/after a change. Local and advisory: it measures the built site with a headless Chrome (no new deps, no CI), produces a ranked report, and proposes fixes in two tiers — functional-equivalent (safe to apply on approval) and behavior-shifting (recommend only). Also decides WHEN a change warrants an A/B test and how to gather + document the evidence. Never edits without an explicit go-ahead.
+description: Audit and optimize the SudoRev blog from a frontend perspective — performance, accessibility, SEO, bundle weight, and mobile-friendliness. Use when the user says "audit the site", "optimize the frontend", "check performance", "is this mobile-friendly", "run lighthouse", "make it faster", or wants a health check before/after a change. Local and advisory: it measures the built site with a headless Chrome (no new deps, no CI), produces a ranked report, and proposes fixes in two tiers — functional-equivalent (safe to apply on approval) and behavior-shifting (recommend only). Also decides WHEN a change warrants an A/B test and how to gather + document the evidence. Never edits without an explicit go-ahead.
 ---
 
 # Frontend audit

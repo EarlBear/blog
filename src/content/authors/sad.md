@@ -8,5 +8,5 @@ socials:
   x: '#'
 ---
 
-Sa'd is the Chief Business Bear at EarlBear. He works on how the business grows
+Sa'd is the Chief Business Bear at SudoRev. He works on how the business grows
 and writes here about the product, the market, and what the team is learning.

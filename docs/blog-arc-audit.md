@@ -1,20 +1,20 @@
 # Blog arc audit — the missing on-ramp
 
 Reader-perspective audit of all 31 posts, run 2026-07-13 via the `reader-review`
-skill: six parallel cold-reader agents (a smart engineer new to EarlBear, zero prior
+skill: six parallel cold-reader agents (a smart engineer new to SudoRev, zero prior
 context), each reading a thematic cluster in order and applying the seven story
 checks, plus one arc-mapping pass. This file is the durable deliverable; it feeds the
 foundational "start here" post.
 
 ## The one finding, six times over
 
-**No post ever states, in prose, what EarlBear is — the product, the business, or the
+**No post ever states, in prose, what SudoRev is — the product, the business, or the
 stack — before diving in.** Every post is a dispatch from inside the system that
 assumes the reader already holds the whole. Read independently, all six clusters
 converged on this same root cause. The picture only assembles if you read many posts
 and reverse-engineer it:
 
-- EarlBear's **product** = self-healing Shopify storefronts: an agent runs A/B
+- SudoRev's **product** = self-healing Shopify storefronts: an agent runs A/B
   experiments and ships conversion wins as a managed service (self-healing cluster).
 - Its **go-to-market** = an agent that scans ecommerce sites for growth problems and
   generates leads (scanner cluster).
@@ -52,7 +52,7 @@ User's intended arc → covering posts:
 
 | Arc stage | Posts | Status |
 |---|---|---|
-| 0. Who we are (product/business) | life-without-earlbear, agentic-workflow, earlbear-use-cases, self-healing + scanner deep-dives | **Scattered** — no single "here is EarlBear" |
+| 0. Who we are (product/business) | life-without-earlbear, agentic-workflow, earlbear-use-cases, self-healing + scanner deep-dives | **Scattered** — no single "here is SudoRev" |
 | 1. A static site (the stack itself) | hello-world | Partial — covers the *blog's* build, not the whole surface |
 | 2. Wanted it DB-backed + demos | mining-transcripts, one-database-two-modes, from-one-laptop, what-we-never-collect, syncing-transcripts, realtime-fleet | Covered (heavily) |
 | 3. Cloudflare in front | the-login-page-we-didnt-build, the-logout-button | Covered |
@@ -60,7 +60,7 @@ User's intended arc → covering posts:
 | 5. Real login experience (identity into RLS) | who-are-you-to-supabase, the-proxy-and-the-passport | Covered |
 | 6. Lock down who can WRITE | the-two-marts (identity-gated marts), supabase-as-an-api, every-key, realtime-fleet | Covered |
 
-**Stages with no dedicated post:** 0.5 "what EarlBear is, in one place"; the
+**Stages with no dedicated post:** 0.5 "what SudoRev is, in one place"; the
 stack-at-a-glance architecture overview; the internal/external audience-split
 rationale; the "static site → why add a database" motivation beat.
 
@@ -89,12 +89,12 @@ posts as settled vocabulary.
 `about.astro` to it.** Not the About page alone (it can't carry a stack diagram or a
 reading order without becoming a second thing).
 
-- **Working title:** "Start here: what EarlBear is, and the stack this blog is written
+- **Working title:** "Start here: what SudoRev is, and the stack this blog is written
   from"
 - **Audience:** intro is external-safe; deep links fan out to internal posts. (Decide
   external-overview vs internal per whether the stack diagram reveals internal arch.)
 - **Sections:**
-  1. What EarlBear is — self-healing storefronts run as a loop of agents (2 sentences)
+  1. What SudoRev is — self-healing storefronts run as a loop of agents (2 sentences)
      → agentic-workflow, earlbear-use-cases, life-without-earlbear.
   2. What this blog/site is — a zero-JS Astro static site that also hosts live demos
      and internal dashboards → hello-world.

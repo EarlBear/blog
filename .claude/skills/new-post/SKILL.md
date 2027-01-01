@@ -1,6 +1,6 @@
 ---
 name: new-post
-description: Scaffold a new blog post for the EarlBear blog. Use when the user says "new post", "write a blog post", "start a draft", "add a post about X", or wants to create content under src/content/blog/. Generates the slug + frontmatter (including the required "questions this post answers"), infers the author from the machine username, web-verifies factual claims and cites them as MLA footnotes, enforces house voice, and verifies the build.
+description: Scaffold a new blog post for the SudoRev blog. Use when the user says "new post", "write a blog post", "start a draft", "add a post about X", or wants to create content under src/content/blog/. Generates the slug + frontmatter (including the required "questions this post answers"), infers the author from the machine username, web-verifies factual claims and cites them as MLA footnotes, enforces house voice, and verifies the build.
 ---
 
 # New blog post

@@ -31,9 +31,9 @@ const links = [
 ---
 
 <nav class="nav">
-  <a class="brand" href="/" aria-label={internal ? 'EarlBear internal blog home' : 'EarlBear blog home'}>
+  <a class="brand" href="/" aria-label={internal ? 'SudoRev internal blog home' : 'SudoRev blog home'}>
     <span class="mark"><EarlMark size={24} /></span>
-    <span class="brand-text">EarlBear</span>
+    <span class="brand-text">SudoRev</span>
     <span class="brand-sub">blog</span>
   </a>
   {internal && !devToggle && <span class="internal-badge">internal</span>}
@@ -66,12 +66,12 @@ const links = [
     <div class="usermenu">
       {/* Email filled in client-side from CF Access get-identity (below); hidden until known. */}
       <span class="user-email" data-user-email hidden></span>
-      {/* Standard EarlBear Sign-out: clears the CF Access session on this host. Matches the shared
-          @earlbear/ui UserMenu / gallery pattern. See earlbear-domain/docs/internal-nav-design.md. */}
+      {/* Standard SudoRev Sign-out: clears the CF Access session on this host. Matches the shared
+          @sudorev/ui UserMenu / gallery pattern. See earlbear-domain/docs/internal-nav-design.md. */}
       <a
         class="signout"
         href="/cdn-cgi/access/logout"
-        title="Sign out of EarlBear. This clears your EarlBear (Cloudflare Access) session; your Google account stays signed in on this browser (sign out of Google directly for a full logout)."
+        title="Sign out of SudoRev. This clears your SudoRev (Cloudflare Access) session; your Google account stays signed in on this browser (sign out of Google directly for a full logout)."
       >Sign out</a>
     </div>
   )}
@@ -176,7 +176,7 @@ const links = [
     text-decoration: none;
     border: none;
   }
-  /* Signed-in email + Sign-out (internal build only) — mirrors the shared @earlbear/ui UserMenu.
+  /* Signed-in email + Sign-out (internal build only) — mirrors the shared @sudorev/ui UserMenu.
      Sits just right of the nav links (which carry the margin-left:auto), separated by a comfortable
      gap so the links + sign-out read as one right-aligned cluster rather than drifting apart. */
   .usermenu {

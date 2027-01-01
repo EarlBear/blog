@@ -8,6 +8,6 @@ socials:
   x: '#'
 ---
 
-Omar is the Chief Builder Bear at EarlBear. He builds the systems behind
+Omar is the Chief Builder Bear at SudoRev. He builds the systems behind
 self-healing ecommerce and writes here about the engineering that makes them
 work.

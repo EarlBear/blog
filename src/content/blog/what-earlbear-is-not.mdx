@@ -1,6 +1,6 @@
 ---
-title: "What EarlBear is not: Apollo, Instantly, lemlist, Clay, and Sales Navigator"
-description: "Five names came up as companies a customer might mistake us for. All five are stops on the same outbound assembly line — find a buyer, resolve their data, send them a sequence — and all five stop at the reply. EarlBear starts there. The differences that actually matter, the one place we genuinely overlap, and an appendix of what the research turned up on each."
+title: "What SudoRev is not: Apollo, Instantly, lemlist, Clay, and Sales Navigator"
+description: "Five names came up as companies a customer might mistake us for. All five are stops on the same outbound assembly line — find a buyer, resolve their data, send them a sequence — and all five stop at the reply. SudoRev starts there. The differences that actually matter, the one place we genuinely overlap, and an appendix of what the research turned up on each."
 pubDate: 2026-08-24
 tags: [growth, agents, internal]
 expects: [comparison, flow]
@@ -8,9 +8,9 @@ authors: [omar]
 audience: internal
 draft: true
 questions:
-  - Which companies might a customer confuse EarlBear with, and why?
+  - Which companies might a customer confuse SudoRev with, and why?
   - What do Apollo.io, Instantly, lemlist, Clay, and LinkedIn Sales Navigator actually sell?
-  - Where does EarlBear's work start relative to where theirs ends?
+  - Where does SudoRev's work start relative to where theirs ends?
   - Do we overlap with any of them anywhere real?
   - How should we answer "so you're like Clay?" on a call?
 ---
@@ -19,7 +19,7 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 import ComparisonMatrix from '../../components/ComparisonMatrix.astro';
 import Fold from '../../components/Fold.astro';
 
-*New here? [Start with the engineering arc](/blog/start-here-engineering) — what EarlBear is and the words the other posts assume. This post is the other half of that: what we are not.*
+*New here? [Start with the engineering arc](/blog/start-here-engineering) — what SudoRev is and the words the other posts assume. This post is the other half of that: what we are not.*
 
 Five names came up in the founders' thread as companies a customer might file us
 next to: **Apollo.io, Instantly, lemlist, Clay, and Sales Navigator.** We researched
@@ -60,20 +60,20 @@ product that ends when a stranger replies.** Their use-case pages, their pricing
 meters, and their case studies all measure the same thing: messages out, replies
 in, meetings booked.
 
-EarlBear has no product before that moment and all of its product after it.
+SudoRev has no product before that moment and all of its product after it.
 
 ## Where our loop actually runs
 
-EarlBear runs storefronts. [The fleet](/blog/the-agent-fleet) audits a live store
+SudoRev runs storefronts. [The fleet](/blog/the-agent-fleet) audits a live store
 as a first-time customer with intent to buy, records what got in the way of a sale,
 and — for stores we run — ships reversible A/B experiments against the live site,
 keeping the winners and rolling back the losers.
 
 <FlowDiagram
-  title="EarlBear's loop, and the one node the five occupy"
+  title="SudoRev's loop, and the one node the five occupy"
   shape="loop"
   legend
-  desc="EarlBear's loop: Scout audits a live storefront, Envoy drafts a lead from what it found, a human sends it, the store onboards, Medic ships A/B experiments against the live site, and the outcome feeds the next audit. Only the second node — drafting a lead — is anywhere near what Apollo, Instantly, lemlist, Clay, and Sales Navigator sell."
+  desc="SudoRev's loop: Scout audits a live storefront, Envoy drafts a lead from what it found, a human sends it, the store onboards, Medic ships A/B experiments against the live site, and the outcome feeds the next audit. Only the second node — drafting a lead — is anywhere near what Apollo, Instantly, lemlist, Clay, and Sales Navigator sell."
   nodes={[
     { id: 'audit', label: 'Audit the storefront', detail: 'Scout walks a live store through the buy-intent journey in headless Chromium and records the friction — LCP, CLS, TTFB, and what stopped a purchase. This is evidence about the store, not data about a buyer.' },
     { id: 'lead', label: 'Draft a lead', kind: 'edge', detail: 'Envoy turns a specific finding into a value-first teardown pitch and files it as a lead. THIS is the only node the five companies are anywhere near — and Envoy is a scaffold, one step of one of four agents.' },
@@ -103,14 +103,14 @@ separate the businesses.
 
 <ComparisonMatrix
   title="Five outbound tools and one storefront operator"
-  desc="Apollo, Instantly, lemlist, Clay, and Sales Navigator compared with EarlBear across the axes that separate the businesses: what the product is a machine for, what it meters, where the human sits, and whether anything happens after a reply."
+  desc="Apollo, Instantly, lemlist, Clay, and Sales Navigator compared with SudoRev across the axes that separate the businesses: what the product is a machine for, what it meters, where the human sits, and whether anything happens after a reply."
   options={[
     { id: 'apollo', label: 'Apollo.io', href: 'https://www.apollo.io/' },
     { id: 'instantly', label: 'Instantly', href: 'https://instantly.ai/' },
     { id: 'lemlist', label: 'lemlist', href: 'https://lemlist.com/' },
     { id: 'clay', label: 'Clay', href: 'https://www.clay.com/' },
     { id: 'navigator', label: 'Sales Navigator', href: 'https://business.linkedin.com/sales-solutions/sales-navigator' },
-    { id: 'earlbear', label: 'EarlBear', chosen: true, href: '/blog/start-here-engineering' },
+    { id: 'earlbear', label: 'SudoRev', chosen: true, href: '/blog/start-here-engineering' },
   ]}
   criteria={[
     {

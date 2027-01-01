@@ -13,14 +13,14 @@ const HTML = `
 <script>
 var GROUPS = { frontend: { label: 'Frontend', color: '#B14726' } };
 var REPOS = {
-  "earlbear-sites":         { icon: "🎨", group: "frontend", remote: "EarlBear/sites",
+  "earlbear-sites":         { icon: "🎨", group: "frontend", remote: "SudoRev/sites",
     stack: ["TypeScript"], purpose: "Frontend assets." },
-  "earlbear-design-system": { icon: "🧩", group: "frontend", remote: "EarlBear/design-system",
-    stack: ["TypeScript"], purpose: "Tokens + @earlbear/ui." }
+  "earlbear-design-system": { icon: "🧩", group: "frontend", remote: "SudoRev/design-system",
+    stack: ["TypeScript"], purpose: "Tokens + @sudorev/ui." }
 };
 var EDGES = [
   { from: "earlbear-sites", to: "earlbear-design-system", kind: "dep",
-    reason: "file: dep on @earlbear/ui." },
+    reason: "file: dep on @sudorev/ui." },
   { from: "earlbear-sites", to: "earlbear", kind: "flow",
     reason: "publishes gallery." }
 ];
@@ -31,7 +31,7 @@ function nodeId(slug) { return "n_" + slug; }
 test('parseEmbeddedData: extracts REPOS and EDGES from the artifact', () => {
   const { repos, edges } = parseEmbeddedData(HTML)
   assert.deepEqual(Object.keys(repos).sort(), ['earlbear-design-system', 'earlbear-sites'])
-  assert.equal(repos['earlbear-sites'].remote, 'EarlBear/sites')
+  assert.equal(repos['earlbear-sites'].remote, 'SudoRev/sites')
   assert.equal(edges.length, 2)
   assert.equal(edges[0].kind, 'dep')
   assert.equal(edges[1].kind, 'flow')
@@ -60,13 +60,13 @@ test('jsObjectToJson: preserves an apostrophe inside a double-quoted-ish value',
 
 test('detectFileDeps: finds file: specs across dep fields', () => {
   const pkg = {
-    dependencies: { '@earlbear/ui': 'file:../../../earlbear-design-system', react: '^18' },
-    devDependencies: { '@types/node': '^20', '@earlbear/x': 'file:../earlbear-x' },
+    dependencies: { '@sudorev/ui': 'file:../../../earlbear-design-system', react: '^18' },
+    devDependencies: { '@types/node': '^20', '@sudorev/x': 'file:../earlbear-x' },
   }
   const deps = detectFileDeps(pkg)
   assert.deepEqual(deps, [
-    { name: '@earlbear/ui', target: '../../../earlbear-design-system' },
-    { name: '@earlbear/x', target: '../earlbear-x' },
+    { name: '@sudorev/ui', target: '../../../earlbear-design-system' },
+    { name: '@sudorev/x', target: '../earlbear-x' },
   ])
 })
 
@@ -80,7 +80,7 @@ test('fileDepEdges: resolves file: target to the matching sibling slug', () => {
   const known = new Set(['earlbear-sites', 'earlbear-design-system'])
   const edges = fileDepEdges(
     'earlbear-sites',
-    [{ name: '@earlbear/ui', target: '../../../earlbear-design-system' }],
+    [{ name: '@sudorev/ui', target: '../../../earlbear-design-system' }],
     known,
   )
   assert.deepEqual(edges, [{ from: 'earlbear-sites', to: 'earlbear-design-system' }])
@@ -102,28 +102,28 @@ test('fileDepEdges: ignores targets not in the known slug set and self-edges', (
 test('fileDepEdges: dedupes repeated edges to the same target', () => {
   const known = new Set(['earlbear-sites', 'earlbear-design-system'])
   const edges = fileDepEdges('earlbear-sites', [
-    { name: '@earlbear/ui', target: '../../../earlbear-design-system' },
-    { name: '@earlbear/ui', target: '../../earlbear-design-system' },
+    { name: '@sudorev/ui', target: '../../../earlbear-design-system' },
+    { name: '@sudorev/ui', target: '../../earlbear-design-system' },
   ], known)
   assert.equal(edges.length, 1)
 })
 
 test('normRemote: normalizes git URLs and shorthand to org/name', () => {
-  assert.equal(normRemote('git@github.com:EarlBear/sites.git'), 'earlbear/sites')
-  assert.equal(normRemote('https://github.com/EarlBear/sites.git'), 'earlbear/sites')
-  assert.equal(normRemote('EarlBear/sites'), 'earlbear/sites')
+  assert.equal(normRemote('git@github.com:SudoRev/sites.git'), 'sudorev/sites')
+  assert.equal(normRemote('https://github.com/SudoRev/sites.git'), 'sudorev/sites')
+  assert.equal(normRemote('SudoRev/sites'), 'sudorev/sites')
   assert.equal(normRemote(''), '')
 })
 
 test('diffMap: no drift when scanned == embedded', () => {
   const embedded = {
-    repos: { 'earlbear-sites': { remote: 'EarlBear/sites' }, 'earlbear-design-system': { remote: 'EarlBear/design-system' } },
+    repos: { 'earlbear-sites': { remote: 'SudoRev/sites' }, 'earlbear-design-system': { remote: 'SudoRev/design-system' } },
     edges: [{ from: 'earlbear-sites', to: 'earlbear-design-system', kind: 'dep' }],
   }
   const scanned = {
     repos: {
-      'earlbear-sites': { remote: 'git@github.com:EarlBear/sites.git' },
-      'earlbear-design-system': { remote: 'git@github.com:EarlBear/design-system.git' },
+      'earlbear-sites': { remote: 'git@github.com:SudoRev/sites.git' },
+      'earlbear-design-system': { remote: 'git@github.com:SudoRev/design-system.git' },
     },
     depEdges: [{ from: 'earlbear-sites', to: 'earlbear-design-system' }],
   }
@@ -132,9 +132,9 @@ test('diffMap: no drift when scanned == embedded', () => {
 })
 
 test('diffMap: flags a new repo on disk', () => {
-  const embedded = { repos: { 'earlbear-sites': { remote: 'EarlBear/sites' } }, edges: [] }
+  const embedded = { repos: { 'earlbear-sites': { remote: 'SudoRev/sites' } }, edges: [] }
   const scanned = {
-    repos: { 'earlbear-sites': { remote: 'EarlBear/sites' }, 'earlbear-new': { remote: 'EarlBear/new' } },
+    repos: { 'earlbear-sites': { remote: 'SudoRev/sites' }, 'earlbear-new': { remote: 'SudoRev/new' } },
     depEdges: [],
   }
   const d = diffMap(scanned, embedded)
@@ -144,10 +144,10 @@ test('diffMap: flags a new repo on disk', () => {
 
 test('diffMap: flags a removed repo', () => {
   const embedded = {
-    repos: { 'earlbear-sites': { remote: 'EarlBear/sites' }, 'earlbear-old': { remote: 'EarlBear/old' } },
+    repos: { 'earlbear-sites': { remote: 'SudoRev/sites' }, 'earlbear-old': { remote: 'SudoRev/old' } },
     edges: [],
   }
-  const scanned = { repos: { 'earlbear-sites': { remote: 'EarlBear/sites' } }, depEdges: [] }
+  const scanned = { repos: { 'earlbear-sites': { remote: 'SudoRev/sites' } }, depEdges: [] }
   const d = diffMap(scanned, embedded)
   assert.deepEqual(d.removedRepos, ['earlbear-old'])
   assert.equal(d.hasDrift, true)
@@ -186,7 +186,7 @@ test('diffMap: flags a stale dep edge no longer on disk; ignores flow edges', ()
 
 test('diffMap: ignores remote diff when map says "(local only)"', () => {
   const embedded = { repos: { 'earlbear-x': { remote: '(local only)' } }, edges: [] }
-  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:EarlBear/x.git' } }, depEdges: [] }
+  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:SudoRev/x.git' } }, depEdges: [] }
   const d = diffMap(scanned, embedded)
   assert.equal(d.remoteChanges.length, 0)
   assert.equal(d.hasDrift, false)
@@ -194,12 +194,12 @@ test('diffMap: ignores remote diff when map says "(local only)"', () => {
 
 test('diffMap: honors IGNORE_REPOS so an alias dir is not flagged as new', () => {
   const embedded = {
-    repos: { 'earlbear-sites': { remote: 'EarlBear/sites' } },
+    repos: { 'earlbear-sites': { remote: 'SudoRev/sites' } },
     edges: [],
     ignore: ['earlbear-gallery'],
   }
   const scanned = {
-    repos: { 'earlbear-sites': { remote: 'EarlBear/sites' }, 'earlbear-gallery': { remote: 'EarlBear/gallery' } },
+    repos: { 'earlbear-sites': { remote: 'SudoRev/sites' }, 'earlbear-gallery': { remote: 'SudoRev/gallery' } },
     depEdges: [],
   }
   const d = diffMap(scanned, embedded)
@@ -214,8 +214,8 @@ test('parseEmbeddedData: extracts IGNORE_REPOS when present', () => {
 })
 
 test('diffMap: flags a genuine remote change', () => {
-  const embedded = { repos: { 'earlbear-x': { remote: 'EarlBear/x' } }, edges: [] }
-  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:EarlBear/x-renamed.git' } }, depEdges: [] }
+  const embedded = { repos: { 'earlbear-x': { remote: 'SudoRev/x' } }, edges: [] }
+  const scanned = { repos: { 'earlbear-x': { remote: 'git@github.com:SudoRev/x-renamed.git' } }, depEdges: [] }
   const d = diffMap(scanned, embedded)
   assert.equal(d.remoteChanges.length, 1)
   assert.equal(d.remoteChanges[0].slug, 'earlbear-x')

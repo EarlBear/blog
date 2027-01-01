@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
-  EarlBear Repo Map — vendored artifact (INTERNAL ONLY).
+  SudoRev Repo Map — vendored artifact (INTERNAL ONLY).
 
   Ported from earlbear-sites/claude-artifacts/repo-map/artifact.html. Served by
   src/pages/repo-map.astro, which renders it ONLY on the internal build
-  (blog.internal.earlbear.com) and 404s on the external build — a standalone page
+  (blog.internal.sudorev.com) and 404s on the external build — a standalone page
   is NOT covered by the blog-post audience allowlist, so the page self-guards.
 
   Keep the embedded REPOS/EDGES data honest with the `manage-repo-map` skill
@@ -15,7 +15,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarlBear Repo Map — Ecosystem &amp; Interconnections</title>
+<title>SudoRev Repo Map — Ecosystem &amp; Interconnections</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <!-- EB_TOKENS: the blog's vendored design-system tokens are inlined here at
@@ -230,9 +230,9 @@
 <body>
   <div class="page">
     <header>
-      <div class="eyebrow"><a class="back-link" href="/">← EarlBear blog</a> · Architecture</div>
+      <div class="eyebrow"><a class="back-link" href="/">← SudoRev blog</a> · Architecture</div>
       <h1>Repo Map</h1>
-      <p class="subtitle">Every repository in the EarlBear ecosystem and how it connects — build-time dependencies, content sync, publishing, and shared infrastructure. Click any box for detail.</p>
+      <p class="subtitle">Every repository in the SudoRev ecosystem and how it connects — build-time dependencies, content sync, publishing, and shared infrastructure. Click any box for detail.</p>
     </header>
 
     <div class="toolbar">
@@ -280,7 +280,7 @@
 
 <script>
 /* =========================================================================
-   DATA — EarlBear repo inventory + directed interconnections.
+   DATA — SudoRev repo inventory + directed interconnections.
    Assembled from each repo's README/CLAUDE.md + package.json file: deps.
    Keep this in sync via the manage-repo-map skill.
    ========================================================================= */
@@ -288,7 +288,7 @@
 // Sibling dirs the scanner should NOT flag as "missing from the map" — local
 // aliases / non-repos that intentionally don't get their own node. Read by the
 // manage-repo-map skill so a deliberate omission isn't perpetual drift.
-// earlbear-gallery is a local folder alias pointing at the same EarlBear/gallery
+// earlbear-gallery is a local folder alias pointing at the same SudoRev/gallery
 // remote as `earlbear`; mapping both would duplicate one node.
 var IGNORE_REPOS = ["earlbear-gallery"];
 
@@ -302,36 +302,36 @@ var GROUPS = {
 };
 
 var REPOS = {
-  "earlbear-sites":        { icon: "🎨", group: "frontend", remote: "EarlBear/sites",
+  "earlbear-sites":        { icon: "🎨", group: "frontend", remote: "SudoRev/sites",
     stack: ["TypeScript", "React", "Vite", "Docker", "Cloudflare", "Supabase"],
     purpose: "All frontend & visual assets: 12-theme wireframes, ecommerce store mockups, dashboards, Claude artifacts, the A/B proxy Worker, CF Pages Functions, and the StatiCrypt dist/publish pipeline. The sole publisher of the gallery." },
-  "earlbear-design-system":{ icon: "🧩", group: "frontend", remote: "EarlBear/design-system",
+  "earlbear-design-system":{ icon: "🧩", group: "frontend", remote: "SudoRev/design-system",
     stack: ["TypeScript", "React", "tsup"],
-    purpose: "Brand foundations. Publishes the @earlbear/ui npm package — React component library plus the colors_and_type.css token file consumed across every surface." },
-  "earlbear-blog":         { icon: "📝", group: "frontend", remote: "EarlBear/blog",
+    purpose: "Brand foundations. Publishes the @sudorev/ui npm package — React component library plus the colors_and_type.css token file consumed across every surface." },
+  "earlbear-blog":         { icon: "📝", group: "frontend", remote: "SudoRev/blog",
     stack: ["Astro", "TypeScript", "GitHub Pages", "Cloudflare", "Python"],
-    purpose: "The EarlBear blog — a static Astro site that builds two audiences from one repo: a public external site on GitHub Pages and an org-only internal site on Cloudflare Pages behind CF Access." },
-  "earlbear-agentic-workflow": { icon: "🔄", group: "frontend", remote: "EarlBear/gtm-workflow",
+    purpose: "The SudoRev blog — a static Astro site that builds two audiences from one repo: a public external site on GitHub Pages and an org-only internal site on Cloudflare Pages behind CF Access." },
+  "earlbear-agentic-workflow": { icon: "🔄", group: "frontend", remote: "SudoRev/gtm-workflow",
     stack: ["TypeScript", "React", "Vite", "Cloudflare", "Supabase", "Chart.js"],
-    purpose: "The site behind gtm.earlbear.com: the agentic go-to-market loop, a consolidated metrics dashboard, and a viewer for the Claude Code transcripts that power the numbers. Renders diagrams from the shared @earlbear/ui engine extracted from the blog." },
+    purpose: "The site behind gtm.sudorev.com: the agentic go-to-market loop, a consolidated metrics dashboard, and a viewer for the Claude Code transcripts that power the numbers. Renders diagrams from the shared @sudorev/ui engine extracted from the blog." },
 
-  "earlbear-shopify-sites":      { icon: "🛍️", group: "shopify", remote: "EarlBear/shopify-sites",
+  "earlbear-shopify-sites":      { icon: "🛍️", group: "shopify", remote: "SudoRev/shopify-sites",
     stack: ["Python", "YAML", "Docker", "GraphQL"],
     purpose: "Declarative source of truth for Shopify store configs (sites/<handle>/). Syncs products, collections, themes, and experiments to the Shopify Admin API via Python apply scripts." },
-  "earlbear-headless-shopify-sites": { icon: "⚡", group: "shopify", remote: "EarlBear/earlbear-headless-shopify-sites",
+  "earlbear-headless-shopify-sites": { icon: "⚡", group: "shopify", remote: "SudoRev/earlbear-headless-shopify-sites",
     stack: ["TypeScript", "React Router", "Hydrogen", "Vite", "Cloudflare"],
     purpose: "Headless Shopify storefronts (one Hydrogen app per store) reading live store data via the Storefront API, deployed publicly to Cloudflare Pages. Read-only on store config." },
-  "earlbear-shopify-theme":      { icon: "🎭", group: "shopify", remote: "EarlBear/earlbear-shopify-theme",
+  "earlbear-shopify-theme":      { icon: "🎭", group: "shopify", remote: "SudoRev/earlbear-shopify-theme",
     stack: ["Liquid", "YAML", "Shopify Theme"],
     purpose: "Master Liquid theme — one theme, many client stores. Brand identity comes from store-specific manifests; pushed via Theme Access tokens." },
   "earlbear-shopify-app-cli":    { icon: "🔑", group: "shopify", remote: "(local only)",
     stack: ["TypeScript", "React Router", "Shopify CLI"],
     purpose: "Shopify app template (React Router based) that generates short-lived OAuth tokens for store access." },
 
-  "earlbear-clis":         { icon: "⌨️", group: "cli", remote: "EarlBear/clis",
+  "earlbear-clis":         { icon: "⌨️", group: "cli", remote: "SudoRev/clis",
     stack: ["Python", "Docker", "Typer"],
-    purpose: "Shared CLI implementations: ebshop (Shopify Admin), ebjira (Jira Cloud), ebdocs (Google Docs/Drive), ebimg (image gen). All Docker-containerized." },
-  "earlbear-claude-agent": { icon: "🤖", group: "cli", remote: "EarlBear/agent-watson",
+    purpose: "Shared CLI implementations: sudoshop (Shopify Admin), sudojira (Jira Cloud), sudodocs (Google Docs/Drive), sudoimg (image gen). All Docker-containerized." },
+  "earlbear-claude-agent": { icon: "🤖", group: "cli", remote: "SudoRev/agent-watson",
     stack: ["Python", "Docker", "Claude API"],
     purpose: "Cloud agent packaging (Watson) for scheduled/autonomous work. Syncs CLI source from earlbear-clis (marked DO-NOT-EDIT) on each run." },
   "earlbear-mcps":         { icon: "🔌", group: "cli", remote: "bytesofpurpose/earlbear-mcps",
@@ -344,27 +344,27 @@ var REPOS = {
     stack: ["JavaScript", "Playwright", "Lighthouse"],
     purpose: "Claude agent that audits ecommerce sites for health — grades funnel stages, finds friction, and designs experiments. Includes Playwright + Lighthouse/SEO audits." },
 
-  "earlbear":              { icon: "🐻", group: "ops", remote: "EarlBear/gallery",
+  "earlbear":              { icon: "🐻", group: "ops", remote: "SudoRev/gallery",
     stack: ["Python", "Shell", "YAML", "Make"],
     purpose: "The ops hub: CLI build orchestration, cloud-agent wiring, MCP, and Jira/Shopify manifests. Hosts the gh-pages branch that earlbear-sites publishes the gallery into." },
   "earlbear-content":      { icon: "📚", group: "ops", remote: "bytesofpurpose/earlbear-content",
     stack: ["YAML", "Markdown", "Git LFS"],
     purpose: "Version-controlled content synced from Jira & Google Drive — the canonical source of truth for structured content (stories, docs, binary assets)." },
-  "earlbear-domain":       { icon: "🌐", group: "ops", remote: "EarlBear/earlbear-domain",
+  "earlbear-domain":       { icon: "🌐", group: "ops", remote: "SudoRev/earlbear-domain",
     stack: ["Make", "Bash", "Cloudflare API", "dotenvx", "YAML"],
     purpose: "Codified DNS + domain management for earlbear.com — the single home for domain identity, Cloudflare DNS, and CF Access provisioning that sibling deploy pipelines (blog, sites, landing) call into." },
 
-  "earlbear-homebrew":     { icon: "🍺", group: "dist", remote: "EarlBear/homebrew-tap",
+  "earlbear-homebrew":     { icon: "🍺", group: "dist", remote: "SudoRev/homebrew-tap",
     stack: ["Ruby", "Homebrew"],
-    purpose: "Homebrew tap for Mac installation of the EarlBear CLI tools (ebdeck, ebjira, ebdocs, ebshop) and the installer cask." },
-  "earlbear-apps":         { icon: "💻", group: "dist", remote: "EarlBear/apps",
+    purpose: "Homebrew tap for Mac installation of the SudoRev CLI tools (sudodeck, sudojira, sudodocs, sudoshop) and the installer cask." },
+  "earlbear-apps":         { icon: "💻", group: "dist", remote: "SudoRev/apps",
     stack: ["Bash", "Automator", "Tart VM"],
-    purpose: "Mac developer tooling — the EarlBear installer wizard, Automator app, and Tart VM validation. Releases are indexed by the homebrew cask." },
-  "earlbear-landing":      { icon: "🚀", group: "dist", remote: "EarlBear/landing",
+    purpose: "Mac developer tooling — the SudoRev installer wizard, Automator app, and Tart VM validation. Releases are indexed by the homebrew cask." },
+  "earlbear-landing":      { icon: "🚀", group: "dist", remote: "SudoRev/landing",
     stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-    purpose: "A published, dependency-free static mirror of the EarlBear marketing site, served via GitHub Pages at discover.earlbear.com and synced from an upstream source repo. No build step." },
+    purpose: "A published, dependency-free static mirror of the SudoRev marketing site, served via GitHub Pages at discover.earlbear.com and synced from an upstream source repo. No build step." },
 
-  "earlbear-claude-plugin-marketplace": { icon: "🎁", group: "plugins", remote: "EarlBear/marketplace-claude-plugins",
+  "earlbear-claude-plugin-marketplace": { icon: "🎁", group: "plugins", remote: "SudoRev/marketplace-claude-plugins",
     stack: ["Claude Skills", "YAML", "Markdown"],
     purpose: "Claude skills bundle: deck-manager, wireframe-manager, artifact-manager, jira-manager, shopify-manager, cloud-agent-manager, earlbear-docs-manager. Skills orchestrate sibling-repo workflows." }
 };
@@ -372,9 +372,9 @@ var REPOS = {
 /* Directed edges: from --> to. kind: 'dep' (solid) | 'flow' (dotted). */
 var EDGES = [
   { from: "earlbear-sites", to: "earlbear-design-system", kind: "dep",
-    reason: "All apps/* consume @earlbear/ui via a file: dependency." },
+    reason: "All apps/* consume @sudorev/ui via a file: dependency." },
   { from: "earlbear-sites", to: "earlbear", kind: "flow",
-    reason: "Sole publisher of the gallery to the EarlBear/gallery gh-pages branch via a cross-repo git worktree." },
+    reason: "Sole publisher of the gallery to the SudoRev/gallery gh-pages branch via a cross-repo git worktree." },
   { from: "earlbear-headless-shopify-sites", to: "earlbear-sites", kind: "flow",
     reason: "Storefronts use the ab-proxy Worker deployed from earlbear-sites/workers/ab-proxy/." },
   { from: "earlbear-headless-shopify-sites", to: "earlbear-shopify-sites", kind: "flow",
@@ -384,9 +384,9 @@ var EDGES = [
   { from: "earlbear-shopify-sites", to: "earlbear-shopify-theme", kind: "flow",
     reason: "Stores deploy the master Liquid theme, customized per store via manifests." },
   { from: "earlbear-shopify-sites", to: "earlbear-clis", kind: "flow",
-    reason: "Uses the ebshop CLI to provision/manage store catalog and theme assignments." },
+    reason: "Uses the sudoshop CLI to provision/manage store catalog and theme assignments." },
   { from: "earlbear-shopify-theme", to: "earlbear-clis", kind: "flow",
-    reason: "Theme provisioning is driven by the ebshop CLI." },
+    reason: "Theme provisioning is driven by the sudoshop CLI." },
   { from: "earlbear-claude-agent", to: "earlbear-clis", kind: "flow",
     reason: "Syncs jira-cli / gdocs-cli / shopify-cli source from earlbear-clis (overwritten on each sync)." },
   { from: "earlbear-claude-agent", to: "earlbear-content", kind: "flow",
@@ -394,11 +394,11 @@ var EDGES = [
   { from: "earlbear-claude-agent", to: "earlbear-shopify-sites", kind: "flow",
     reason: "Invokes shopify-manager skills (via synced shopify-cli) to mutate stores." },
   { from: "earlbear-clis", to: "earlbear-content", kind: "flow",
-    reason: "ebjira sync / ebdocs sync keep Jira & Drive content versioned in earlbear-content." },
+    reason: "sudojira sync / sudodocs sync keep Jira & Drive content versioned in earlbear-content." },
   { from: "earlbear", to: "earlbear-clis", kind: "flow",
     reason: "Ops hub builds/rebuilds CLI Docker images via make *-cli-* targets." },
   { from: "earlbear-clis", to: "earlbear-homebrew", kind: "flow",
-    reason: "ebdeck/ebjira/ebdocs/ebshop formulas are distributed through the homebrew tap." },
+    reason: "sudodeck/sudojira/sudodocs/sudoshop formulas are distributed through the homebrew tap." },
   { from: "earlbear-apps", to: "earlbear-homebrew", kind: "flow",
     reason: "Installer DMG releases are linked by the homebrew cask formula." },
   { from: "earlbear-claude-plugin-marketplace", to: "earlbear-shopify-sites", kind: "flow",
@@ -409,19 +409,19 @@ var EDGES = [
     reason: "Audits deployed storefronts and produces graded reports + experiment backlogs." },
 
   { from: "earlbear-blog", to: "earlbear-design-system", kind: "dep",
-    reason: "Consumes @earlbear/ui via a file: dependency (the shared diagram engine) and vendors its tokens/assets via npm run sync-assets." },
+    reason: "Consumes @sudorev/ui via a file: dependency (the shared diagram engine) and vendors its tokens/assets via npm run sync-assets." },
   { from: "earlbear-agentic-workflow", to: "earlbear-design-system", kind: "dep",
-    reason: "Consumes @earlbear/ui via a file: dependency and vendors its tokens, recording the source commit in .sync-source.json." },
+    reason: "Consumes @sudorev/ui via a file: dependency and vendors its tokens, recording the source commit in .sync-source.json." },
   { from: "earlbear-agentic-workflow", to: "earlbear-blog", kind: "flow",
-    reason: "Renders the same flow diagrams from the @earlbear/ui engine extracted out of the blog FlowDiagram component (one engine, two renderers)." },
+    reason: "Renders the same flow diagrams from the @sudorev/ui engine extracted out of the blog FlowDiagram component (one engine, two renderers)." },
   { from: "earlbear-agentic-workflow", to: "earlbear-sites", kind: "flow",
     reason: "make demos collects CX demo artifacts from earlbear-sites/claude-artifacts; CF Access + first-time setup follow the earlbear-sites pattern." },
   { from: "earlbear-blog", to: "earlbear-domain", kind: "flow",
     reason: "The internal site DNS + CF Access app are codified in earlbear-domain; the deploy must pass its deploy-contract audit." },
   { from: "earlbear-agentic-workflow", to: "earlbear-domain", kind: "flow",
-    reason: "Cloudflare Pages / domain + CF Access provisioning for gtm.earlbear.com follows the earlbear-domain flow." },
+    reason: "Cloudflare Pages / domain + CF Access provisioning for gtm.sudorev.com follows the earlbear-domain flow." },
   { from: "earlbear-landing", to: "earlbear-domain", kind: "flow",
-    reason: "DNS for discover.earlbear.com is a Cloudflare CNAME → earlbear.github.io, a record earlbear-domain manages." }
+    reason: "DNS for discover.earlbear.com is a Cloudflare CNAME → sudorev.github.io, a record earlbear-domain manages." }
 ];
 
 /* =========================================================================

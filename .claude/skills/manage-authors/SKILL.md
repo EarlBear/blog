@@ -1,6 +1,6 @@
 ---
 name: manage-authors
-description: Add or edit blog authors for the EarlBear blog. Use when the user says "add an author", "new author", "update my author profile", "edit <name>'s bio", or wants to change who can be credited on posts. Writes src/content/authors/<id>.md and keeps post bylines valid.
+description: Add or edit blog authors for the SudoRev blog. Use when the user says "add an author", "new author", "update my author profile", "edit <name>'s bio", or wants to change who can be credited on posts. Writes src/content/authors/<id>.md and keeps post bylines valid.
 ---
 
 # Manage authors
